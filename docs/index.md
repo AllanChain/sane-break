@@ -130,7 +130,7 @@ const dialogScreenshots: Record<DialogTab, { src: string; alt: string }> = {
             </li>
           </ul>
           <a :href="withBase('/modes-and-postponing')" class="sb-feature-link">
-            Explore Focus, Meetings, and Postponing →
+            Explore Focus, Meetings, and Postponing&nbsp;→
           </a>
         </div>
         <div class="sb-feature-visual">
@@ -192,7 +192,7 @@ const dialogScreenshots: Record<DialogTab, { src: string; alt: string }> = {
             </li>
           </ul>
           <a :href="withBase('/automatic-pause')" class="sb-feature-link">
-            Configure Automatic Pause →
+            Configure Automatic Pause&nbsp;→
           </a>
         </div>
         <div class="sb-feature-visual">
@@ -226,7 +226,7 @@ const dialogScreenshots: Record<DialogTab, { src: string; alt: string }> = {
             </li>
           </ul>
           <a :href="withBase('/customization')" class="sb-feature-link">
-            View Customization and Statistics →
+            View Customization and Statistics&nbsp;→
           </a>
         </div>
         <div class="sb-feature-visual">
@@ -260,8 +260,8 @@ const dialogScreenshots: Record<DialogTab, { src: string; alt: string }> = {
             </li>
           </ul>
           <div class="sb-feature-links">
-            <a :href="withBase('/cli')" class="sb-feature-link">CLI Reference →</a>
-            <a :href="withBase('/hooks')" class="sb-feature-link">Hook Scripts →</a>
+            <a :href="withBase('/cli')" class="sb-feature-link">CLI Reference&nbsp;→</a>
+            <a :href="withBase('/hooks')" class="sb-feature-link">Hook Scripts&nbsp;→</a>
           </div>
         </div>
         <div class="sb-feature-visual is-bare">

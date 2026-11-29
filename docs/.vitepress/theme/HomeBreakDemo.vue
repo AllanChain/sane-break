@@ -53,8 +53,8 @@ const hudPill = computed(() => {
   if (phase.value === 'work') {
     return {
       tone: 'active',
-      state: 'Break completed',
-      detail: 'Window closed · Next work session started'
+      state: 'Break done',
+      detail: 'Back to work'
     }
   }
   if (phase.value === 'prompt') {
@@ -63,28 +63,26 @@ const hudPill = computed(() => {
       return {
         tone: 'active',
         state: 'Typing',
-        detail: `Force break in ${forceSec}s (or pause 2s)`
+        detail: `Force in ${forceSec}s · Pause 2s`
       }
     }
     return {
       tone: 'waiting',
-      state: `Paused ${(idleMs.value / 1000).toFixed(1)}s / 2.0s`,
-      detail: `Force break in ${forceSec}s`
+      state: `Paused ${(idleMs.value / 1000).toFixed(1)}s/2s`,
+      detail: `Force in ${forceSec}s`
     }
   }
   if (phase.value === 'grace') {
     return {
       tone: 'grace',
-      state: `Grace period (${Math.ceil(graceRemainingSec.value)}s)`,
-      detail: 'Any input shrinks it right back'
+      state: `Grace ${Math.ceil(graceRemainingSec.value)}s`,
+      detail: 'Input shrinks back'
     }
   }
   return {
     tone: 'locked',
-    state: isForcedLock.value ? 'Force break locked' : 'Break locked in',
-    detail: isForcedLock.value
-      ? 'Prompt timer expired · Time to rest'
-      : 'Confirmed after 10s idle · Time to rest'
+    state: isForcedLock.value ? 'Force locked' : 'Break locked',
+    detail: isForcedLock.value ? 'Prompt expired' : 'Time to rest'
   }
 })
 
@@ -317,6 +315,9 @@ onUnmounted(() => {
     <div
       class="sb-desktop"
       @mousemove="mode === 'interactive' ? recordActivity() : undefined"
+      @pointerdown="
+        mode === 'interactive' && phase === 'grace' ? recordActivity() : undefined
+      "
     >
       <div class="sb-note-window">
         <div class="sb-window-titlebar">
@@ -420,18 +421,18 @@ onUnmounted(() => {
 <style scoped>
 .sb-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   margin-bottom: 14px;
 }
 
 .sb-steps {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .sb-step {
@@ -446,6 +447,7 @@ onUnmounted(() => {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -471,6 +473,7 @@ onUnmounted(() => {
   background: rgba(127, 127, 127, 0.15);
   font-size: 11px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .sb-step.active .sb-step-num {
@@ -479,8 +482,38 @@ onUnmounted(() => {
 }
 
 .sb-step-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--vp-c-text-3);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 720px) {
+  .sb-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sb-steps {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .sb-step-arrow {
+    font-size: 13px;
+    transform: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .sb-toolbar {
+    justify-content: space-between;
+  }
 }
 
 .sb-mode-switch {
@@ -599,7 +632,7 @@ onUnmounted(() => {
 }
 
 .sb-break-window.is-prompt {
-  width: 320px;
+  width: min(320px, calc(100% - 40px));
   height: 92px;
   pointer-events: none;
   z-index: 2;
@@ -646,11 +679,12 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-bottom: 24px;
+  padding: 0 20px 32px;
+  text-align: center;
 }
 
 .sb-break-window.is-prompt .sb-break-center {
-  padding-bottom: 4px;
+  padding: 0 12px 4px;
 }
 
 .sb-break-label {
@@ -749,8 +783,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: min(460px, calc(100% - 24px));
-  padding: 7px 16px;
+  width: min(360px, calc(100% - 20px));
+  padding: 7px 14px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(10px);
@@ -760,8 +794,6 @@ onUnmounted(() => {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .sb-hud-pill.waiting,
@@ -786,13 +818,96 @@ onUnmounted(() => {
 
 .sb-hud-state {
   color: var(--hud-text);
+  flex-shrink: 0;
 }
 
 .sb-hud-sep {
   color: #64748b;
+  flex-shrink: 0;
 }
 
 .sb-hud-detail {
   color: #e2e8f0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 639px) {
+  .sb-desktop {
+    height: 390px;
+  }
+
+  .sb-note-window {
+    width: calc(100% - 24px);
+    height: 226px;
+    margin-top: 26px;
+  }
+
+  .sb-note-body {
+    padding: 12px 14px;
+  }
+
+  .sb-textarea {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .sb-break-window.is-prompt {
+    width: min(250px, calc(100% - 40px));
+    height: 74px;
+  }
+
+  .sb-break-label {
+    font-size: 14.5px;
+  }
+
+  .sb-break-window.is-fullscreen .sb-break-label {
+    font-size: 22px;
+  }
+
+  .sb-countdown-label {
+    font-size: 52px;
+    margin: 2px 0 18px;
+  }
+
+  .sb-action-buttons {
+    gap: 14px;
+    width: 100%;
+    max-width: 288px;
+    justify-content: space-evenly;
+  }
+
+  .sb-circle-btn {
+    width: 50px;
+    height: 50px;
+  }
+
+  .sb-bi-icon {
+    font-size: 32px;
+  }
+
+  .sb-btn-caption {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .sb-hud-pill {
+    bottom: 12px;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .sb-hud-pill {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .sb-action-buttons {
+    gap: 8px;
+  }
 }
 </style>
