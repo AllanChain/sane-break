@@ -5,6 +5,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QImage>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLineEdit>
@@ -13,6 +14,7 @@
 #include <QSettings>
 #include <QSignalSpy>
 #include <QSpinBox>
+#include <QSystemTrayIcon>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QTest>
@@ -22,7 +24,10 @@
 #include "app/break-window.h"
 #include "app/pref-controller.h"
 #include "app/pref-window.h"
+#include "app/tray.h"
 #include "config.h"
+#include "core/app.h"
+#include "core/flags.h"
 #include "core/preferences.h"
 #include "lib/hook-runner.h"
 
@@ -308,6 +313,151 @@ class TestPrefWindow : public QObject {
     QCOMPARE(runCustomizeHookScript(slowScript, "break-customize", inputJson, {}, 50),
              QJsonObject());
 #endif
+  }
+
+  void tray_icon_style_pref_validation_and_ui() {
+    QTemporaryFile tempFile;
+    QVERIFY(tempFile.open());
+    {
+      QSettings raw(tempFile.fileName(), QSettings::IniFormat);
+      raw.setValue("ui/tray-icon-style", "not-a-valid-style");
+      raw.sync();
+    }
+
+    QObject root;
+    auto* prefs = new SanePreferences(
+        new QSettings(tempFile.fileName(), QSettings::IniFormat, &root), &root);
+    QCOMPARE(prefs->trayIconStyle->get(), QString("color"));
+
+    PreferenceWindow window(prefs);
+    window.show();
+    QCoreApplication::processEvents();
+
+    auto* combo = window.findChild<QComboBox*>("trayIconStyle");
+    auto* saveButton = window.findChild<QPushButton*>("saveButton");
+    auto* defaultsButton = window.findChild<QPushButton*>("defaultsButton");
+    auto* tabInterfaceButton = window.findChild<QPushButton*>("tabInterfaceButton");
+    QVERIFY(combo && saveButton && defaultsButton && tabInterfaceButton);
+
+    QCOMPARE(combo->currentData().toString(), QString("color"));
+    QVERIFY(combo->count() >= 2);
+
+    combo->setCurrentIndex(1);
+    QString selectedStyle = combo->currentData().toString();
+    QVERIFY(selectedStyle != "color");
+    emit saveButton->pressed();
+    QCOMPARE(prefs->trayIconStyle->get(), selectedStyle);
+
+    // Switch to Interface tab and restore defaults.
+    emit tabInterfaceButton->released();
+    emit defaultsButton->pressed();
+    QCOMPARE(combo->currentData().toString(), QString("color"));
+    emit saveButton->pressed();
+    QCOMPARE(prefs->trayIconStyle->get(), QString("color"));
+  }
+
+  void tray_icon_monochrome_spec_and_rendering() {
+    TrayData active{};
+    active.secondsToNextBreak = 600;
+    active.secondsFromLastBreakToNext = 1200;
+    active.bigBreakEnabled = true;
+    active.smallBreaksBeforeBigBreak = 1;
+
+    TrayIconSpec colorSpec = trayIconSpec(active, TrayIconStyle::Color);
+    QCOMPARE(colorSpec.baseIcon, QString(":/images/icon.png"));
+    QVERIFY(!colorSpec.tint.has_value());
+    QVERIFY(!colorSpec.isMask);
+    QVERIFY(colorSpec.arc.has_value());
+    QVERIFY(!colorSpec.dot.has_value());
+
+    TrayIconSpec lightSpec = trayIconSpec(active, TrayIconStyle::MonochromeLight);
+    QCOMPARE(lightSpec.baseIcon, QString(":/images/icon-symbolic.png"));
+    QVERIFY(lightSpec.tint.has_value());
+    QCOMPARE(*lightSpec.tint, QColor(255, 255, 255));
+    QVERIFY(!lightSpec.isMask);
+    QVERIFY(lightSpec.arc.has_value());
+    QCOMPARE(lightSpec.arc->light, QColor(255, 255, 255));
+    QCOMPARE(lightSpec.arc->dark.alpha(), 77);
+
+    QImage lightImg = renderTrayIcon(lightSpec).toImage();
+    QCOMPARE(lightImg.size(), QSize(256, 256));
+    // Active arc on left side (90..270 deg for 50% ratio) should be opaque white.
+    QColor leftArcPixel = lightImg.pixelColor(8, 128);
+    QCOMPARE(leftArcPixel.red(), 255);
+    QCOMPARE(leftArcPixel.green(), 255);
+    QCOMPARE(leftArcPixel.blue(), 255);
+    QCOMPARE(leftArcPixel.alpha(), 255);
+    // Unfilled track on right side should be translucent white.
+    QColor rightTrackPixel = lightImg.pixelColor(248, 128);
+    QCOMPARE(rightTrackPixel.red(), 255);
+    QVERIFY(rightTrackPixel.alpha() > 50 && rightTrackPixel.alpha() < 120);
+
+    // Dark monochrome tints pixels black.
+    TrayIconSpec darkSpec = trayIconSpec(active, TrayIconStyle::MonochromeDark);
+    QImage darkImg = renderTrayIcon(darkSpec).toImage();
+    QColor darkArcPixel = darkImg.pixelColor(8, 128);
+    QCOMPARE(darkArcPixel.red(), 0);
+    QCOMPARE(darkArcPixel.green(), 0);
+    QCOMPARE(darkArcPixel.blue(), 0);
+    QCOMPARE(darkArcPixel.alpha(), 255);
+
+    // Big break next adds monochrome dot with clear halo.
+    TrayData bigNext = active;
+    bigNext.smallBreaksBeforeBigBreak = 0;
+    TrayIconSpec bigSpec = trayIconSpec(bigNext, TrayIconStyle::MonochromeLight);
+    QVERIFY(bigSpec.dot.has_value());
+    QVERIFY(bigSpec.dotHalo);
+    QImage bigImg = renderTrayIcon(bigSpec).toImage();
+    QCOMPARE(bigImg.pixelColor(212, 44).alpha(), 255);
+
+    // Paused monochrome hides arc and dims eye opacity.
+    TrayData paused = active;
+    paused.pauseReasons = PauseReason::Idle;
+    TrayIconSpec pausedSpec = trayIconSpec(paused, TrayIconStyle::MonochromeLight);
+    QVERIFY(!pausedSpec.arc.has_value());
+    QVERIFY(!pausedSpec.dot.has_value());
+    QVERIFY(pausedSpec.tint.has_value());
+    QVERIFY(pausedSpec.tint->alphaF() < 0.6f);
+    QImage pausedImg = renderTrayIcon(pausedSpec).toImage();
+    QCOMPARE(pausedImg.pixelColor(8, 128).alpha(), 0);
+    int maxAlpha = 0;
+    for (int y = 0; y < pausedImg.height(); ++y) {
+      for (int x = 0; x < pausedImg.width(); ++x) {
+        maxAlpha = std::max(maxAlpha, pausedImg.pixelColor(x, y).alpha());
+      }
+    }
+    QVERIFY(maxAlpha > 80 && maxAlpha < 150);
+
+    // MonochromeAuto sets Qt mask flag on macOS only.
+    QIcon autoIcon =
+        renderTrayQIcon(trayIconSpec(active, TrayIconStyle::MonochromeAuto));
+#ifdef Q_OS_MAC
+    QVERIFY(autoIcon.isMask());
+#else
+    QVERIFY(!autoIcon.isMask());
+#endif
+  }
+
+  void status_tray_updates_icon_on_style_change_while_paused() {
+    QTemporaryFile tempFile;
+    QObject root;
+    SanePreferences* prefs = makePreferences(tempFile, &root);
+
+    StatusTray tray(prefs, &root);
+    auto* sysTray = tray.findChild<QSystemTrayIcon*>();
+    QVERIFY(sysTray != nullptr);
+
+    TrayData paused{};
+    paused.secondsToNextBreak = 600;
+    paused.secondsFromLastBreakToNext = 1200;
+    paused.pauseReasons = PauseReason::ExternalControl;
+    tray.update(paused);
+
+    QImage colorPaused = sysTray->icon().pixmap(64, 64).toImage();
+    prefs->trayIconStyle->set("monochrome-light");
+    QImage monoPaused = sysTray->icon().pixmap(64, 64).toImage();
+
+    QVERIFY(colorPaused != monoPaused);
   }
 };
 

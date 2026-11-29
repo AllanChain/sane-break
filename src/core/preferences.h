@@ -181,6 +181,7 @@ class SanePreferences : public QObject {
   Setting<bool>* bigBreakShowClock;
   Setting<bool>* bigBreakShowEndTime;
   Setting<bool>* bigBreakShowButtons;
+  Setting<QString>* trayIconStyle;
 
   Setting<int>* pauseOnIdleFor;
   Setting<int>* resetAfterPause;

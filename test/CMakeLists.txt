@@ -31,7 +31,9 @@ endforeach()
 # sane-idle static library.
 target_sources(test-idle-reader PRIVATE ${CMAKE_SOURCE_DIR}/src/idle/idle-reader.cpp)
 
-add_executable(test-pref-window test-pref-window.cpp)
+add_executable(
+  test-pref-window test-pref-window.cpp ${CMAKE_SOURCE_DIR}/resources/index.qrc
+)
 target_link_libraries(test-pref-window PRIVATE Qt::Test sane-gui)
 add_test(NAME test-pref-window COMMAND test-pref-window)
 add_dependencies(check test-pref-window)

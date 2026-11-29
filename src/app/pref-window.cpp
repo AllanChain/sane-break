@@ -237,6 +237,17 @@ void PreferenceWindow::setupReminderTab() {
 }
 
 void PreferenceWindow::setupInterfaceTab() {
+  ui->trayIconStyle->addItem(tr("Color"), "color");
+#ifdef Q_OS_MAC
+  ui->trayIconStyle->addItem(tr("Monochrome"), "monochrome-auto");
+#else
+  ui->trayIconStyle->addItem(tr("Monochrome (Light)"), "monochrome-light");
+  ui->trayIconStyle->addItem(tr("Monochrome (Dark)"), "monochrome-dark");
+#endif
+  controllers->add(PrefGroup::Interface,
+                   new PrefController<QComboBox, QString>(ui->trayIconStyle,
+                                                          preferences->trayIconStyle));
+
   controllers->add(
       PrefGroup::Interface,
       new PrefController<QSpinBox, int>(ui->flashSpeedBox, preferences->flashSpeed));

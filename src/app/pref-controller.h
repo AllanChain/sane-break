@@ -175,8 +175,22 @@ class PrefController<QComboBox, QString>
     connect(widget, &QComboBox::currentTextChanged, this,
             &PrefControllerBase::onChange);
   }
-  void setValue(QString value) override { widget->setEditText(value); }
-  void saveValue() override { setting->set(widget->currentText()); }
+  void setValue(QString value) override {
+    if (widget->isEditable()) {
+      widget->setEditText(value);
+    } else {
+      int index = widget->findData(value);
+      if (index >= 0) {
+        widget->setCurrentIndex(index);
+      } else if (widget->count() > 0) {
+        widget->setCurrentIndex(0);
+      }
+    }
+  }
+  void saveValue() override {
+    setting->set(widget->isEditable() ? widget->currentText()
+                                      : widget->currentData().toString());
+  }
 };
 
 template <>

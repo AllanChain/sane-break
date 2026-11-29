@@ -5,6 +5,7 @@
 #pragma once
 #include <QColor>
 #include <QContextMenuEvent>
+#include <QIcon>
 #include <QLabel>
 #include <QList>
 #include <QMenu>
@@ -16,6 +17,7 @@
 #include <optional>
 
 #include "core/app.h"
+#include "core/flags.h"
 #include "core/preferences.h"
 
 struct TrayArcSpec {
@@ -26,12 +28,16 @@ struct TrayArcSpec {
 
 struct TrayIconSpec {
   QString baseIcon;
-  std::optional<TrayArcSpec> arc;
-  std::optional<QColor> dot;
+  std::optional<QColor> tint = std::nullopt;
+  bool isMask = false;
+  std::optional<TrayArcSpec> arc = std::nullopt;
+  std::optional<QColor> dot = std::nullopt;
+  bool dotHalo = false;
 };
 
-TrayIconSpec trayIconSpec(TrayData data);
+TrayIconSpec trayIconSpec(TrayData data, TrayIconStyle style = TrayIconStyle::Color);
 QPixmap renderTrayIcon(TrayIconSpec spec);
+QIcon renderTrayQIcon(TrayIconSpec spec);
 
 class StatusTrayWindow : public QObject {
   Q_OBJECT
@@ -108,9 +114,12 @@ class StatusTray : public StatusTrayWindow {
   void onIconTrigger(QSystemTrayIcon::ActivationReason reason);
 
  private:
+  void refreshIcon();
+
   QSystemTrayIcon* icon;
   QTimer* flashTimer;
   QPixmap emptyIconPixmap;
+  std::optional<TrayData> lastData;
 };
 
 class StatusWindowWidget : public QWidget {

@@ -24,6 +24,14 @@ auto nonNegativeInt = [](int v) -> std::optional<QString> {
   if (v >= 0) return std::nullopt;
   return QStringLiteral("must not be negative");
 };
+auto validTrayIconStyle = [](const QString& v) -> std::optional<QString> {
+  if (v == "color" || v == "monochrome-light" || v == "monochrome-dark" ||
+      v == "monochrome-auto") {
+    return std::nullopt;
+  }
+  return QStringLiteral(
+      "must be one of color, monochrome-light, monochrome-dark, monochrome-auto");
+};
 
 void migrateSettings(QSettings* settings) {
   auto copy = [settings](const char* legacy,
@@ -155,6 +163,8 @@ SanePreferences::SanePreferences(QSettings* settings, QObject* parent)
       makeSetting<bool>(this, settings, "ui/big-break-show-end-time", false);
   bigBreakShowButtons =
       makeSetting<bool>(this, settings, "ui/big-break-show-buttons", true);
+  trayIconStyle = makeSetting<QString>(this, settings, "ui/tray-icon-style", "color",
+                                       validTrayIconStyle);
 
   pauseOnIdleFor =
       makeSetting<int>(this, settings, "pause/on-idle-for", 180, positiveInt);

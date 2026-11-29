@@ -6,12 +6,15 @@
 
 #include <qnamespace.h>
 
+#include <QGuiApplication>
+#include <QIcon>
 #include <QLabel>
 #include <QList>
 #include <QLocale>
 #include <QMessageBox>
 #include <QObject>
 #include <QPainter>
+#include <QPalette>
 #include <QPen>
 #include <QPixmap>
 #include <QPushButton>
@@ -242,47 +245,116 @@ void StatusTrayWindow::update(TrayData data) {
   }
 }
 
-TrayIconSpec trayIconSpec(TrayData data) {
-  if (data.pauseReasons || data.isBreaking ||
-      data.secondsToNextBreak > data.secondsFromLastBreakToNext)
-    return {.baseIcon = ":/images/icon-pause.png",
-            .arc = std::nullopt,
-            .dot = std::nullopt};
+namespace {
+constexpr float kInactiveOpacity = 0.45f;
+constexpr int kMonochromeTrackAlpha = 77;
+constexpr int kDotHaloMargin = 8;
 
+struct MonochromePalette {
+  QColor foreground;
+  bool isMask;
+};
+
+std::optional<MonochromePalette> resolveMonochromePalette(TrayIconStyle style) {
+  switch (style) {
+    case TrayIconStyle::Color:
+      return std::nullopt;
+    case TrayIconStyle::MonochromeLight:
+      return MonochromePalette{QColor(255, 255, 255), false};
+    case TrayIconStyle::MonochromeDark:
+      return MonochromePalette{QColor(0, 0, 0), false};
+    case TrayIconStyle::MonochromeAuto: {
+#ifdef Q_OS_MAC
+      return MonochromePalette{QColor(0, 0, 0), true};
+#else
+      bool darkTheme =
+          QGuiApplication::palette().color(QPalette::Window).lightness() < 128;
+      return MonochromePalette{darkTheme ? QColor(255, 255, 255) : QColor(0, 0, 0),
+                               false};
+#endif
+    }
+  }
+  return std::nullopt;
+}
+}  // namespace
+
+TrayIconSpec trayIconSpec(TrayData data, TrayIconStyle style) {
+  auto mono = resolveMonochromePalette(style);
+  bool inactive = data.pauseReasons || data.isBreaking ||
+                  data.secondsToNextBreak > data.secondsFromLastBreakToNext;
+
+  if (inactive) {
+    if (mono) {
+      QColor tint = mono->foreground;
+      tint.setAlphaF(kInactiveOpacity);
+      return {
+          .baseIcon = ":/images/icon-symbolic.png",
+          .tint = tint,
+          .isMask = mono->isMask,
+      };
+    }
+    return {.baseIcon = ":/images/icon-pause.png"};
+  }
+
+  float arcRatio = 0.0f;
   if (data.isInMeeting) {
-    float arcRatio =
-        data.meetingTotalSeconds > 0
-            ? float(data.meetingSecondsRemaining) / data.meetingTotalSeconds
-            : 0;
+    arcRatio = data.meetingTotalSeconds > 0
+                   ? float(data.meetingSecondsRemaining) / data.meetingTotalSeconds
+                   : 0.0f;
+  } else if (data.secondsFromLastBreakToNext > 0) {
+    arcRatio = float(data.secondsToNextBreak) / data.secondsFromLastBreakToNext;
+  }
+  bool showDot = !data.isInMeeting && !data.isFocusMode && data.bigBreakEnabled &&
+                 data.smallBreaksBeforeBigBreak == 0;
+
+  if (mono) {
+    QColor track = mono->foreground;
+    track.setAlpha(kMonochromeTrackAlpha);
     return {
-        .baseIcon = ":/images/icon-meeting.png",
-        .arc = TrayArcSpec{QColor(8, 47, 73), QColor(224, 242, 254), arcRatio},
-        .dot = std::nullopt,
+        .baseIcon = ":/images/icon-symbolic.png",
+        .tint = mono->foreground,
+        .isMask = mono->isMask,
+        .arc = TrayArcSpec{track, mono->foreground, arcRatio},
+        .dot = showDot ? std::optional(mono->foreground) : std::nullopt,
+        .dotHalo = showDot,
     };
   }
 
-  float arcRatio = float(data.secondsToNextBreak) / data.secondsFromLastBreakToNext;
+  if (data.isInMeeting) {
+    return {
+        .baseIcon = ":/images/icon-meeting.png",
+        .arc = TrayArcSpec{QColor(8, 47, 73), QColor(224, 242, 254), arcRatio},
+    };
+  }
 
   if (data.isFocusMode) {
     return {
         .baseIcon = ":/images/icon-focus.png",
         .arc =
             TrayArcSpec{QColor(0x58, 0x1c, 0x87), QColor(0xf3, 0xe8, 0xff), arcRatio},
-        .dot = std::nullopt,
     };
   }
 
   return {
       .baseIcon = ":/images/icon.png",
       .arc = TrayArcSpec{QColor(5, 46, 22), QColor(220, 252, 231), arcRatio},
-      .dot = data.bigBreakEnabled && data.smallBreaksBeforeBigBreak == 0
-                 ? std::optional(QColor(202, 138, 4))
-                 : std::nullopt,
+      .dot = showDot ? std::optional(QColor(202, 138, 4)) : std::nullopt,
   };
 }
 
 QPixmap renderTrayIcon(TrayIconSpec spec) {
   QPixmap pixmap(spec.baseIcon);
+  if (spec.tint) {
+    QPixmap tinted(pixmap.size());
+    tinted.fill(Qt::transparent);
+    QPainter tintPainter(&tinted);
+    tintPainter.drawPixmap(0, 0, pixmap);
+    tintPainter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+    tintPainter.fillRect(tinted.rect(), *spec.tint);
+    tintPainter.end();
+    pixmap = tinted;
+  }
+
   if (!spec.arc && !spec.dot) return pixmap;
 
   QPainter painter(&pixmap);
@@ -293,28 +365,58 @@ QPixmap renderTrayIcon(TrayIconSpec spec) {
   rect.setTopLeft(QPoint(8, 8));
 
   if (spec.arc) {
-    QPen pen(spec.arc->dark);
-    pen.setWidth(16);
-    painter.setPen(pen);
-    painter.drawArc(rect, 0, 360 * 16);
+    int spanAngle = std::clamp(int(360 * 16 * spec.arc->ratio), 0, 360 * 16);
+    if (spec.arc->dark.alpha() < 255) {
+      QPen pen(spec.arc->dark, 16, Qt::SolidLine, Qt::FlatCap);
+      if (spanAngle < 360 * 16) {
+        painter.setPen(pen);
+        painter.drawArc(rect, 90 * 16 + spanAngle, 360 * 16 - spanAngle);
+      }
+      if (spanAngle > 0) {
+        pen.setColor(spec.arc->light);
+        painter.setPen(pen);
+        painter.drawArc(rect, 90 * 16, spanAngle);
+      }
+    } else {
+      QPen pen(spec.arc->dark);
+      pen.setWidth(16);
+      painter.setPen(pen);
+      painter.drawArc(rect, 0, 360 * 16);
 
-    pen.setColor(spec.arc->light);
-    painter.setPen(pen);
-    int spanAngle = 360 * 16 * spec.arc->ratio;
-    painter.drawArc(rect, 90 * 16, spanAngle);
+      pen.setColor(spec.arc->light);
+      painter.setPen(pen);
+      painter.drawArc(rect, 90 * 16, spanAngle);
+    }
   }
 
   if (spec.dot) {
     int dotSize = 64;
     QRect dotRect(pixmap.width() - 12 - dotSize, 12, dotSize, dotSize);
+    if (spec.dotHalo) {
+      painter.save();
+      painter.setCompositionMode(QPainter::CompositionMode_Clear);
+      painter.setBrush(Qt::transparent);
+      painter.setPen(Qt::NoPen);
+      painter.drawEllipse(dotRect.adjusted(-kDotHaloMargin, -kDotHaloMargin,
+                                           kDotHaloMargin, kDotHaloMargin));
+      painter.restore();
+      painter.setPen(Qt::NoPen);
+    } else {
+      QPen pen;
+      pen.setWidth(0);
+      painter.setPen(pen);
+    }
     painter.setBrush(QBrush(*spec.dot));
-    QPen pen;
-    pen.setWidth(0);
-    painter.setPen(pen);
     painter.drawEllipse(dotRect);
   }
 
   return pixmap;
+}
+
+QIcon renderTrayQIcon(TrayIconSpec spec) {
+  QIcon icon(renderTrayIcon(spec));
+  icon.setIsMask(spec.isMask);
+  return icon;
 }
 
 StatusTray::StatusTray(SanePreferences* preferences, QObject* parent)
@@ -329,6 +431,9 @@ StatusTray::StatusTray(SanePreferences* preferences, QObject* parent)
   flashTimer = new QTimer(this);
   connect(flashTimer, &QTimer::timeout, this,
           [this]() { icon->setIcon(emptyIconPixmap); });
+
+  connect(preferences->trayIconStyle, &Setting<QString>::changed, this,
+          &StatusTray::refreshIcon);
 }
 void StatusTray::onIconTrigger(QSystemTrayIcon::ActivationReason reason) {
   switch (reason) {
@@ -346,9 +451,15 @@ void StatusTray::onIconTrigger(QSystemTrayIcon::ActivationReason reason) {
   }
 }
 void StatusTray::show() { icon->show(); }
+void StatusTray::refreshIcon() {
+  if (!lastData) return;
+  TrayIconStyle style = trayIconStyleFromId(preferences->trayIconStyle->get());
+  icon->setIcon(renderTrayQIcon(trayIconSpec(*lastData, style)));
+}
 void StatusTray::update(TrayData data) {
   StatusTrayWindow::update(data);
-  icon->setIcon(renderTrayIcon(trayIconSpec(data)));
+  lastData = data;
+  refreshIcon();
 
   int flashTrayFor = preferences->flashTrayFor->get();
   // Do flash in normal mode if flashing is configured and we are in the time range.

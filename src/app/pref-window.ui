@@ -1111,6 +1111,33 @@ QPushButton[flat=&quot;true&quot;]:checked {
           <widget class="QWidget" name="UIPage">
            <layout class="QVBoxLayout" name="verticalLayout_3">
             <item>
+             <widget class="QLabel" name="trayIconHeaderLabel">
+              <property name="text">
+               <string>&lt;h3&gt;Tray Icon&lt;/h3&gt;</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="trayIconStyleLayout">
+              <property name="spacing">
+               <number>20</number>
+              </property>
+              <item alignment="Qt::AlignmentFlag::AlignVCenter">
+               <widget class="QLabel" name="trayIconStyleLabel">
+                <property name="text">
+                 <string>Tray icon style</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item alignment="Qt::AlignmentFlag::AlignVCenter">
+               <widget class="QComboBox" name="trayIconStyle"/>
+              </item>
+             </layout>
+            </item>
+            <item>
              <widget class="QLabel" name="label_27">
               <property name="text">
                <string>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</string>

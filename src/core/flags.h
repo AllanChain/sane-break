@@ -73,3 +73,17 @@ inline QStringList pauseReasonIds(PauseReasons reasons) {
 }
 
 enum class BreakType { Small, Big };
+
+enum class TrayIconStyle {
+  Color,
+  MonochromeLight,
+  MonochromeDark,
+  MonochromeAuto,
+};
+
+inline TrayIconStyle trayIconStyleFromId(const QString& id) {
+  if (id == "monochrome-light") return TrayIconStyle::MonochromeLight;
+  if (id == "monochrome-dark") return TrayIconStyle::MonochromeDark;
+  if (id == "monochrome-auto") return TrayIconStyle::MonochromeAuto;
+  return TrayIconStyle::Color;
+}
