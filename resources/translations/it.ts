@@ -107,112 +107,112 @@
         <translation type="unfinished">Mostra questo testo di aiuto</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="198"/>
+        <location filename="../../src/core/cli.cpp" line="255"/>
         <source>Start the next break immediately</source>
         <translation type="unfinished">Avvia immediatamente la prossima pausa</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="201"/>
+        <location filename="../../src/core/cli.cpp" line="258"/>
         <source>Start the next big break immediately</source>
         <translation type="unfinished">Avvia immediatamente la prossima pausa lunga</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="204"/>
+        <location filename="../../src/core/cli.cpp" line="261"/>
         <source>Pause breaks by external control</source>
         <translation type="unfinished">Metti in pausa le pause tramite controllo esterno</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="207"/>
+        <location filename="../../src/core/cli.cpp" line="264"/>
         <source>Resume breaks paused by external control</source>
         <translation type="unfinished">Riprendi le pause messe in pausa tramite controllo esterno</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="210"/>
+        <location filename="../../src/core/cli.cpp" line="267"/>
         <source>Enable breaks by clearing all pause reasons</source>
         <translation type="unfinished">Abilita le pause cancellando tutti i motivi di pausa</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="214"/>
+        <location filename="../../src/core/cli.cpp" line="269"/>
         <source>Show current break status</source>
         <translation type="unfinished">Mostra lo stato attuale della pausa</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="222"/>
+        <location filename="../../src/core/cli.cpp" line="273"/>
         <source>Manage meeting or presentation mode</source>
         <translation type="unfinished">Gestisci la modalità riunione o presentazione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="227"/>
+        <location filename="../../src/core/cli.cpp" line="278"/>
         <source>Start meeting mode for a duration</source>
         <translation type="unfinished">Avvia la modalità riunione per una durata</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="230"/>
+        <location filename="../../src/core/cli.cpp" line="281"/>
         <source>Meeting duration, for example 45m, 2700s, or 1h</source>
         <translation type="unfinished">Durata della riunione, ad esempio 45m, 2700s o 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="234"/>
+        <location filename="../../src/core/cli.cpp" line="285"/>
         <source>Meeting reason</source>
         <translation type="unfinished">Motivo della riunione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="237"/>
+        <location filename="../../src/core/cli.cpp" line="288"/>
         <source>End meeting mode</source>
         <translation type="unfinished">Termina la modalità riunione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="240"/>
+        <location filename="../../src/core/cli.cpp" line="291"/>
         <source>Start a break immediately</source>
         <translation type="unfinished">Avvia una pausa immediatamente</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="243"/>
+        <location filename="../../src/core/cli.cpp" line="294"/>
         <source>Schedule the next break after this duration</source>
         <translation type="unfinished">Programma la prossima pausa dopo questa durata</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="248"/>
+        <location filename="../../src/core/cli.cpp" line="299"/>
         <source>Extend the current meeting</source>
         <translation type="unfinished">Estendi la riunione corrente</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="252"/>
+        <location filename="../../src/core/cli.cpp" line="303"/>
         <source>Duration to extend, for example 10m, 600s, or 1h</source>
         <translation type="unfinished">Durata dell&apos;estensione, ad esempio 10m, 600s o 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="259"/>
+        <location filename="../../src/core/cli.cpp" line="308"/>
         <source>Manage focus mode</source>
         <translation type="unfinished">Gestisci la modalità concentrazione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="264"/>
+        <location filename="../../src/core/cli.cpp" line="313"/>
         <source>Start focus mode for a duration</source>
         <translation type="unfinished">Avvia la modalità concentrazione per una durata</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="267"/>
+        <location filename="../../src/core/cli.cpp" line="316"/>
         <source>Focus duration, for example 50m, 3000s, or 1h</source>
         <translation type="unfinished">Durata della concentrazione, ad esempio 50m, 3000s o 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="271"/>
+        <location filename="../../src/core/cli.cpp" line="320"/>
         <source>Focus reason</source>
         <translation type="unfinished">Motivo della concentrazione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="274"/>
+        <location filename="../../src/core/cli.cpp" line="323"/>
         <source>End focus mode</source>
         <translation type="unfinished">Termina la modalità concentrazione</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="278"/>
+        <location filename="../../src/core/cli.cpp" line="326"/>
         <source>Postpone the next break</source>
         <translation type="unfinished">Rimanda la prossima pausa</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="282"/>
+        <location filename="../../src/core/cli.cpp" line="330"/>
         <source>Duration to postpone, for example 10m, 600s, or 1h. Bare numbers are minutes.</source>
         <translation type="unfinished">Durata del rimando, ad esempio 10m, 600s o 1h. I numeri nudi sono minuti.</translation>
     </message>
@@ -220,27 +220,30 @@
 <context>
     <name>CommandIpc</name>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="63"/>
+        <location filename="../../src/core/command-ipc.cpp" line="114"/>
+        <location filename="../../src/core/command-ipc.cpp" line="243"/>
         <source>Timed out while waiting for a response.</source>
         <translation type="unfinished">Timeout in attesa di una risposta.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="75"/>
+        <location filename="../../src/core/command-ipc.cpp" line="69"/>
+        <location filename="../../src/core/command-ipc.cpp" line="103"/>
+        <location filename="../../src/core/command-ipc.cpp" line="166"/>
         <source>Received an invalid response from Sane Break.</source>
         <translation type="unfinished">Ricevuta una risposta non valida da Sane Break.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="123"/>
+        <location filename="../../src/core/command-ipc.cpp" line="292"/>
         <source>No running Sane Break instance is available.</source>
         <translation type="unfinished">Nessuna istanza di Sane Break in esecuzione disponibile.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="132"/>
+        <location filename="../../src/core/command-ipc.cpp" line="303"/>
         <source>Timed out while sending the command.</source>
         <translation type="unfinished">Timeout durante l&apos;invio del comando.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="184"/>
+        <location filename="../../src/core/command-ipc.cpp" line="200"/>
         <source>Unsupported command version.</source>
         <translation type="unfinished">Versione del comando non supportata.</translation>
     </message>
@@ -370,12 +373,12 @@
 <context>
     <name>HeadsUpWindow</name>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="97"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="107"/>
         <source>Break soon</source>
         <translation type="unfinished">Pausa imminente</translation>
     </message>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="106"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="116"/>
         <source>Click to start</source>
         <translation type="unfinished">Clicca per iniziare</translation>
     </message>
@@ -488,37 +491,37 @@
 <context>
     <name>MeetingWindow</name>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="83"/>
+        <location filename="../../src/app/meeting-window.cpp" line="81"/>
         <source>tomorrow at %1</source>
         <translation type="unfinished">domani alle %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="90"/>
+        <location filename="../../src/app/meeting-window.cpp" line="88"/>
         <source>Choose a future end time and enter at least %1 characters.</source>
         <translation type="unfinished">Scegli un&apos;ora di fine futura e inserisci almeno %1 caratteri.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="100"/>
+        <location filename="../../src/app/meeting-window.cpp" line="98"/>
         <source>Choose an end time later than now.</source>
         <translation type="unfinished">Scegli un&apos;ora di fine successiva a quella attuale.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="103"/>
+        <location filename="../../src/app/meeting-window.cpp" line="101"/>
         <source>Choose a later time today, or a tomorrow time before %1.</source>
         <translation type="unfinished">Scegli un orario successivo oggi, oppure un orario di domani prima delle %1.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="114"/>
+        <location filename="../../src/app/meeting-window.cpp" line="112"/>
         <source>Optional — briefly describe what you&apos;re working on.</source>
         <translation type="unfinished">Facoltativo: descrivi brevemente su cosa stai lavorando.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="117"/>
+        <location filename="../../src/app/meeting-window.cpp" line="115"/>
         <source>Enter at least %1 characters.</source>
         <translation type="unfinished">Inserisci almeno %1 caratteri.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="124"/>
+        <location filename="../../src/app/meeting-window.cpp" line="122"/>
         <source>Add a little more detail.</source>
         <translation type="unfinished">Aggiungi qualche dettaglio in più.</translation>
     </message>
@@ -599,14 +602,14 @@
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1940"/>
-        <location filename="../../src/app/pref-window.ui" line="1978"/>
+        <location filename="../../src/app/pref-window.ui" line="1967"/>
+        <location filename="../../src/app/pref-window.ui" line="2005"/>
         <source>Bell before breaks</source>
         <translation>Suono prima delle pause</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1895"/>
-        <location filename="../../src/app/pref-window.ui" line="2020"/>
+        <location filename="../../src/app/pref-window.ui" line="1922"/>
+        <location filename="../../src/app/pref-window.ui" line="2047"/>
         <source>Bell after breaks</source>
         <translation>Suono dopo le pause</translation>
     </message>
@@ -679,13 +682,13 @@
         <translation type="unfinished">Chiudi le finestre subito dopo la fine della pausa lunga</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1131"/>
+        <location filename="../../src/app/pref-window.ui" line="1158"/>
         <source>Flash speed</source>
         <translation>Velocità flash</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1193"/>
-        <location filename="../../src/app/pref-window.ui" line="1226"/>
+        <location filename="../../src/app/pref-window.ui" line="1220"/>
+        <location filename="../../src/app/pref-window.ui" line="1253"/>
         <source>(One line per message)</source>
         <translation>(Una riga per messaggio)</translation>
     </message>
@@ -721,37 +724,37 @@
 &lt;p&gt;Componenti dell&apos;interfaccia utente da mostrare nel prompt e nella finestra a schermo intero.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1263"/>
-        <location filename="../../src/app/pref-window.ui" line="1309"/>
+        <location filename="../../src/app/pref-window.ui" line="1290"/>
+        <location filename="../../src/app/pref-window.ui" line="1336"/>
         <source>Time when break ends</source>
         <translation type="unfinished">Orario di fine pausa</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1284"/>
-        <location filename="../../src/app/pref-window.ui" line="1330"/>
+        <location filename="../../src/app/pref-window.ui" line="1311"/>
+        <location filename="../../src/app/pref-window.ui" line="1357"/>
         <source>Countdown timer</source>
         <translation>Timer conto alla rovescia</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1256"/>
-        <location filename="../../src/app/pref-window.ui" line="1302"/>
+        <location filename="../../src/app/pref-window.ui" line="1283"/>
+        <location filename="../../src/app/pref-window.ui" line="1329"/>
         <source>Progress bar</source>
         <translation>Barra di avanzamento</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1270"/>
-        <location filename="../../src/app/pref-window.ui" line="1316"/>
+        <location filename="../../src/app/pref-window.ui" line="1297"/>
+        <location filename="../../src/app/pref-window.ui" line="1343"/>
         <source>Clock</source>
         <translation>Orologio</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1277"/>
-        <location filename="../../src/app/pref-window.ui" line="1323"/>
+        <location filename="../../src/app/pref-window.ui" line="1304"/>
+        <location filename="../../src/app/pref-window.ui" line="1350"/>
         <source>Buttons</source>
         <translation>Pulsanti</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1339"/>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
         <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
 All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
         <translation>&lt;h3&gt; Tema del colore&lt;/h3&gt;
@@ -762,7 +765,7 @@ Tutti i colori sono in formato &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
         <translation type="vanished">Pausa lunga</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1525"/>
+        <location filename="../../src/app/pref-window.ui" line="1552"/>
         <source>Message</source>
         <translation>Messaggio</translation>
     </message>
@@ -775,27 +778,27 @@ Tutti i colori sono in formato &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
         <translation type="vanished">Sfondo</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1542"/>
+        <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
         <translation>Conto alla rovescia</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1592"/>
+        <location filename="../../src/app/pref-window.ui" line="1619"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Condizioni per la pausa&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="1840"/>
         <source>Long pause threshold</source>
         <translation>Soglia pausa lunga</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1867"/>
+        <location filename="../../src/app/pref-window.ui" line="1894"/>
         <source>Short pause threshold</source>
         <translation>Soglia pausa breve</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2126"/>
+        <location filename="../../src/app/pref-window.ui" line="2188"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -805,17 +808,17 @@ schermo si chiuderà 2 minuti dopo l&apos;inizio della pausa, a condizione che n
 Pausa. Se la pausa è più lunga di 2 minuti, lo schermo sarà bloccato indipendentemente.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2131"/>
+        <location filename="../../src/app/pref-window.ui" line="2193"/>
         <source>Automatic screen lock after break start</source>
         <translation>Blocco dello schermo automatico dopo l&apos;inizio della pausa</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2077"/>
+        <location filename="../../src/app/pref-window.ui" line="2104"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Aiutaci a tradurre!&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2248"/>
+        <location filename="../../src/app/pref-window.ui" line="2312"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -854,34 +857,34 @@ v%1
         <translation type="vanished">&lt;h3&gt;Aspetto Prompt&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1892"/>
-        <location filename="../../src/app/pref-window.ui" line="1937"/>
+        <location filename="../../src/app/pref-window.ui" line="1919"/>
+        <location filename="../../src/app/pref-window.ui" line="1964"/>
         <source>Try restart Sane Break if no sound</source>
         <translation>Prova a riavviare Sane Break se non suona</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1909"/>
-        <location filename="../../src/app/pref-window.ui" line="1923"/>
-        <location filename="../../src/app/pref-window.ui" line="1985"/>
-        <location filename="../../src/app/pref-window.ui" line="1999"/>
+        <location filename="../../src/app/pref-window.ui" line="1936"/>
+        <location filename="../../src/app/pref-window.ui" line="1950"/>
+        <location filename="../../src/app/pref-window.ui" line="2012"/>
+        <location filename="../../src/app/pref-window.ui" line="2026"/>
         <source>Play</source>
         <translation>Riproduci</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1601"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation>Sane Break andrà in pausa se non rileva nessuna attività per questo numero di minuti</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1604"/>
+        <location filename="../../src/app/pref-window.ui" line="1631"/>
         <source>Pause if idle for</source>
         <translation>Pausa se inattivo per</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="1883"/>
+        <location filename="../../src/app/pref-window.ui" line="1910"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Pause Brevi&lt;/h3&gt;</translation>
     </message>
@@ -890,9 +893,9 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
         <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1645"/>
-        <location filename="../../src/app/pref-window.ui" line="1797"/>
-        <location filename="../../src/app/pref-window.ui" line="1851"/>
+        <location filename="../../src/app/pref-window.ui" line="1672"/>
+        <location filename="../../src/app/pref-window.ui" line="1824"/>
+        <location filename="../../src/app/pref-window.ui" line="1878"/>
         <source> min</source>
         <translation> min</translation>
     </message>
@@ -921,7 +924,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="391"/>
         <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="1956"/>
+        <location filename="../../src/app/pref-window.ui" line="1983"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Pause lunghe&lt;/h3&gt;</translation>
     </message>
@@ -1008,26 +1011,36 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Icona nella barra&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <source>Tray icon style</source>
+        <translation type="unfinished">Stile dell&apos;icona nella barra</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1143"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Prompt lampeggiante&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1175"/>
+        <location filename="../../src/app/pref-window.ui" line="1202"/>
         <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Pausa a schermo intero&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1200"/>
+        <location filename="../../src/app/pref-window.ui" line="1227"/>
         <source>Big break messages:</source>
         <translation type="unfinished">Messaggi pausa lunga:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1210"/>
+        <location filename="../../src/app/pref-window.ui" line="1237"/>
         <source>Small break messages:</source>
         <translation type="unfinished">Messaggi pausa breve:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1235"/>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
 
 &lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
@@ -1036,109 +1049,111 @@ v%1
 &lt;p&gt;Componenti dell&apos;interfaccia utente da mostrare nella finestra di pausa a schermo intero. La barra di avanzamento appare anche nel prompt lampeggiante.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1247"/>
-        <location filename="../../src/app/pref-window.ui" line="1347"/>
+        <location filename="../../src/app/pref-window.ui" line="1274"/>
+        <location filename="../../src/app/pref-window.ui" line="1374"/>
         <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Pausa breve&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1293"/>
-        <location filename="../../src/app/pref-window.ui" line="1430"/>
+        <location filename="../../src/app/pref-window.ui" line="1320"/>
+        <location filename="../../src/app/pref-window.ui" line="1457"/>
         <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;Pausa lunga&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1359"/>
-        <location filename="../../src/app/pref-window.ui" line="1442"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
+        <location filename="../../src/app/pref-window.ui" line="1469"/>
         <source>Background color</source>
         <translation type="unfinished">Colore di sfondo</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1376"/>
-        <location filename="../../src/app/pref-window.ui" line="1459"/>
+        <location filename="../../src/app/pref-window.ui" line="1403"/>
+        <location filename="../../src/app/pref-window.ui" line="1486"/>
         <source>Prompt flash</source>
         <translation type="unfinished">Lampeggio del prompt</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1397"/>
-        <location filename="../../src/app/pref-window.ui" line="1480"/>
+        <location filename="../../src/app/pref-window.ui" line="1424"/>
+        <location filename="../../src/app/pref-window.ui" line="1507"/>
         <source>Background image</source>
         <translation type="unfinished">Immagine di sfondo</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1407"/>
-        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1434"/>
+        <location filename="../../src/app/pref-window.ui" line="1517"/>
+        <location filename="../../src/app/pref-window.ui" line="2158"/>
         <source>None</source>
         <translation type="unfinished">Nessuno</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1421"/>
-        <location filename="../../src/app/pref-window.ui" line="1504"/>
+        <location filename="../../src/app/pref-window.ui" line="1448"/>
+        <location filename="../../src/app/pref-window.ui" line="1531"/>
+        <location filename="../../src/app/pref-window.ui" line="2172"/>
         <source>Clear</source>
         <translation type="unfinished">Cancella</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1513"/>
+        <location filename="../../src/app/pref-window.ui" line="1540"/>
         <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Condivisi&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1568"/>
+        <location filename="../../src/app/pref-window.ui" line="1595"/>
         <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;Per visualizzare in anteprima le finestre di pausa, salva prima tutte le modifiche. L&apos;anteprima inizia con un prompt lampeggiante di 2 secondi, seguito da una pausa a schermo intero di 4 secondi. Apparirà prima una finestra di pausa breve, poi una finestra di pausa lunga.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1578"/>
+        <location filename="../../src/app/pref-window.ui" line="1605"/>
         <source>Preview Break Windows</source>
         <translation type="unfinished">Anteprima finestre di pausa</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1663"/>
+        <location filename="../../src/app/pref-window.ui" line="1690"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation type="unfinished">I lettori video, le presentazioni e alcuni giochi impediscono allo schermo di andare in sospensione. Quando attivato, ciò viene conteggiato come attività, quindi la pausa per inattività non verrà attivata mentre sono in esecuzione; quando disattivato, viene conteggiato solo il tuo input effettivo. L&apos;efficacia varia a seconda della piattaforma: completa su Wayland con ext-idle-notify; miglior tentativo su X11, dove viene rilevata solo l&apos;inibizione basata su XScreenSaverSuspend.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1666"/>
+        <location filename="../../src/app/pref-window.ui" line="1693"/>
         <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
         <translation type="unfinished">Quando un&apos;app mantiene lo schermo acceso, considerala come attività (ad es. riproduzione video)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1673"/>
+        <location filename="../../src/app/pref-window.ui" line="1700"/>
         <source>Pause on battery</source>
         <translation type="unfinished">Pausa su batteria</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1680"/>
+        <location filename="../../src/app/pref-window.ui" line="1707"/>
         <source>Pause breaks when any of the following program is running:</source>
         <translation>Interrompi pause quando uno dei seguenti programmi è in esecuzione:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1687"/>
+        <location filename="../../src/app/pref-window.ui" line="1714"/>
         <source>(Write one program name per line)</source>
         <translation type="unfinished">(Scrivi un nome di programma per riga)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1694"/>
+        <location filename="../../src/app/pref-window.ui" line="1721"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Monitor esterni&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1701"/>
+        <location filename="../../src/app/pref-window.ui" line="1728"/>
         <source>Pause when unknown monitor is connected</source>
         <translation type="unfinished">Pausa quando viene collegato un monitor sconosciuto</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1723"/>
+        <location filename="../../src/app/pref-window.ui" line="1750"/>
         <source>Mark currently connected monitors as known</source>
         <translation type="unfinished">Contrassegna i monitor attualmente collegati come noti</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1743"/>
+        <location filename="../../src/app/pref-window.ui" line="1770"/>
         <source>Remove selected</source>
         <translation type="unfinished">Rimuovi selezionati</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1752"/>
+        <location filename="../../src/app/pref-window.ui" line="1779"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
 &lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
@@ -1153,12 +1168,13 @@ v%1
 &lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1414"/>
-        <location filename="../../src/app/pref-window.ui" line="1497"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1930"/>
-        <location filename="../../src/app/pref-window.ui" line="1992"/>
-        <location filename="../../src/app/pref-window.ui" line="2006"/>
+        <location filename="../../src/app/pref-window.ui" line="1441"/>
+        <location filename="../../src/app/pref-window.ui" line="1524"/>
+        <location filename="../../src/app/pref-window.ui" line="1943"/>
+        <location filename="../../src/app/pref-window.ui" line="1957"/>
+        <location filename="../../src/app/pref-window.ui" line="2019"/>
+        <location filename="../../src/app/pref-window.ui" line="2033"/>
+        <location filename="../../src/app/pref-window.ui" line="2165"/>
         <source>Browse</source>
         <translation type="unfinished">Sfoglia</translation>
     </message>
@@ -1173,62 +1189,77 @@ v%1
         <translation type="unfinished">Quando attivi la modalità concentrazione dalla barra, le pause seguiranno questo programma invece di quello normale. Usalo per pause più brevi quando devi mantenere la concentrazione.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2032"/>
+        <location filename="../../src/app/pref-window.ui" line="2059"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation type="unfinished">&lt;strong&gt;Suggerimento&lt;/strong&gt;: Usa &lt;i&gt;Sfoglia&lt;/i&gt; per selezionare un file audio personalizzato. Una copia del file verrà salvata in modo che possa essere sempre riprodotta.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2070"/>
+        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Configuration file</source>
         <translation>File di configurazione</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2100"/>
+        <location filename="../../src/app/pref-window.ui" line="2127"/>
         <source>Database file</source>
         <translation type="unfinished">File del database</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
+        <translation type="unfinished">Comando o script eseguito sugli eventi di pausa e interruzione (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2149"/>
+        <source>Lifecycle hook script</source>
+        <translation type="unfinished">Script di aggancio del ciclo di vita</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2208"/>
         <source>Launch Sane Break at start up</source>
         <translation type="unfinished">Avvia Sane Break all&apos;avvio</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2272"/>
+        <location filename="../../src/app/pref-window.ui" line="2421"/>
+        <source>Website &amp;&amp; User Guide</source>
+        <translation type="unfinished">Sito web &amp;&amp; Guida utente</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2453"/>
         <source>Get the Source Code</source>
         <translation>Ottieni il codice sorgente</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2301"/>
+        <location filename="../../src/app/pref-window.ui" line="2485"/>
         <source>Help Us Translate!</source>
         <translation>Aiutaci a tradurre!</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2334"/>
+        <location filename="../../src/app/pref-window.ui" line="2576"/>
         <source>Revert to Last Saved</source>
         <translation type="unfinished">Ripristina ultima impostazione salvata</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2048"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>Language</source>
         <translation>Lingua</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2087"/>
+        <location filename="../../src/app/pref-window.ui" line="2114"/>
         <source>Change of language will take effect after app restart.</source>
         <translation>Il cambio della lingua avrà effetto dopo il riavvio dell&apos;app.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2519"/>
         <source>Third-party Libraries Licenses</source>
         <translation>Licenze librerie di terze parti</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2341"/>
+        <location filename="../../src/app/pref-window.ui" line="2583"/>
         <source>Defaults</source>
         <translation>Predefiniti</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2364"/>
+        <location filename="../../src/app/pref-window.ui" line="2606"/>
         <source>Save</source>
         <translation>Salva</translation>
     </message>
@@ -1236,9 +1267,9 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="533"/>
-        <location filename="../../src/app/pref-window.cpp" line="534"/>
-        <location filename="../../src/app/pref-window.cpp" line="535"/>
+        <location filename="../../src/app/pref-window.cpp" line="471"/>
+        <location filename="../../src/app/pref-window.cpp" line="472"/>
+        <location filename="../../src/app/pref-window.cpp" line="473"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n minuto</numerusform>
@@ -1246,8 +1277,8 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="178"/>
-        <location filename="../../src/app/pref-window.cpp" line="224"/>
+        <location filename="../../src/app/pref-window.cpp" line="113"/>
+        <location filename="../../src/app/pref-window.cpp" line="131"/>
         <source>Every %n min</source>
         <translation type="unfinished">
             <numerusform>Ogni %n min</numerusform>
@@ -1255,7 +1286,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="532"/>
+        <location filename="../../src/app/pref-window.cpp" line="470"/>
         <source>%n sec</source>
         <translation type="unfinished">
             <numerusform>%n secondo</numerusform>
@@ -1263,52 +1294,77 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="531"/>
+        <location filename="../../src/app/pref-window.cpp" line="469"/>
         <source>Disabled</source>
         <translation>Disattivato</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="541"/>
+        <location filename="../../src/app/pref-window.cpp" line="243"/>
+        <source>Color</source>
+        <translation type="unfinished">Colore</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="245"/>
+        <source>Monochrome</source>
+        <translation type="unfinished">Monocromatico</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="247"/>
+        <source>Monochrome (Light)</source>
+        <translation type="unfinished">Monocromatico (Chiaro)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="248"/>
+        <source>Monochrome (Dark)</source>
+        <translation type="unfinished">Monocromatico (Scuro)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="479"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation type="unfinished">Inizia la prossima pausa dopo aver fatto clic col tasto centrale sull&apos;icona nella barra</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="546"/>
+        <location filename="../../src/app/pref-window.cpp" line="484"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation type="unfinished">Inizia la prossima pausa dopo aver fatto doppio clic sull&apos;icona nella barra</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="624"/>
+        <location filename="../../src/app/pref-window.cpp" line="644"/>
         <source>Save</source>
         <translation>Salva</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="625"/>
+        <location filename="../../src/app/pref-window.cpp" line="645"/>
         <source>Discard</source>
         <translation>Scarta</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="626"/>
+        <location filename="../../src/app/pref-window.cpp" line="646"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="671"/>
+        <location filename="../../src/app/pref-window.cpp" line="684"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation type="unfinished">Impossibile salvare una copia del file selezionato.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="679"/>
+        <location filename="../../src/app/pref-window.cpp" line="692"/>
         <source>Select Sound File</source>
         <translation type="unfinished">Seleziona file audio</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="680"/>
+        <location filename="../../src/app/pref-window.cpp" line="693"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation type="unfinished">File audio (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="670"/>
+        <location filename="../../src/app/pref-window.cpp" line="714"/>
+        <source>Select Hook Script</source>
+        <translation type="unfinished">Seleziona script di aggancio</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="683"/>
         <source>Error</source>
         <translation type="unfinished">Errore</translation>
     </message>
@@ -1317,12 +1373,12 @@ v%1
         <translation type="obsolete">Impossibile salvare una copia del file audio selezionato.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="690"/>
+        <location filename="../../src/app/pref-window.cpp" line="703"/>
         <source>Select Background Image</source>
         <translation type="unfinished">Seleziona immagine di sfondo</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="691"/>
+        <location filename="../../src/app/pref-window.cpp" line="704"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation type="unfinished">File immagine (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
@@ -1331,17 +1387,17 @@ v%1
         <translation type="obsolete">Impossibile salvare una copia del file immagine selezionato.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="511"/>
+        <location filename="../../src/app/pref-window.cpp" line="449"/>
         <source>Setting autostart failed</source>
         <translation type="unfinished">Impostazione avvio automatico fallita</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="621"/>
+        <location filename="../../src/app/pref-window.cpp" line="641"/>
         <source>The preferences have been modified.</source>
         <translation>Le impostazioni sono state modificate.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="622"/>
+        <location filename="../../src/app/pref-window.cpp" line="642"/>
         <source>Do you want to save your changes?</source>
         <translation>Vuoi salvare i tuoi cambiamenti?</translation>
     </message>
@@ -1364,37 +1420,37 @@ v%1
         <translation type="unfinished">Devi installare l&apos;estensione shell se stai usando GNOME. Altrimenti, Sane Break è quasi inutilizzabile</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="81"/>
+        <location filename="../../src/app/main.cpp" line="82"/>
         <source>Unexpected GUI argument: %1</source>
         <translation type="unfinished">Argomento GUI imprevisto: %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="107"/>
+        <location filename="../../src/app/main.cpp" line="108"/>
         <source>Another instance of Sane Break is running.</source>
         <translation>Un&apos;altra istanza di Sane Break è in esecuzione.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="108"/>
+        <location filename="../../src/app/main.cpp" line="109"/>
         <source>Please quit the old instance before starting a new one. If the previous instance has already exited, you can start a new one anyway.</source>
         <translation type="unfinished">Chiudi la vecchia istanza prima di avviarne una nuova. Se l&apos;istanza precedente è già stata chiusa, puoi comunque avviarne una nuova.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="113"/>
+        <location filename="../../src/app/main.cpp" line="114"/>
         <source>Quit</source>
         <translation type="unfinished">Esci</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="115"/>
+        <location filename="../../src/app/main.cpp" line="116"/>
         <source>Start Anyway</source>
         <translation type="unfinished">Avvia comunque</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="122"/>
+        <location filename="../../src/app/main.cpp" line="123"/>
         <source>Could not start because another instance is still running. Please manually delete &quot;%1&quot; and try again.</source>
         <translation type="unfinished">Impossibile avviare perché un&apos;altra istanza è ancora in esecuzione. Elimina manualmente &quot;%1&quot; e riprova.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="155"/>
+        <location filename="../../src/app/main.cpp" line="156"/>
         <source>Could not start command server: %1</source>
         <translation type="unfinished">Impossibile avviare il server dei comandi: %1</translation>
     </message>
@@ -1406,48 +1462,48 @@ v%1
 <context>
     <name>SaneBreakApp</name>
     <message>
-        <location filename="../../src/app/app.cpp" line="170"/>
+        <location filename="../../src/app/app.cpp" line="182"/>
         <source>No further postpones are allowed.</source>
         <translation type="unfinished">Non è consentito ulteriore rimando.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="163"/>
-        <location filename="../../src/app/app.cpp" line="172"/>
+        <location filename="../../src/app/app.cpp" line="175"/>
+        <location filename="../../src/app/app.cpp" line="184"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="160"/>
+        <location filename="../../src/app/app.cpp" line="172"/>
         <source>Cannot postpone during focus mode.</source>
         <translation type="unfinished">Non è possibile rimandare durante la modalità concentrazione.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="161"/>
+        <location filename="../../src/app/app.cpp" line="173"/>
         <source>End focus mode first if you want to postpone.</source>
         <translation type="unfinished">Termina prima la modalità concentrazione se vuoi rimandare.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="169"/>
+        <location filename="../../src/app/app.cpp" line="181"/>
         <source>You have already postponed this break once.</source>
         <translation type="unfinished">Hai già rimandato questa pausa una volta.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="207"/>
+        <location filename="../../src/app/app.cpp" line="228"/>
         <source>Are you sure to quit Sane Break?</source>
         <translation>Vuoi chiudere Sane Break?</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="208"/>
+        <location filename="../../src/app/app.cpp" line="229"/>
         <source>You can postpone the breaks instead.</source>
         <translation>Puoi rimandare le pause invece.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="210"/>
+        <location filename="../../src/app/app.cpp" line="231"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="211"/>
+        <location filename="../../src/app/app.cpp" line="232"/>
         <source>Postpone</source>
         <translation type="unfinished">Posponi</translation>
     </message>
@@ -1470,7 +1526,7 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="212"/>
+        <location filename="../../src/app/app.cpp" line="233"/>
         <source>Yes</source>
         <translation>Sì</translation>
     </message>
@@ -1478,12 +1534,12 @@ v%1
 <context>
     <name>SanePreferences</name>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="102"/>
+        <location filename="../../src/core/preferences.cpp" line="133"/>
         <source>Time for a small break</source>
         <translation>Tempo per una pausa breve</translation>
     </message>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="105"/>
+        <location filename="../../src/core/preferences.cpp" line="137"/>
         <source>Time for a big break</source>
         <translation>Tempo per una pausa lunga</translation>
     </message>
@@ -1570,15 +1626,15 @@ v%1
 <context>
     <name>StatusTrayWindow</name>
     <message>
-        <location filename="../../src/app/tray.cpp" line="58"/>
+        <location filename="../../src/app/tray.cpp" line="62"/>
         <source>Postpone</source>
         <translation>Posponi</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="137"/>
-        <location filename="../../src/app/tray.cpp" line="154"/>
-        <location filename="../../src/app/tray.cpp" line="155"/>
-        <location filename="../../src/app/tray.cpp" line="174"/>
+        <location filename="../../src/app/tray.cpp" line="139"/>
+        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="157"/>
+        <location filename="../../src/app/tray.cpp" line="176"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n min</numerusform>
@@ -1586,54 +1642,54 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="95"/>
+        <location filename="../../src/app/tray.cpp" line="99"/>
         <source>Enable Break</source>
         <translation type="unfinished">Abilita pausa</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="102"/>
+        <location filename="../../src/app/tray.cpp" line="106"/>
         <source>Preferences</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="107"/>
+        <location filename="../../src/app/tray.cpp" line="111"/>
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="210"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="212"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>big break</source>
         <translation>pausa lunga</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="211"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="213"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>small break</source>
         <translation>pausa breve</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="185"/>
+        <location filename="../../src/app/tray.cpp" line="187"/>
         <source>Next break after %1</source>
         <translation type="unfinished">Prossima pausa dopo %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="51"/>
+        <location filename="../../src/app/tray.cpp" line="55"/>
         <source>Take a small break instead</source>
         <translation type="unfinished">Fai una pausa breve invece</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="66"/>
+        <location filename="../../src/app/tray.cpp" line="70"/>
         <source>Meeting Mode</source>
         <translation type="unfinished">Modalità riunione</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="70"/>
+        <location filename="../../src/app/tray.cpp" line="74"/>
         <source>Focus Mode</source>
         <translation type="unfinished">Modalità concentrazione</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="76"/>
+        <location filename="../../src/app/tray.cpp" line="80"/>
         <source>End Focus &amp;&amp; Break</source>
         <translation type="unfinished">Termina concentrazione &amp;&amp; Pausa</translation>
     </message>
@@ -1642,13 +1698,13 @@ v%1
         <translation type="obsolete">Termina riunione &amp;&amp; Pausa ora</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="84"/>
+        <location filename="../../src/app/tray.cpp" line="88"/>
         <source>Extend Meeting</source>
         <translation type="unfinished">Estendi riunione</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="92"/>
-        <location filename="../../src/app/tray.cpp" line="93"/>
+        <location filename="../../src/app/tray.cpp" line="96"/>
+        <location filename="../../src/app/tray.cpp" line="97"/>
         <source>%n more minutes</source>
         <translation type="unfinished">
             <numerusform>%n altro minuto</numerusform>
@@ -1656,7 +1712,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="94"/>
+        <location filename="../../src/app/tray.cpp" line="98"/>
         <source>%n more hours</source>
         <translation type="unfinished">
             <numerusform>%n altra ora</numerusform>
@@ -1664,19 +1720,19 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="104"/>
+        <location filename="../../src/app/tray.cpp" line="108"/>
         <source>Statistics</source>
         <translation type="unfinished">Statistiche</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="142"/>
-        <location filename="../../src/app/tray.cpp" line="165"/>
-        <location filename="../../src/app/tray.cpp" line="179"/>
+        <location filename="../../src/app/tray.cpp" line="144"/>
+        <location filename="../../src/app/tray.cpp" line="167"/>
+        <location filename="../../src/app/tray.cpp" line="181"/>
         <source>Custom…</source>
         <translation type="unfinished">Personalizzato…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="158"/>
         <source>%n hours</source>
         <translation type="unfinished">
             <numerusform>%n ora</numerusform>
@@ -1684,32 +1740,32 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="187"/>
+        <location filename="../../src/app/tray.cpp" line="189"/>
         <source>Next big break after %1</source>
         <translation type="unfinished">Prossima pausa lunga dopo %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="208"/>
+        <location filename="../../src/app/tray.cpp" line="210"/>
         <source>focus: %1 %2 (%3/%4)</source>
         <translation type="unfinished">concentrazione: %1 %2 (%3/%4)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="220"/>
+        <location filename="../../src/app/tray.cpp" line="222"/>
         <source>Exit meeting (%1)</source>
         <translation type="unfinished">Esci dalla riunione (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="225"/>
+        <location filename="../../src/app/tray.cpp" line="227"/>
         <source>Paused on screen lock</source>
         <translation type="unfinished">In pausa per blocco schermo</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="233"/>
+        <location filename="../../src/app/tray.cpp" line="235"/>
         <source>Paused on unknown monitor</source>
         <translation type="unfinished">In pausa per monitor sconosciuto</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="235"/>
+        <location filename="../../src/app/tray.cpp" line="237"/>
         <source>Paused by external control</source>
         <translation type="unfinished">In pausa per controllo esterno</translation>
     </message>
@@ -1718,22 +1774,22 @@ v%1
         <translation type="obsolete">Riunione fino alle %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="221"/>
+        <location filename="../../src/app/tray.cpp" line="223"/>
         <source>Meeting mode — until %1 (%2 left)</source>
         <translation type="unfinished">Modalità riunione — fino alle %1 (%2 rimanenti)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="227"/>
+        <location filename="../../src/app/tray.cpp" line="229"/>
         <source>Paused on battery</source>
         <translation type="unfinished">In pausa sulla batteria</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="229"/>
+        <location filename="../../src/app/tray.cpp" line="231"/>
         <source>Paused on app running</source>
         <translation type="unfinished">In pausa perché un&apos;&apos;app è in esecuzione</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="231"/>
+        <location filename="../../src/app/tray.cpp" line="233"/>
         <source>Paused on idle</source>
         <translation type="unfinished">In pausa per inattività</translation>
     </message>

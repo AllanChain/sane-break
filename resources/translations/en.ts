@@ -4,9 +4,9 @@
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="533"/>
-        <location filename="../../src/app/pref-window.cpp" line="534"/>
-        <location filename="../../src/app/pref-window.cpp" line="535"/>
+        <location filename="../../src/app/pref-window.cpp" line="471"/>
+        <location filename="../../src/app/pref-window.cpp" line="472"/>
+        <location filename="../../src/app/pref-window.cpp" line="473"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n min</numerusform>
@@ -14,8 +14,8 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="178"/>
-        <location filename="../../src/app/pref-window.cpp" line="224"/>
+        <location filename="../../src/app/pref-window.cpp" line="113"/>
+        <location filename="../../src/app/pref-window.cpp" line="131"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>Every %n min</numerusform>
@@ -23,7 +23,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="532"/>
+        <location filename="../../src/app/pref-window.cpp" line="470"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n sec</numerusform>
@@ -34,8 +34,8 @@
 <context>
     <name>StatusTrayWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="92"/>
-        <location filename="../../src/app/tray.cpp" line="93"/>
+        <location filename="../../src/app/tray.cpp" line="96"/>
+        <location filename="../../src/app/tray.cpp" line="97"/>
         <source>%n more minutes</source>
         <translation>
             <numerusform>%n more minute</numerusform>
@@ -43,7 +43,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="94"/>
+        <location filename="../../src/app/tray.cpp" line="98"/>
         <source>%n more hours</source>
         <translation type="unfinished">
             <numerusform>%n more hour</numerusform>
@@ -51,10 +51,10 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="137"/>
-        <location filename="../../src/app/tray.cpp" line="154"/>
-        <location filename="../../src/app/tray.cpp" line="155"/>
-        <location filename="../../src/app/tray.cpp" line="174"/>
+        <location filename="../../src/app/tray.cpp" line="139"/>
+        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="157"/>
+        <location filename="../../src/app/tray.cpp" line="176"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n min</numerusform>
@@ -62,7 +62,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="158"/>
         <source>%n hours</source>
         <translation type="unfinished">
             <numerusform>%n hour</numerusform>

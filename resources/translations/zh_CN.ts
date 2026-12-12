@@ -107,112 +107,112 @@
         <translation>显示此帮助文本</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="198"/>
+        <location filename="../../src/core/cli.cpp" line="255"/>
         <source>Start the next break immediately</source>
         <translation>立即开始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="201"/>
+        <location filename="../../src/core/cli.cpp" line="258"/>
         <source>Start the next big break immediately</source>
         <translation>立即开始下一次大休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="204"/>
+        <location filename="../../src/core/cli.cpp" line="261"/>
         <source>Pause breaks by external control</source>
         <translation>通过外部控制暂停休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="207"/>
+        <location filename="../../src/core/cli.cpp" line="264"/>
         <source>Resume breaks paused by external control</source>
         <translation>恢复被外部控制暂停的休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="210"/>
+        <location filename="../../src/core/cli.cpp" line="267"/>
         <source>Enable breaks by clearing all pause reasons</source>
         <translation>清除所有暂停原因以启用休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="214"/>
+        <location filename="../../src/core/cli.cpp" line="269"/>
         <source>Show current break status</source>
         <translation>显示当前休息状态</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="222"/>
+        <location filename="../../src/core/cli.cpp" line="273"/>
         <source>Manage meeting or presentation mode</source>
         <translation>管理会议或演示模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="227"/>
+        <location filename="../../src/core/cli.cpp" line="278"/>
         <source>Start meeting mode for a duration</source>
         <translation>启动指定时长的会议模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="230"/>
+        <location filename="../../src/core/cli.cpp" line="281"/>
         <source>Meeting duration, for example 45m, 2700s, or 1h</source>
         <translation>会议时长，例如 45m、2700s 或 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="234"/>
+        <location filename="../../src/core/cli.cpp" line="285"/>
         <source>Meeting reason</source>
         <translation>会议原因</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="237"/>
+        <location filename="../../src/core/cli.cpp" line="288"/>
         <source>End meeting mode</source>
         <translation>结束会议模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="240"/>
+        <location filename="../../src/core/cli.cpp" line="291"/>
         <source>Start a break immediately</source>
         <translation>立即开始休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="243"/>
+        <location filename="../../src/core/cli.cpp" line="294"/>
         <source>Schedule the next break after this duration</source>
         <translation>在此时长后安排下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="248"/>
+        <location filename="../../src/core/cli.cpp" line="299"/>
         <source>Extend the current meeting</source>
         <translation>延长当前会议</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="252"/>
+        <location filename="../../src/core/cli.cpp" line="303"/>
         <source>Duration to extend, for example 10m, 600s, or 1h</source>
         <translation>延长的时长，例如 10m、600s 或 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="259"/>
+        <location filename="../../src/core/cli.cpp" line="308"/>
         <source>Manage focus mode</source>
         <translation>管理专注模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="264"/>
+        <location filename="../../src/core/cli.cpp" line="313"/>
         <source>Start focus mode for a duration</source>
         <translation>启动指定时长的专注模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="267"/>
+        <location filename="../../src/core/cli.cpp" line="316"/>
         <source>Focus duration, for example 50m, 3000s, or 1h</source>
         <translation>专注时长，例如 50m、3000s 或 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="271"/>
+        <location filename="../../src/core/cli.cpp" line="320"/>
         <source>Focus reason</source>
         <translation>专注原因</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="274"/>
+        <location filename="../../src/core/cli.cpp" line="323"/>
         <source>End focus mode</source>
         <translation>结束专注模式</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="278"/>
+        <location filename="../../src/core/cli.cpp" line="326"/>
         <source>Postpone the next break</source>
         <translation>推迟下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="282"/>
+        <location filename="../../src/core/cli.cpp" line="330"/>
         <source>Duration to postpone, for example 10m, 600s, or 1h. Bare numbers are minutes.</source>
         <translation>推迟的时长，例如 10m、600s 或 1h。纯数字表示分钟。</translation>
     </message>
@@ -220,27 +220,30 @@
 <context>
     <name>CommandIpc</name>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="63"/>
+        <location filename="../../src/core/command-ipc.cpp" line="114"/>
+        <location filename="../../src/core/command-ipc.cpp" line="243"/>
         <source>Timed out while waiting for a response.</source>
         <translation>等待响应时超时。</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="75"/>
+        <location filename="../../src/core/command-ipc.cpp" line="69"/>
+        <location filename="../../src/core/command-ipc.cpp" line="103"/>
+        <location filename="../../src/core/command-ipc.cpp" line="166"/>
         <source>Received an invalid response from Sane Break.</source>
         <translation>收到来自 Sane Break 的无效响应。</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="123"/>
+        <location filename="../../src/core/command-ipc.cpp" line="292"/>
         <source>No running Sane Break instance is available.</source>
         <translation>没有正在运行的 Sane Break 实例。</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="132"/>
+        <location filename="../../src/core/command-ipc.cpp" line="303"/>
         <source>Timed out while sending the command.</source>
         <translation>发送命令时超时。</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="184"/>
+        <location filename="../../src/core/command-ipc.cpp" line="200"/>
         <source>Unsupported command version.</source>
         <translation>不支持的命令版本。</translation>
     </message>
@@ -362,12 +365,12 @@
 <context>
     <name>HeadsUpWindow</name>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="97"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="107"/>
         <source>Break soon</source>
         <translation>即将休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="106"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="116"/>
         <source>Click to start</source>
         <translation>点击开始</translation>
     </message>
@@ -472,37 +475,37 @@
 <context>
     <name>MeetingWindow</name>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="83"/>
+        <location filename="../../src/app/meeting-window.cpp" line="81"/>
         <source>tomorrow at %1</source>
         <translation>明天 %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="90"/>
+        <location filename="../../src/app/meeting-window.cpp" line="88"/>
         <source>Choose a future end time and enter at least %1 characters.</source>
         <translation>请选择一个未来的结束时间，并输入至少 %1 个字符。</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="100"/>
+        <location filename="../../src/app/meeting-window.cpp" line="98"/>
         <source>Choose an end time later than now.</source>
         <translation>请选择一个晚于当前时间的结束时间。</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="103"/>
+        <location filename="../../src/app/meeting-window.cpp" line="101"/>
         <source>Choose a later time today, or a tomorrow time before %1.</source>
         <translation>请选择今天稍晚的时间，或明天 %1 之前的时间。</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="114"/>
+        <location filename="../../src/app/meeting-window.cpp" line="112"/>
         <source>Optional — briefly describe what you&apos;re working on.</source>
         <translation>可选 — 简要说明正在进行的工作。</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="117"/>
+        <location filename="../../src/app/meeting-window.cpp" line="115"/>
         <source>Enter at least %1 characters.</source>
         <translation>请输入至少 %1 个字符。</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="124"/>
+        <location filename="../../src/app/meeting-window.cpp" line="122"/>
         <source>Add a little more detail.</source>
         <translation>请补充更多细节。</translation>
     </message>
@@ -583,14 +586,14 @@
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1940"/>
-        <location filename="../../src/app/pref-window.ui" line="1978"/>
+        <location filename="../../src/app/pref-window.ui" line="1967"/>
+        <location filename="../../src/app/pref-window.ui" line="2005"/>
         <source>Bell before breaks</source>
         <translation>休息前提示音</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1895"/>
-        <location filename="../../src/app/pref-window.ui" line="2020"/>
+        <location filename="../../src/app/pref-window.ui" line="1922"/>
+        <location filename="../../src/app/pref-window.ui" line="2047"/>
         <source>Bell after breaks</source>
         <translation>休息后提示音</translation>
     </message>
@@ -669,13 +672,13 @@
         <translation>大休息结束后立即关闭窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1131"/>
+        <location filename="../../src/app/pref-window.ui" line="1158"/>
         <source>Flash speed</source>
         <translation>闪烁速度</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1193"/>
-        <location filename="../../src/app/pref-window.ui" line="1226"/>
+        <location filename="../../src/app/pref-window.ui" line="1220"/>
+        <location filename="../../src/app/pref-window.ui" line="1253"/>
         <source>(One line per message)</source>
         <translation>（每行一条提示文本）</translation>
     </message>
@@ -695,74 +698,84 @@
         <translation> 次</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1263"/>
-        <location filename="../../src/app/pref-window.ui" line="1309"/>
+        <location filename="../../src/app/pref-window.ui" line="1290"/>
+        <location filename="../../src/app/pref-window.ui" line="1336"/>
         <source>Time when break ends</source>
         <translation>休息结束时间</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1284"/>
-        <location filename="../../src/app/pref-window.ui" line="1330"/>
+        <location filename="../../src/app/pref-window.ui" line="1311"/>
+        <location filename="../../src/app/pref-window.ui" line="1357"/>
         <source>Countdown timer</source>
         <translation>倒计时</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1256"/>
-        <location filename="../../src/app/pref-window.ui" line="1302"/>
+        <location filename="../../src/app/pref-window.ui" line="1283"/>
+        <location filename="../../src/app/pref-window.ui" line="1329"/>
         <source>Progress bar</source>
         <translation>进度条</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1270"/>
-        <location filename="../../src/app/pref-window.ui" line="1316"/>
+        <location filename="../../src/app/pref-window.ui" line="1297"/>
+        <location filename="../../src/app/pref-window.ui" line="1343"/>
         <source>Clock</source>
         <translation>时钟</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1277"/>
-        <location filename="../../src/app/pref-window.ui" line="1323"/>
+        <location filename="../../src/app/pref-window.ui" line="1304"/>
+        <location filename="../../src/app/pref-window.ui" line="1350"/>
         <source>Buttons</source>
         <translation>按钮</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1339"/>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
         <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
 All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
         <translation>&lt;h3&gt;颜色主题&lt;/h3&gt;
 所有颜色的格式均为 &lt;code&gt;#AARRGGBB&lt;/code&gt;。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1525"/>
+        <location filename="../../src/app/pref-window.ui" line="1552"/>
         <source>Message</source>
         <translation>提示文本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1542"/>
+        <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
         <translation>倒计时</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1592"/>
+        <location filename="../../src/app/pref-window.ui" line="1619"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;暂停条件&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="1840"/>
         <source>Long pause threshold</source>
         <translation>长时间暂停阈值</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1867"/>
+        <location filename="../../src/app/pref-window.ui" line="1894"/>
         <source>Short pause threshold</source>
         <translation>短时间暂停阈值</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2032"/>
+        <location filename="../../src/app/pref-window.ui" line="2059"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation>&lt;strong&gt;提示&lt;/strong&gt;: 使用 &lt;i&gt;浏览&lt;/i&gt; 来选取自定义的声音文件。文件会被复制一份以保证可以被播放。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2126"/>
+        <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
+        <translation>在休息和暂停事件（break-customize、break-start、break-prompt、break-fullscreen、break-end、pause-start、pause-end）时执行的命令或脚本。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2149"/>
+        <source>Lifecycle hook script</source>
+        <translation>生命周期钩子脚本</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2188"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -772,17 +785,17 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
 定。如果休息持续超过 2 分钟，则屏幕必然会自动锁定。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2131"/>
+        <location filename="../../src/app/pref-window.ui" line="2193"/>
         <source>Automatic screen lock after break start</source>
         <translation>休息开始一段时间后自动锁屏</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2077"/>
+        <location filename="../../src/app/pref-window.ui" line="2104"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;帮我们翻译！&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2248"/>
+        <location filename="../../src/app/pref-window.ui" line="2312"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -813,34 +826,34 @@ v%1
         <translation>大休息持续多少秒</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1892"/>
-        <location filename="../../src/app/pref-window.ui" line="1937"/>
+        <location filename="../../src/app/pref-window.ui" line="1919"/>
+        <location filename="../../src/app/pref-window.ui" line="1964"/>
         <source>Try restart Sane Break if no sound</source>
         <translation>如果没有声音，请尝试重启 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1909"/>
-        <location filename="../../src/app/pref-window.ui" line="1923"/>
-        <location filename="../../src/app/pref-window.ui" line="1985"/>
-        <location filename="../../src/app/pref-window.ui" line="1999"/>
+        <location filename="../../src/app/pref-window.ui" line="1936"/>
+        <location filename="../../src/app/pref-window.ui" line="1950"/>
+        <location filename="../../src/app/pref-window.ui" line="2012"/>
+        <location filename="../../src/app/pref-window.ui" line="2026"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1601"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation>在这么多时间内没有活动，Sane Break 将暂停计时</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1604"/>
+        <location filename="../../src/app/pref-window.ui" line="1631"/>
         <source>Pause if idle for</source>
         <translation>空闲一段时间后暂停</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="1883"/>
+        <location filename="../../src/app/pref-window.ui" line="1910"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;小休息&lt;/h3&gt;</translation>
     </message>
@@ -849,9 +862,9 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
         <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1645"/>
-        <location filename="../../src/app/pref-window.ui" line="1797"/>
-        <location filename="../../src/app/pref-window.ui" line="1851"/>
+        <location filename="../../src/app/pref-window.ui" line="1672"/>
+        <location filename="../../src/app/pref-window.ui" line="1824"/>
+        <location filename="../../src/app/pref-window.ui" line="1878"/>
         <source> min</source>
         <translation> 分钟</translation>
     </message>
@@ -876,7 +889,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="391"/>
         <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="1956"/>
+        <location filename="../../src/app/pref-window.ui" line="1983"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;大休息&lt;/h3&gt;</translation>
     </message>
@@ -959,26 +972,36 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;托盘图标&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <source>Tray icon style</source>
+        <translation>托盘图标样式</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1143"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;闪烁提示&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1175"/>
+        <location filename="../../src/app/pref-window.ui" line="1202"/>
         <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;全屏休息&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1200"/>
+        <location filename="../../src/app/pref-window.ui" line="1227"/>
         <source>Big break messages:</source>
         <translation>大休息提示文本：</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1210"/>
+        <location filename="../../src/app/pref-window.ui" line="1237"/>
         <source>Small break messages:</source>
         <translation>小休息提示文本：</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1235"/>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
 
 &lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
@@ -987,109 +1010,111 @@ v%1
 &lt;p&gt;在全屏休息窗口中显示的界面组件。进度条也会出现在闪烁提示中。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1247"/>
-        <location filename="../../src/app/pref-window.ui" line="1347"/>
+        <location filename="../../src/app/pref-window.ui" line="1274"/>
+        <location filename="../../src/app/pref-window.ui" line="1374"/>
         <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;小休息&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1293"/>
-        <location filename="../../src/app/pref-window.ui" line="1430"/>
+        <location filename="../../src/app/pref-window.ui" line="1320"/>
+        <location filename="../../src/app/pref-window.ui" line="1457"/>
         <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;大休息&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1359"/>
-        <location filename="../../src/app/pref-window.ui" line="1442"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
+        <location filename="../../src/app/pref-window.ui" line="1469"/>
         <source>Background color</source>
         <translation>背景颜色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1376"/>
-        <location filename="../../src/app/pref-window.ui" line="1459"/>
+        <location filename="../../src/app/pref-window.ui" line="1403"/>
+        <location filename="../../src/app/pref-window.ui" line="1486"/>
         <source>Prompt flash</source>
         <translation>提示闪烁</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1397"/>
-        <location filename="../../src/app/pref-window.ui" line="1480"/>
+        <location filename="../../src/app/pref-window.ui" line="1424"/>
+        <location filename="../../src/app/pref-window.ui" line="1507"/>
         <source>Background image</source>
         <translation>背景图片</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1407"/>
-        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1434"/>
+        <location filename="../../src/app/pref-window.ui" line="1517"/>
+        <location filename="../../src/app/pref-window.ui" line="2158"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1421"/>
-        <location filename="../../src/app/pref-window.ui" line="1504"/>
+        <location filename="../../src/app/pref-window.ui" line="1448"/>
+        <location filename="../../src/app/pref-window.ui" line="1531"/>
+        <location filename="../../src/app/pref-window.ui" line="2172"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1513"/>
+        <location filename="../../src/app/pref-window.ui" line="1540"/>
         <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;通用&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1568"/>
+        <location filename="../../src/app/pref-window.ui" line="1595"/>
         <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
         <translation>&lt;p&gt;预览休息窗口前，请先保存所有设置。预览时，会先显示2秒提示小窗，随后进入4秒全屏窗口。先显示小休息窗口，再显示大休息窗口。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1578"/>
+        <location filename="../../src/app/pref-window.ui" line="1605"/>
         <source>Preview Break Windows</source>
         <translation>预览休息窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1663"/>
+        <location filename="../../src/app/pref-window.ui" line="1690"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation>视频播放器、演示文稿和某些游戏会阻止屏幕休眠。启用时，这些情况会被视为活动，因此在它们运行时不会触发空闲暂停；禁用时，仅将您的实际输入视为活动。效果因平台而异：在支持 ext-idle-notify 的 Wayland 上效果完整；在 X11 上尽力而为，仅能检测基于 XScreenSaverSuspend 的抑制。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1666"/>
+        <location filename="../../src/app/pref-window.ui" line="1693"/>
         <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
         <translation>当应用保持屏幕唤醒时，将其视为活动（例如视频播放）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1673"/>
+        <location filename="../../src/app/pref-window.ui" line="1700"/>
         <source>Pause on battery</source>
         <translation>电池供电时暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1680"/>
+        <location filename="../../src/app/pref-window.ui" line="1707"/>
         <source>Pause breaks when any of the following program is running:</source>
         <translation>当以下程序运行时暂停休息提示：</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1687"/>
+        <location filename="../../src/app/pref-window.ui" line="1714"/>
         <source>(Write one program name per line)</source>
         <translation>（每一行写一个程序名）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1694"/>
+        <location filename="../../src/app/pref-window.ui" line="1721"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;外接显示器&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1701"/>
+        <location filename="../../src/app/pref-window.ui" line="1728"/>
         <source>Pause when unknown monitor is connected</source>
         <translation>在连接未知显示器时暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1723"/>
+        <location filename="../../src/app/pref-window.ui" line="1750"/>
         <source>Mark currently connected monitors as known</source>
         <translation>将当前连接的显示器标记为已知</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1743"/>
+        <location filename="../../src/app/pref-window.ui" line="1770"/>
         <source>Remove selected</source>
         <translation>删除选中</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1752"/>
+        <location filename="../../src/app/pref-window.ui" line="1779"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
 &lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
@@ -1104,67 +1129,73 @@ v%1
 &lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1414"/>
-        <location filename="../../src/app/pref-window.ui" line="1497"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1930"/>
-        <location filename="../../src/app/pref-window.ui" line="1992"/>
-        <location filename="../../src/app/pref-window.ui" line="2006"/>
+        <location filename="../../src/app/pref-window.ui" line="1441"/>
+        <location filename="../../src/app/pref-window.ui" line="1524"/>
+        <location filename="../../src/app/pref-window.ui" line="1943"/>
+        <location filename="../../src/app/pref-window.ui" line="1957"/>
+        <location filename="../../src/app/pref-window.ui" line="2019"/>
+        <location filename="../../src/app/pref-window.ui" line="2033"/>
+        <location filename="../../src/app/pref-window.ui" line="2165"/>
         <source>Browse</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2070"/>
+        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Configuration file</source>
         <translation>配置文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2100"/>
+        <location filename="../../src/app/pref-window.ui" line="2127"/>
         <source>Database file</source>
         <translation>数据库文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <location filename="../../src/app/pref-window.ui" line="2208"/>
         <source>Launch Sane Break at start up</source>
         <translation>开机自动启动 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2272"/>
+        <location filename="../../src/app/pref-window.ui" line="2421"/>
+        <source>Website &amp;&amp; User Guide</source>
+        <translation>网站和用户指南</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2453"/>
         <source>Get the Source Code</source>
         <translation>获取源代码</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2301"/>
+        <location filename="../../src/app/pref-window.ui" line="2485"/>
         <source>Help Us Translate!</source>
         <translation>帮助我们翻译！</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2334"/>
+        <location filename="../../src/app/pref-window.ui" line="2576"/>
         <source>Revert to Last Saved</source>
         <translation>恢复上次设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2048"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2087"/>
+        <location filename="../../src/app/pref-window.ui" line="2114"/>
         <source>Change of language will take effect after app restart.</source>
         <translation>改变语言将在重启应用后生效。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2519"/>
         <source>Third-party Libraries Licenses</source>
         <translation>第三方库许可</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2341"/>
+        <location filename="../../src/app/pref-window.ui" line="2583"/>
         <source>Defaults</source>
         <translation>恢复默认</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2364"/>
+        <location filename="../../src/app/pref-window.ui" line="2606"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1172,101 +1203,126 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="533"/>
-        <location filename="../../src/app/pref-window.cpp" line="534"/>
-        <location filename="../../src/app/pref-window.cpp" line="535"/>
+        <location filename="../../src/app/pref-window.cpp" line="471"/>
+        <location filename="../../src/app/pref-window.cpp" line="472"/>
+        <location filename="../../src/app/pref-window.cpp" line="473"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n 分钟</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="178"/>
-        <location filename="../../src/app/pref-window.cpp" line="224"/>
+        <location filename="../../src/app/pref-window.cpp" line="113"/>
+        <location filename="../../src/app/pref-window.cpp" line="131"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>每 %n 分钟</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="532"/>
+        <location filename="../../src/app/pref-window.cpp" line="470"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n 秒</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="531"/>
+        <location filename="../../src/app/pref-window.cpp" line="469"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="541"/>
+        <location filename="../../src/app/pref-window.cpp" line="243"/>
+        <source>Color</source>
+        <translation>彩色</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="245"/>
+        <source>Monochrome</source>
+        <translation>单色</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="247"/>
+        <source>Monochrome (Light)</source>
+        <translation>单色（浅色）</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="248"/>
+        <source>Monochrome (Dark)</source>
+        <translation>单色（深色）</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="479"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation>在中键托盘图标后，立刻开始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="546"/>
+        <location filename="../../src/app/pref-window.cpp" line="484"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation>在双击托盘图标后，立刻开始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="624"/>
+        <location filename="../../src/app/pref-window.cpp" line="644"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="625"/>
+        <location filename="../../src/app/pref-window.cpp" line="645"/>
         <source>Discard</source>
         <translation>放弃</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="626"/>
+        <location filename="../../src/app/pref-window.cpp" line="646"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="671"/>
+        <location filename="../../src/app/pref-window.cpp" line="684"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation>无法保存所选文件的副本。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="679"/>
+        <location filename="../../src/app/pref-window.cpp" line="692"/>
         <source>Select Sound File</source>
         <translation>选取声音文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="680"/>
+        <location filename="../../src/app/pref-window.cpp" line="693"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation>声音文件 (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="670"/>
+        <location filename="../../src/app/pref-window.cpp" line="714"/>
+        <source>Select Hook Script</source>
+        <translation>选择钩子脚本</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="683"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="690"/>
+        <location filename="../../src/app/pref-window.cpp" line="703"/>
         <source>Select Background Image</source>
         <translation>选择背景图片</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="691"/>
+        <location filename="../../src/app/pref-window.cpp" line="704"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation>图片文件 (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="511"/>
+        <location filename="../../src/app/pref-window.cpp" line="449"/>
         <source>Setting autostart failed</source>
         <translation>设置开机自启失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="621"/>
+        <location filename="../../src/app/pref-window.cpp" line="641"/>
         <source>The preferences have been modified.</source>
         <translation>偏好设置已被修改。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="622"/>
+        <location filename="../../src/app/pref-window.cpp" line="642"/>
         <source>Do you want to save your changes?</source>
         <translation>是否保存修改？</translation>
     </message>
@@ -1289,37 +1345,37 @@ v%1
         <translation>如果你在使用 GNOME，那么需要安装对应的 shell 扩展，否则 Sane Break 不能正常使用</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="81"/>
+        <location filename="../../src/app/main.cpp" line="82"/>
         <source>Unexpected GUI argument: %1</source>
         <translation>意外的图形界面参数：%1</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="107"/>
+        <location filename="../../src/app/main.cpp" line="108"/>
         <source>Another instance of Sane Break is running.</source>
         <translation>另一个 Sane Break 实例正在运行。</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="108"/>
+        <location filename="../../src/app/main.cpp" line="109"/>
         <source>Please quit the old instance before starting a new one. If the previous instance has already exited, you can start a new one anyway.</source>
         <translation>启动新实例前，请先关闭旧实例。若前一个实例已退出，您可选择仍要启动。</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="113"/>
+        <location filename="../../src/app/main.cpp" line="114"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="115"/>
+        <location filename="../../src/app/main.cpp" line="116"/>
         <source>Start Anyway</source>
         <translation>仍要启动</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="122"/>
+        <location filename="../../src/app/main.cpp" line="123"/>
         <source>Could not start because another instance is still running. Please manually delete &quot;%1&quot; and try again.</source>
         <translation>无法启动，因为另一个实例仍在运行。请手动删除 %1 并重试。</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="155"/>
+        <location filename="../../src/app/main.cpp" line="156"/>
         <source>Could not start command server: %1</source>
         <translation>无法启动命令服务器：%1</translation>
     </message>
@@ -1327,53 +1383,53 @@ v%1
 <context>
     <name>SaneBreakApp</name>
     <message>
-        <location filename="../../src/app/app.cpp" line="170"/>
+        <location filename="../../src/app/app.cpp" line="182"/>
         <source>No further postpones are allowed.</source>
         <translation>不能再次推迟。</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="163"/>
-        <location filename="../../src/app/app.cpp" line="172"/>
+        <location filename="../../src/app/app.cpp" line="175"/>
+        <location filename="../../src/app/app.cpp" line="184"/>
         <source>OK</source>
         <translation>好的</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="160"/>
+        <location filename="../../src/app/app.cpp" line="172"/>
         <source>Cannot postpone during focus mode.</source>
         <translation>专注模式不允许推迟休息。</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="161"/>
+        <location filename="../../src/app/app.cpp" line="173"/>
         <source>End focus mode first if you want to postpone.</source>
         <translation>如需推迟，先退出专注模式。</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="169"/>
+        <location filename="../../src/app/app.cpp" line="181"/>
         <source>You have already postponed this break once.</source>
         <translation>这次休息您已经推迟过一次了。</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="207"/>
+        <location filename="../../src/app/app.cpp" line="228"/>
         <source>Are you sure to quit Sane Break?</source>
         <translation>确定退出 Sane Break？</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="208"/>
+        <location filename="../../src/app/app.cpp" line="229"/>
         <source>You can postpone the breaks instead.</source>
         <translation>你可以推迟休息而非退出。</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="210"/>
+        <location filename="../../src/app/app.cpp" line="231"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="211"/>
+        <location filename="../../src/app/app.cpp" line="232"/>
         <source>Postpone</source>
         <translation>推迟</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="212"/>
+        <location filename="../../src/app/app.cpp" line="233"/>
         <source>Yes</source>
         <translation>是的</translation>
     </message>
@@ -1381,12 +1437,12 @@ v%1
 <context>
     <name>SanePreferences</name>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="102"/>
+        <location filename="../../src/core/preferences.cpp" line="133"/>
         <source>Time for a small break</source>
         <translation>小休息时间</translation>
     </message>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="105"/>
+        <location filename="../../src/core/preferences.cpp" line="137"/>
         <source>Time for a big break</source>
         <translation>大休息时间</translation>
     </message>
@@ -1437,158 +1493,158 @@ v%1
 <context>
     <name>StatusTrayWindow</name>
     <message>
-        <location filename="../../src/app/tray.cpp" line="58"/>
+        <location filename="../../src/app/tray.cpp" line="62"/>
         <source>Postpone</source>
         <translation>推迟</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="92"/>
-        <location filename="../../src/app/tray.cpp" line="93"/>
+        <location filename="../../src/app/tray.cpp" line="96"/>
+        <location filename="../../src/app/tray.cpp" line="97"/>
         <source>%n more minutes</source>
         <translation>
             <numerusform>再加 %n 分钟</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="94"/>
+        <location filename="../../src/app/tray.cpp" line="98"/>
         <source>%n more hours</source>
         <translation>
             <numerusform>再加 %n 小时</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="95"/>
+        <location filename="../../src/app/tray.cpp" line="99"/>
         <source>Enable Break</source>
         <translation>启用休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="102"/>
+        <location filename="../../src/app/tray.cpp" line="106"/>
         <source>Preferences</source>
         <translation>偏好设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="107"/>
+        <location filename="../../src/app/tray.cpp" line="111"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="210"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="212"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>big break</source>
         <translation>大休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="211"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="213"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>small break</source>
         <translation>小休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="220"/>
+        <location filename="../../src/app/tray.cpp" line="222"/>
         <source>Exit meeting (%1)</source>
         <translation>退出会议（%1）</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="185"/>
+        <location filename="../../src/app/tray.cpp" line="187"/>
         <source>Next break after %1</source>
         <translation>%1 后休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="51"/>
+        <location filename="../../src/app/tray.cpp" line="55"/>
         <source>Take a small break instead</source>
         <translation>改为进行小休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="66"/>
+        <location filename="../../src/app/tray.cpp" line="70"/>
         <source>Meeting Mode</source>
         <translation>会议模式</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="70"/>
+        <location filename="../../src/app/tray.cpp" line="74"/>
         <source>Focus Mode</source>
         <translation>专注模式</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="76"/>
+        <location filename="../../src/app/tray.cpp" line="80"/>
         <source>End Focus &amp;&amp; Break</source>
         <translation>退出专注模式并休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="84"/>
+        <location filename="../../src/app/tray.cpp" line="88"/>
         <source>Extend Meeting</source>
         <translation>延长会议</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="104"/>
+        <location filename="../../src/app/tray.cpp" line="108"/>
         <source>Statistics</source>
         <translation>统计</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="137"/>
-        <location filename="../../src/app/tray.cpp" line="154"/>
-        <location filename="../../src/app/tray.cpp" line="155"/>
-        <location filename="../../src/app/tray.cpp" line="174"/>
+        <location filename="../../src/app/tray.cpp" line="139"/>
+        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="157"/>
+        <location filename="../../src/app/tray.cpp" line="176"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n 分钟</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="142"/>
-        <location filename="../../src/app/tray.cpp" line="165"/>
-        <location filename="../../src/app/tray.cpp" line="179"/>
+        <location filename="../../src/app/tray.cpp" line="144"/>
+        <location filename="../../src/app/tray.cpp" line="167"/>
+        <location filename="../../src/app/tray.cpp" line="181"/>
         <source>Custom…</source>
         <translation>自定义…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="158"/>
         <source>%n hours</source>
         <translation>
             <numerusform>%n 小时</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="187"/>
+        <location filename="../../src/app/tray.cpp" line="189"/>
         <source>Next big break after %1</source>
         <translation>%1 后大休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="208"/>
+        <location filename="../../src/app/tray.cpp" line="210"/>
         <source>focus: %1 %2 (%3/%4)</source>
         <translation>专注：%1 %2 (%3/%4)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="221"/>
+        <location filename="../../src/app/tray.cpp" line="223"/>
         <source>Meeting mode — until %1 (%2 left)</source>
         <translation>会议模式持续到 %1 (剩余 %2)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="225"/>
+        <location filename="../../src/app/tray.cpp" line="227"/>
         <source>Paused on screen lock</source>
         <translation>因屏幕锁定而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="227"/>
+        <location filename="../../src/app/tray.cpp" line="229"/>
         <source>Paused on battery</source>
         <translation>因电池供电而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="229"/>
+        <location filename="../../src/app/tray.cpp" line="231"/>
         <source>Paused on app running</source>
         <translation>因特定应用运行而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="231"/>
+        <location filename="../../src/app/tray.cpp" line="233"/>
         <source>Paused on idle</source>
         <translation>因用户空闲而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="233"/>
+        <location filename="../../src/app/tray.cpp" line="235"/>
         <source>Paused on unknown monitor</source>
         <translation>因未知显示器而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="235"/>
+        <location filename="../../src/app/tray.cpp" line="237"/>
         <source>Paused by external control</source>
         <translation>被外部控制暂停</translation>
     </message>

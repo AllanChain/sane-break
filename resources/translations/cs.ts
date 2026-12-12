@@ -107,112 +107,112 @@
         <translation type="unfinished">Zobrazit tento text nápovědy</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="198"/>
+        <location filename="../../src/core/cli.cpp" line="255"/>
         <source>Start the next break immediately</source>
         <translation type="unfinished">Okamžitě zahájit další přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="201"/>
+        <location filename="../../src/core/cli.cpp" line="258"/>
         <source>Start the next big break immediately</source>
         <translation type="unfinished">Okamžitě zahájit další velkou přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="204"/>
+        <location filename="../../src/core/cli.cpp" line="261"/>
         <source>Pause breaks by external control</source>
         <translation type="unfinished">Pozastavit přestávky pomocí externího ovládání</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="207"/>
+        <location filename="../../src/core/cli.cpp" line="264"/>
         <source>Resume breaks paused by external control</source>
         <translation type="unfinished">Obnovit přestávky pozastavené externím ovládáním</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="210"/>
+        <location filename="../../src/core/cli.cpp" line="267"/>
         <source>Enable breaks by clearing all pause reasons</source>
         <translation type="unfinished">Povolit přestávky vymazáním všech důvodů pozastavení</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="214"/>
+        <location filename="../../src/core/cli.cpp" line="269"/>
         <source>Show current break status</source>
         <translation type="unfinished">Zobrazit aktuální stav přestávky</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="222"/>
+        <location filename="../../src/core/cli.cpp" line="273"/>
         <source>Manage meeting or presentation mode</source>
         <translation type="unfinished">Spravovat režim schůzky nebo přednášky</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="227"/>
+        <location filename="../../src/core/cli.cpp" line="278"/>
         <source>Start meeting mode for a duration</source>
         <translation type="unfinished">Spustit režim schůzky na určitou dobu</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="230"/>
+        <location filename="../../src/core/cli.cpp" line="281"/>
         <source>Meeting duration, for example 45m, 2700s, or 1h</source>
         <translation type="unfinished">Doba trvání schůzky, například 45m, 2700s nebo 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="234"/>
+        <location filename="../../src/core/cli.cpp" line="285"/>
         <source>Meeting reason</source>
         <translation type="unfinished">Důvod schůzky</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="237"/>
+        <location filename="../../src/core/cli.cpp" line="288"/>
         <source>End meeting mode</source>
         <translation type="unfinished">Ukončit režim schůzky</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="240"/>
+        <location filename="../../src/core/cli.cpp" line="291"/>
         <source>Start a break immediately</source>
         <translation type="unfinished">Okamžitě zahájit přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="243"/>
+        <location filename="../../src/core/cli.cpp" line="294"/>
         <source>Schedule the next break after this duration</source>
         <translation type="unfinished">Naplánovat další přestávku po uplynutí této doby</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="248"/>
+        <location filename="../../src/core/cli.cpp" line="299"/>
         <source>Extend the current meeting</source>
         <translation type="unfinished">Prodloužit aktuální schůzku</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="252"/>
+        <location filename="../../src/core/cli.cpp" line="303"/>
         <source>Duration to extend, for example 10m, 600s, or 1h</source>
         <translation type="unfinished">Doba prodloužení, například 10m, 600s nebo 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="259"/>
+        <location filename="../../src/core/cli.cpp" line="308"/>
         <source>Manage focus mode</source>
         <translation type="unfinished">Spravovat režim zaměření</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="264"/>
+        <location filename="../../src/core/cli.cpp" line="313"/>
         <source>Start focus mode for a duration</source>
         <translation type="unfinished">Spustit režim zaměření na určitou dobu</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="267"/>
+        <location filename="../../src/core/cli.cpp" line="316"/>
         <source>Focus duration, for example 50m, 3000s, or 1h</source>
         <translation type="unfinished">Doba trvání zaměření, například 50m, 3000s nebo 1h</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="271"/>
+        <location filename="../../src/core/cli.cpp" line="320"/>
         <source>Focus reason</source>
         <translation type="unfinished">Důvod zaměření</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="274"/>
+        <location filename="../../src/core/cli.cpp" line="323"/>
         <source>End focus mode</source>
         <translation type="unfinished">Ukončit režim zaměření</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="278"/>
+        <location filename="../../src/core/cli.cpp" line="326"/>
         <source>Postpone the next break</source>
         <translation type="unfinished">Odložit další přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/core/cli.cpp" line="282"/>
+        <location filename="../../src/core/cli.cpp" line="330"/>
         <source>Duration to postpone, for example 10m, 600s, or 1h. Bare numbers are minutes.</source>
         <translation type="unfinished">Doba odložení, například 10m, 600s nebo 1h. Holá čísla znamenají minuty.</translation>
     </message>
@@ -220,27 +220,30 @@
 <context>
     <name>CommandIpc</name>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="63"/>
+        <location filename="../../src/core/command-ipc.cpp" line="114"/>
+        <location filename="../../src/core/command-ipc.cpp" line="243"/>
         <source>Timed out while waiting for a response.</source>
         <translation type="unfinished">Časový limit vypršel při čekání na odpověď.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="75"/>
+        <location filename="../../src/core/command-ipc.cpp" line="69"/>
+        <location filename="../../src/core/command-ipc.cpp" line="103"/>
+        <location filename="../../src/core/command-ipc.cpp" line="166"/>
         <source>Received an invalid response from Sane Break.</source>
         <translation type="unfinished">Přijata neplatná odpověď od Sane Break.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="123"/>
+        <location filename="../../src/core/command-ipc.cpp" line="292"/>
         <source>No running Sane Break instance is available.</source>
         <translation type="unfinished">Žádná běžící instance Sane Break není k dispozici.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="132"/>
+        <location filename="../../src/core/command-ipc.cpp" line="303"/>
         <source>Timed out while sending the command.</source>
         <translation type="unfinished">Časový limit vypršel při odesílání příkazu.</translation>
     </message>
     <message>
-        <location filename="../../src/core/command-ipc.cpp" line="184"/>
+        <location filename="../../src/core/command-ipc.cpp" line="200"/>
         <source>Unsupported command version.</source>
         <translation type="unfinished">Nepodporovaná verze příkazu.</translation>
     </message>
@@ -370,12 +373,12 @@
 <context>
     <name>HeadsUpWindow</name>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="97"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="107"/>
         <source>Break soon</source>
         <translation type="unfinished">Brzy přestávka</translation>
     </message>
     <message>
-        <location filename="../../src/app/heads-up-window.cpp" line="106"/>
+        <location filename="../../src/app/heads-up-window.cpp" line="116"/>
         <source>Click to start</source>
         <translation type="unfinished">Kliknutím spustit</translation>
     </message>
@@ -488,37 +491,37 @@
 <context>
     <name>MeetingWindow</name>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="83"/>
+        <location filename="../../src/app/meeting-window.cpp" line="81"/>
         <source>tomorrow at %1</source>
         <translation type="unfinished">zítra v %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="90"/>
+        <location filename="../../src/app/meeting-window.cpp" line="88"/>
         <source>Choose a future end time and enter at least %1 characters.</source>
         <translation type="unfinished">Zvolte budoucí čas ukončení a zadejte alespoň %1 znaků.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="100"/>
+        <location filename="../../src/app/meeting-window.cpp" line="98"/>
         <source>Choose an end time later than now.</source>
         <translation type="unfinished">Zvolte čas ukončení pozdější než je nyní.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="103"/>
+        <location filename="../../src/app/meeting-window.cpp" line="101"/>
         <source>Choose a later time today, or a tomorrow time before %1.</source>
         <translation type="unfinished">Zvolte pozdější čas dnes nebo zítřejší čas před %1.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="114"/>
+        <location filename="../../src/app/meeting-window.cpp" line="112"/>
         <source>Optional — briefly describe what you&apos;re working on.</source>
         <translation type="unfinished">Volitelné – stručně popište, na čem pracujete.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="117"/>
+        <location filename="../../src/app/meeting-window.cpp" line="115"/>
         <source>Enter at least %1 characters.</source>
         <translation type="unfinished">Zadejte alespoň %1 znaků.</translation>
     </message>
     <message>
-        <location filename="../../src/app/meeting-window.cpp" line="124"/>
+        <location filename="../../src/app/meeting-window.cpp" line="122"/>
         <source>Add a little more detail.</source>
         <translation type="unfinished">Přidejte trochu více podrobností.</translation>
     </message>
@@ -599,14 +602,14 @@
         <translation>O této aplikaci</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1940"/>
-        <location filename="../../src/app/pref-window.ui" line="1978"/>
+        <location filename="../../src/app/pref-window.ui" line="1967"/>
+        <location filename="../../src/app/pref-window.ui" line="2005"/>
         <source>Bell before breaks</source>
         <translation>Zvonek před přestávkami</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1895"/>
-        <location filename="../../src/app/pref-window.ui" line="2020"/>
+        <location filename="../../src/app/pref-window.ui" line="1922"/>
+        <location filename="../../src/app/pref-window.ui" line="2047"/>
         <source>Bell after breaks</source>
         <translation>Zvonek po přestávkách</translation>
     </message>
@@ -683,13 +686,13 @@
         <translation type="unfinished">Zavřít okna hned po skončení velké přestávky</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1131"/>
+        <location filename="../../src/app/pref-window.ui" line="1158"/>
         <source>Flash speed</source>
         <translation type="unfinished">Rychlost blikání</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1193"/>
-        <location filename="../../src/app/pref-window.ui" line="1226"/>
+        <location filename="../../src/app/pref-window.ui" line="1220"/>
+        <location filename="../../src/app/pref-window.ui" line="1253"/>
         <source>(One line per message)</source>
         <translation type="unfinished">(Jedna věta na řádek)</translation>
     </message>
@@ -725,37 +728,37 @@
 &lt;p&gt;Komponenty uživatelského rozhraní, které se mají zobrazit v připomínce a celoobrazovkovém okně.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1263"/>
-        <location filename="../../src/app/pref-window.ui" line="1309"/>
+        <location filename="../../src/app/pref-window.ui" line="1290"/>
+        <location filename="../../src/app/pref-window.ui" line="1336"/>
         <source>Time when break ends</source>
         <translation type="unfinished">Čas ukončení přestávky</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1284"/>
-        <location filename="../../src/app/pref-window.ui" line="1330"/>
+        <location filename="../../src/app/pref-window.ui" line="1311"/>
+        <location filename="../../src/app/pref-window.ui" line="1357"/>
         <source>Countdown timer</source>
         <translation type="unfinished">Obrácený časovač</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1256"/>
-        <location filename="../../src/app/pref-window.ui" line="1302"/>
+        <location filename="../../src/app/pref-window.ui" line="1283"/>
+        <location filename="../../src/app/pref-window.ui" line="1329"/>
         <source>Progress bar</source>
         <translation type="unfinished">Průběhový pruh</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1270"/>
-        <location filename="../../src/app/pref-window.ui" line="1316"/>
+        <location filename="../../src/app/pref-window.ui" line="1297"/>
+        <location filename="../../src/app/pref-window.ui" line="1343"/>
         <source>Clock</source>
         <translation type="unfinished">Hodiny</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1277"/>
-        <location filename="../../src/app/pref-window.ui" line="1323"/>
+        <location filename="../../src/app/pref-window.ui" line="1304"/>
+        <location filename="../../src/app/pref-window.ui" line="1350"/>
         <source>Buttons</source>
         <translation type="unfinished">Tlačítka</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1339"/>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
         <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
 All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
         <translation type="unfinished">&lt;h3&gt;Barvové téma&lt;/h3&gt;
@@ -766,7 +769,7 @@ Všechny barvy jsou ve formátu &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation
         <translation type="obsolete">Velká přestávka</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1525"/>
+        <location filename="../../src/app/pref-window.ui" line="1552"/>
         <source>Message</source>
         <translation type="unfinished">Zpráva</translation>
     </message>
@@ -779,27 +782,27 @@ Všechny barvy jsou ve formátu &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation
         <translation type="obsolete">Pozadí</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1542"/>
+        <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
         <translation type="unfinished">Obrácený počet</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1592"/>
+        <location filename="../../src/app/pref-window.ui" line="1619"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Podmínky pozastavení&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="1840"/>
         <source>Long pause threshold</source>
         <translation type="unfinished">Hranice dlouhého pozastavení</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1867"/>
+        <location filename="../../src/app/pref-window.ui" line="1894"/>
         <source>Short pause threshold</source>
         <translation type="unfinished">Hranice krátkého pozastavení</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2126"/>
+        <location filename="../../src/app/pref-window.ui" line="2188"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -807,17 +810,17 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
         <translation type="unfinished">Řekněme, že jste nastavili na 2 minuty. Pokud je přestávka kratší než 2 minuty, obrazovka se zamkne 2 minuty po zahájení přestávky, pokud po ní není žádná aktivita. Pokud je přestávka delší než 2 minuty, obrazovka se zamkne bez ohledu na aktivitu.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2131"/>
+        <location filename="../../src/app/pref-window.ui" line="2193"/>
         <source>Automatic screen lock after break start</source>
         <translation type="unfinished">Automatické zamknutí obrazovky po zahájení přestávky</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2077"/>
+        <location filename="../../src/app/pref-window.ui" line="2104"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation type="unfinished">&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Pomozte přeložit!&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2248"/>
+        <location filename="../../src/app/pref-window.ui" line="2312"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -856,34 +859,34 @@ v%1
         <translation type="obsolete">&lt;h3&gt;Vzhled připomínky&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1892"/>
-        <location filename="../../src/app/pref-window.ui" line="1937"/>
+        <location filename="../../src/app/pref-window.ui" line="1919"/>
+        <location filename="../../src/app/pref-window.ui" line="1964"/>
         <source>Try restart Sane Break if no sound</source>
         <translation type="unfinished">Zkuste restartovat Sane Break, pokud nejsou žádné zvuky</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1909"/>
-        <location filename="../../src/app/pref-window.ui" line="1923"/>
-        <location filename="../../src/app/pref-window.ui" line="1985"/>
-        <location filename="../../src/app/pref-window.ui" line="1999"/>
+        <location filename="../../src/app/pref-window.ui" line="1936"/>
+        <location filename="../../src/app/pref-window.ui" line="1950"/>
+        <location filename="../../src/app/pref-window.ui" line="2012"/>
+        <location filename="../../src/app/pref-window.ui" line="2026"/>
         <source>Play</source>
         <translation type="unfinished">Přehrát</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1601"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation type="unfinished">Sane Break pozastaví, pokud zjistí nečinnost po dobu tohoto počtu minut</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1604"/>
+        <location filename="../../src/app/pref-window.ui" line="1631"/>
         <source>Pause if idle for</source>
         <translation type="unfinished">Pozastavit, pokud je nečinnost po</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="1883"/>
+        <location filename="../../src/app/pref-window.ui" line="1910"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Malé přestávky&lt;/h3&gt;</translation>
     </message>
@@ -892,9 +895,9 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
         <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1645"/>
-        <location filename="../../src/app/pref-window.ui" line="1797"/>
-        <location filename="../../src/app/pref-window.ui" line="1851"/>
+        <location filename="../../src/app/pref-window.ui" line="1672"/>
+        <location filename="../../src/app/pref-window.ui" line="1824"/>
+        <location filename="../../src/app/pref-window.ui" line="1878"/>
         <source> min</source>
         <translation> min</translation>
     </message>
@@ -923,7 +926,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="391"/>
         <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="1956"/>
+        <location filename="../../src/app/pref-window.ui" line="1983"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Velké přestávky&lt;/h3&gt;</translation>
     </message>
@@ -1010,26 +1013,36 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Ikona v panelu&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <source>Tray icon style</source>
+        <translation type="unfinished">Styl ikony v panelu</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1143"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Blikající připomínka&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1175"/>
+        <location filename="../../src/app/pref-window.ui" line="1202"/>
         <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Celoobrazovková přestávka&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1200"/>
+        <location filename="../../src/app/pref-window.ui" line="1227"/>
         <source>Big break messages:</source>
         <translation type="unfinished">Zprávy pro velkou přestávku:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1210"/>
+        <location filename="../../src/app/pref-window.ui" line="1237"/>
         <source>Small break messages:</source>
         <translation type="unfinished">Zprávy pro malou přestávku:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1235"/>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
 
 &lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
@@ -1038,109 +1051,111 @@ v%1
 &lt;p&gt;Komponenty uživatelského rozhraní, které se mají zobrazit v celoobrazovkovém okně přestávky. Průběhový pruh se objeví také v blikající připomínce.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1247"/>
-        <location filename="../../src/app/pref-window.ui" line="1347"/>
+        <location filename="../../src/app/pref-window.ui" line="1274"/>
+        <location filename="../../src/app/pref-window.ui" line="1374"/>
         <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Malá přestávka&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1293"/>
-        <location filename="../../src/app/pref-window.ui" line="1430"/>
+        <location filename="../../src/app/pref-window.ui" line="1320"/>
+        <location filename="../../src/app/pref-window.ui" line="1457"/>
         <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Velká přestávka&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1359"/>
-        <location filename="../../src/app/pref-window.ui" line="1442"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
+        <location filename="../../src/app/pref-window.ui" line="1469"/>
         <source>Background color</source>
         <translation type="unfinished">Barva pozadí</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1376"/>
-        <location filename="../../src/app/pref-window.ui" line="1459"/>
+        <location filename="../../src/app/pref-window.ui" line="1403"/>
+        <location filename="../../src/app/pref-window.ui" line="1486"/>
         <source>Prompt flash</source>
         <translation type="unfinished">Blikání připomínky</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1397"/>
-        <location filename="../../src/app/pref-window.ui" line="1480"/>
+        <location filename="../../src/app/pref-window.ui" line="1424"/>
+        <location filename="../../src/app/pref-window.ui" line="1507"/>
         <source>Background image</source>
         <translation type="unfinished">Obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1407"/>
-        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1434"/>
+        <location filename="../../src/app/pref-window.ui" line="1517"/>
+        <location filename="../../src/app/pref-window.ui" line="2158"/>
         <source>None</source>
         <translation type="unfinished">Žádný</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1421"/>
-        <location filename="../../src/app/pref-window.ui" line="1504"/>
+        <location filename="../../src/app/pref-window.ui" line="1448"/>
+        <location filename="../../src/app/pref-window.ui" line="1531"/>
+        <location filename="../../src/app/pref-window.ui" line="2172"/>
         <source>Clear</source>
         <translation type="unfinished">Vymazat</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1513"/>
+        <location filename="../../src/app/pref-window.ui" line="1540"/>
         <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Sdílené&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1568"/>
+        <location filename="../../src/app/pref-window.ui" line="1595"/>
         <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;Chcete-li náhled přestávek, nejprve uložte všechny změny. Náhled začne 2sekundovou blikající připomínkou, následovanou 4sekundovou celoobrazovkovou přestávkou. Nejprve se zobrazí okno malé přestávky, poté okno velké přestávky.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1578"/>
+        <location filename="../../src/app/pref-window.ui" line="1605"/>
         <source>Preview Break Windows</source>
         <translation type="unfinished">Náhled okna přestávek</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1663"/>
+        <location filename="../../src/app/pref-window.ui" line="1690"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation type="unfinished">Přehrávače videa, prezentace a některé hry zabraňují uspání obrazovky. Pokud je tato možnost zapnuta, počítá se to jako aktivita, takže se při jejich běhu nespustí pozastavení kvůli nečinnosti; pokud je vypnuta, počítá se pouze váš skutečný vstup. Účinnost se liší podle platformy: plná podpora na Waylandu s ext-idle-notify; nejlepší možný odhad na X11, kde je detekována pouze inhibice založená na XScreenSaverSuspend.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1666"/>
+        <location filename="../../src/app/pref-window.ui" line="1693"/>
         <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
         <translation type="unfinished">Když aplikace udržuje obrazovku aktivní, počítat ji jako aktivitu (např. přehrávání videa)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1673"/>
+        <location filename="../../src/app/pref-window.ui" line="1700"/>
         <source>Pause on battery</source>
         <translation type="unfinished">Pozastavit při baterii</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1680"/>
+        <location filename="../../src/app/pref-window.ui" line="1707"/>
         <source>Pause breaks when any of the following program is running:</source>
         <translation type="unfinished">Pozastavit přestávky, když běží některý z následujících programů:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1687"/>
+        <location filename="../../src/app/pref-window.ui" line="1714"/>
         <source>(Write one program name per line)</source>
         <translation type="unfinished">(Pište název programu na každý řádek)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1694"/>
+        <location filename="../../src/app/pref-window.ui" line="1721"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Externí monitory&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1701"/>
+        <location filename="../../src/app/pref-window.ui" line="1728"/>
         <source>Pause when unknown monitor is connected</source>
         <translation type="unfinished">Pozastavit při připojení neznámého monitoru</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1723"/>
+        <location filename="../../src/app/pref-window.ui" line="1750"/>
         <source>Mark currently connected monitors as known</source>
         <translation type="unfinished">Označit právě připojené monitory jako známé</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1743"/>
+        <location filename="../../src/app/pref-window.ui" line="1770"/>
         <source>Remove selected</source>
         <translation type="unfinished">Odstranit vybrané</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1752"/>
+        <location filename="../../src/app/pref-window.ui" line="1779"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
 &lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
@@ -1155,12 +1170,13 @@ v%1
 &lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1414"/>
-        <location filename="../../src/app/pref-window.ui" line="1497"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1930"/>
-        <location filename="../../src/app/pref-window.ui" line="1992"/>
-        <location filename="../../src/app/pref-window.ui" line="2006"/>
+        <location filename="../../src/app/pref-window.ui" line="1441"/>
+        <location filename="../../src/app/pref-window.ui" line="1524"/>
+        <location filename="../../src/app/pref-window.ui" line="1943"/>
+        <location filename="../../src/app/pref-window.ui" line="1957"/>
+        <location filename="../../src/app/pref-window.ui" line="2019"/>
+        <location filename="../../src/app/pref-window.ui" line="2033"/>
+        <location filename="../../src/app/pref-window.ui" line="2165"/>
         <source>Browse</source>
         <translation type="unfinished">Procházet</translation>
     </message>
@@ -1175,62 +1191,77 @@ v%1
         <translation type="unfinished">Když aktivujete režim zaměření z panelu, přestávky se budou řídit tímto rozvrhem. Použijte jej pro kratší přestávky, když potřebujete zůstat soustředění.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2032"/>
+        <location filename="../../src/app/pref-window.ui" line="2059"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation type="unfinished">&lt;strong&gt;Tip&lt;/strong&gt;: Pomocí &lt;i&gt;Procházet&lt;/i&gt; vyberte vlastní zvukový soubor. Kopie souboru bude uložena, aby bylo možné jej vždy přehrát.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2070"/>
+        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Configuration file</source>
         <translation type="unfinished">Konfigurační soubor</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2100"/>
+        <location filename="../../src/app/pref-window.ui" line="2127"/>
         <source>Database file</source>
         <translation type="unfinished">Soubor databáze</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
+        <translation type="unfinished">Příkaz nebo skript spuštěný při událostech přestávky a pozastavení (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2149"/>
+        <source>Lifecycle hook script</source>
+        <translation type="unfinished">Skript háčku životního cyklu</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2208"/>
         <source>Launch Sane Break at start up</source>
         <translation type="unfinished">Spustit Sane Break při spuštění</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2272"/>
+        <location filename="../../src/app/pref-window.ui" line="2421"/>
+        <source>Website &amp;&amp; User Guide</source>
+        <translation type="unfinished">Webové stránky &amp;&amp; Uživatelská příručka</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2453"/>
         <source>Get the Source Code</source>
         <translation type="unfinished">Získat zdrojový kód</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2301"/>
+        <location filename="../../src/app/pref-window.ui" line="2485"/>
         <source>Help Us Translate!</source>
         <translation type="unfinished">Pomozte nám přeložit!</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2334"/>
+        <location filename="../../src/app/pref-window.ui" line="2576"/>
         <source>Revert to Last Saved</source>
         <translation type="unfinished">Vrátit se na poslední uložené</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2048"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>Language</source>
         <translation type="unfinished">Jazyk</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2087"/>
+        <location filename="../../src/app/pref-window.ui" line="2114"/>
         <source>Change of language will take effect after app restart.</source>
         <translation type="unfinished">Změna jazyka se projeví po restartu aplikace.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2519"/>
         <source>Third-party Libraries Licenses</source>
         <translation type="unfinished">Licence třetích stran</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2341"/>
+        <location filename="../../src/app/pref-window.ui" line="2583"/>
         <source>Defaults</source>
         <translation type="unfinished">Výchozí hodnoty</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2364"/>
+        <location filename="../../src/app/pref-window.ui" line="2606"/>
         <source>Save</source>
         <translation type="unfinished">Uložit</translation>
     </message>
@@ -1238,9 +1269,9 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="533"/>
-        <location filename="../../src/app/pref-window.cpp" line="534"/>
-        <location filename="../../src/app/pref-window.cpp" line="535"/>
+        <location filename="../../src/app/pref-window.cpp" line="471"/>
+        <location filename="../../src/app/pref-window.cpp" line="472"/>
+        <location filename="../../src/app/pref-window.cpp" line="473"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n minuta</numerusform>
@@ -1249,8 +1280,8 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="178"/>
-        <location filename="../../src/app/pref-window.cpp" line="224"/>
+        <location filename="../../src/app/pref-window.cpp" line="113"/>
+        <location filename="../../src/app/pref-window.cpp" line="131"/>
         <source>Every %n min</source>
         <translation type="unfinished">
             <numerusform>Každou %n minutu</numerusform>
@@ -1259,7 +1290,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="532"/>
+        <location filename="../../src/app/pref-window.cpp" line="470"/>
         <source>%n sec</source>
         <translation type="unfinished">
             <numerusform>%n sekunda</numerusform>
@@ -1268,52 +1299,77 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="531"/>
+        <location filename="../../src/app/pref-window.cpp" line="469"/>
         <source>Disabled</source>
         <translation type="unfinished">Vypnuto</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="541"/>
+        <location filename="../../src/app/pref-window.cpp" line="243"/>
+        <source>Color</source>
+        <translation type="unfinished">Barevné</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="245"/>
+        <source>Monochrome</source>
+        <translation type="unfinished">Černobílé</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="247"/>
+        <source>Monochrome (Light)</source>
+        <translation type="unfinished">Černobílé (světlé)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="248"/>
+        <source>Monochrome (Dark)</source>
+        <translation type="unfinished">Černobílé (tmavé)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="479"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation type="unfinished">Začít další přestávku po stisku prostředního tlačítka na ikoně v panelu</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="546"/>
+        <location filename="../../src/app/pref-window.cpp" line="484"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation type="unfinished">Začít další přestávku po dvojitém kliknutí na ikonu v panelu</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="624"/>
+        <location filename="../../src/app/pref-window.cpp" line="644"/>
         <source>Save</source>
         <translation type="unfinished">Uložit</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="625"/>
+        <location filename="../../src/app/pref-window.cpp" line="645"/>
         <source>Discard</source>
         <translation type="unfinished">Zahodit</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="626"/>
+        <location filename="../../src/app/pref-window.cpp" line="646"/>
         <source>Cancel</source>
         <translation type="unfinished">Zrušit</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="671"/>
+        <location filename="../../src/app/pref-window.cpp" line="684"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation type="unfinished">Nepodařilo se uložit kopii vybraného souboru.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="679"/>
+        <location filename="../../src/app/pref-window.cpp" line="692"/>
         <source>Select Sound File</source>
         <translation type="unfinished">Vybrat zvukový soubor</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="680"/>
+        <location filename="../../src/app/pref-window.cpp" line="693"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation type="unfinished">Zvukové soubory (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="670"/>
+        <location filename="../../src/app/pref-window.cpp" line="714"/>
+        <source>Select Hook Script</source>
+        <translation type="unfinished">Vybrat skript háčku</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="683"/>
         <source>Error</source>
         <translation type="unfinished">Chyba</translation>
     </message>
@@ -1322,12 +1378,12 @@ v%1
         <translation type="obsolete">Nepodařilo se uložit kopii vybraného zvukového souboru.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="690"/>
+        <location filename="../../src/app/pref-window.cpp" line="703"/>
         <source>Select Background Image</source>
         <translation type="unfinished">Vybrat obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="691"/>
+        <location filename="../../src/app/pref-window.cpp" line="704"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation type="unfinished">Obrázkové soubory (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
@@ -1336,17 +1392,17 @@ v%1
         <translation type="obsolete">Nepodařilo se uložit kopii vybraného obrázkového souboru.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="511"/>
+        <location filename="../../src/app/pref-window.cpp" line="449"/>
         <source>Setting autostart failed</source>
         <translation type="unfinished">Nastavení automatického spuštění selhalo</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="621"/>
+        <location filename="../../src/app/pref-window.cpp" line="641"/>
         <source>The preferences have been modified.</source>
         <translation type="unfinished">Nastavení bylo změněno.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="622"/>
+        <location filename="../../src/app/pref-window.cpp" line="642"/>
         <source>Do you want to save your changes?</source>
         <translation type="unfinished">Chcete uložit své změny?</translation>
     </message>
@@ -1369,37 +1425,37 @@ v%1
         <translation type="unfinished">Musíte nainstalovat rozšíření shellu, pokud používáte GNOME. Jinak je Sane Break téměř nepoužitelný</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="81"/>
+        <location filename="../../src/app/main.cpp" line="82"/>
         <source>Unexpected GUI argument: %1</source>
         <translation type="unfinished">Neočekávaný argument GUI: %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="107"/>
+        <location filename="../../src/app/main.cpp" line="108"/>
         <source>Another instance of Sane Break is running.</source>
         <translation type="unfinished">Další instance Sane Break běží.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="108"/>
+        <location filename="../../src/app/main.cpp" line="109"/>
         <source>Please quit the old instance before starting a new one. If the previous instance has already exited, you can start a new one anyway.</source>
         <translation type="unfinished">Ukončete prosím starou instanci před spuštěním nové. Pokud již předchozí instance skončila, můžete novou spustit stejně.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="113"/>
+        <location filename="../../src/app/main.cpp" line="114"/>
         <source>Quit</source>
         <translation type="unfinished">Ukončit</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="115"/>
+        <location filename="../../src/app/main.cpp" line="116"/>
         <source>Start Anyway</source>
         <translation type="unfinished">Spustit přesto</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="122"/>
+        <location filename="../../src/app/main.cpp" line="123"/>
         <source>Could not start because another instance is still running. Please manually delete &quot;%1&quot; and try again.</source>
         <translation type="unfinished">Nelze spustit, protože jiná instance stále běží. Ručně smažte &quot;%1&quot; a zkuste to znovu.</translation>
     </message>
     <message>
-        <location filename="../../src/app/main.cpp" line="155"/>
+        <location filename="../../src/app/main.cpp" line="156"/>
         <source>Could not start command server: %1</source>
         <translation type="unfinished">Nelze spustit server příkazů: %1</translation>
     </message>
@@ -1411,48 +1467,48 @@ v%1
 <context>
     <name>SaneBreakApp</name>
     <message>
-        <location filename="../../src/app/app.cpp" line="170"/>
+        <location filename="../../src/app/app.cpp" line="182"/>
         <source>No further postpones are allowed.</source>
         <translation type="unfinished">Další odložení není povoleno.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="163"/>
-        <location filename="../../src/app/app.cpp" line="172"/>
+        <location filename="../../src/app/app.cpp" line="175"/>
+        <location filename="../../src/app/app.cpp" line="184"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="160"/>
+        <location filename="../../src/app/app.cpp" line="172"/>
         <source>Cannot postpone during focus mode.</source>
         <translation type="unfinished">Nelze odložit během režimu zaměření.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="161"/>
+        <location filename="../../src/app/app.cpp" line="173"/>
         <source>End focus mode first if you want to postpone.</source>
         <translation type="unfinished">Pokud chcete odložit, nejprve ukončete režim zaměření.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="169"/>
+        <location filename="../../src/app/app.cpp" line="181"/>
         <source>You have already postponed this break once.</source>
         <translation type="unfinished">Tuto přestávku jste již jednou odložili.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="207"/>
+        <location filename="../../src/app/app.cpp" line="228"/>
         <source>Are you sure to quit Sane Break?</source>
         <translation type="unfinished">Opravdu chcete ukončit Sane Break?</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="208"/>
+        <location filename="../../src/app/app.cpp" line="229"/>
         <source>You can postpone the breaks instead.</source>
         <translation type="unfinished">Můžete místo toho přestávky odložit.</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="210"/>
+        <location filename="../../src/app/app.cpp" line="231"/>
         <source>Cancel</source>
         <translation type="unfinished">Zrušit</translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="211"/>
+        <location filename="../../src/app/app.cpp" line="232"/>
         <source>Postpone</source>
         <translation type="unfinished">Odložit</translation>
     </message>
@@ -1477,7 +1533,7 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/app.cpp" line="212"/>
+        <location filename="../../src/app/app.cpp" line="233"/>
         <source>Yes</source>
         <translation type="unfinished">Ano</translation>
     </message>
@@ -1485,12 +1541,12 @@ v%1
 <context>
     <name>SanePreferences</name>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="102"/>
+        <location filename="../../src/core/preferences.cpp" line="133"/>
         <source>Time for a small break</source>
         <translation>Čas na malou přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/core/preferences.cpp" line="105"/>
+        <location filename="../../src/core/preferences.cpp" line="137"/>
         <source>Time for a big break</source>
         <translation>Čas na velkou přestávku</translation>
     </message>
@@ -1577,15 +1633,15 @@ v%1
 <context>
     <name>StatusTrayWindow</name>
     <message>
-        <location filename="../../src/app/tray.cpp" line="58"/>
+        <location filename="../../src/app/tray.cpp" line="62"/>
         <source>Postpone</source>
         <translation type="unfinished">Odložit</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="137"/>
-        <location filename="../../src/app/tray.cpp" line="154"/>
-        <location filename="../../src/app/tray.cpp" line="155"/>
-        <location filename="../../src/app/tray.cpp" line="174"/>
+        <location filename="../../src/app/tray.cpp" line="139"/>
+        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="157"/>
+        <location filename="../../src/app/tray.cpp" line="176"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n minuta</numerusform>
@@ -1594,54 +1650,54 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="95"/>
+        <location filename="../../src/app/tray.cpp" line="99"/>
         <source>Enable Break</source>
         <translation type="unfinished">Povolit přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="102"/>
+        <location filename="../../src/app/tray.cpp" line="106"/>
         <source>Preferences</source>
         <translation type="unfinished">Nastavení</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="107"/>
+        <location filename="../../src/app/tray.cpp" line="111"/>
         <source>Quit</source>
         <translation type="unfinished">Ukončit</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="210"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="212"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>big break</source>
         <translation>velká přestávka</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="211"/>
-        <location filename="../../src/app/tray.cpp" line="239"/>
+        <location filename="../../src/app/tray.cpp" line="213"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>small break</source>
         <translation>malá přestávka</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="185"/>
+        <location filename="../../src/app/tray.cpp" line="187"/>
         <source>Next break after %1</source>
         <translation type="unfinished">Další přestávka po %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="51"/>
+        <location filename="../../src/app/tray.cpp" line="55"/>
         <source>Take a small break instead</source>
         <translation type="unfinished">Místo toho udělejte malou přestávku</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="66"/>
+        <location filename="../../src/app/tray.cpp" line="70"/>
         <source>Meeting Mode</source>
         <translation type="unfinished">Režim schůzky</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="70"/>
+        <location filename="../../src/app/tray.cpp" line="74"/>
         <source>Focus Mode</source>
         <translation type="unfinished">Režim zaměření</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="76"/>
+        <location filename="../../src/app/tray.cpp" line="80"/>
         <source>End Focus &amp;&amp; Break</source>
         <translation type="unfinished">Ukončit zaměření &amp;&amp; přestávka</translation>
     </message>
@@ -1650,13 +1706,13 @@ v%1
         <translation type="obsolete">Ukončit schůzku &amp;&amp; přestávka nyní</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="84"/>
+        <location filename="../../src/app/tray.cpp" line="88"/>
         <source>Extend Meeting</source>
         <translation type="unfinished">Prodloužit schůzku</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="92"/>
-        <location filename="../../src/app/tray.cpp" line="93"/>
+        <location filename="../../src/app/tray.cpp" line="96"/>
+        <location filename="../../src/app/tray.cpp" line="97"/>
         <source>%n more minutes</source>
         <translation type="unfinished">
             <numerusform>%n další minutu</numerusform>
@@ -1665,7 +1721,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="94"/>
+        <location filename="../../src/app/tray.cpp" line="98"/>
         <source>%n more hours</source>
         <translation type="unfinished">
             <numerusform>%n další hodinu</numerusform>
@@ -1674,19 +1730,19 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="104"/>
+        <location filename="../../src/app/tray.cpp" line="108"/>
         <source>Statistics</source>
         <translation type="unfinished">Statistiky</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="142"/>
-        <location filename="../../src/app/tray.cpp" line="165"/>
-        <location filename="../../src/app/tray.cpp" line="179"/>
+        <location filename="../../src/app/tray.cpp" line="144"/>
+        <location filename="../../src/app/tray.cpp" line="167"/>
+        <location filename="../../src/app/tray.cpp" line="181"/>
         <source>Custom…</source>
         <translation type="unfinished">Vlastní…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/tray.cpp" line="156"/>
+        <location filename="../../src/app/tray.cpp" line="158"/>
         <source>%n hours</source>
         <translation type="unfinished">
             <numerusform>%n hodina</numerusform>
@@ -1695,32 +1751,32 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="187"/>
+        <location filename="../../src/app/tray.cpp" line="189"/>
         <source>Next big break after %1</source>
         <translation type="unfinished">Další velká přestávka po %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="208"/>
+        <location filename="../../src/app/tray.cpp" line="210"/>
         <source>focus: %1 %2 (%3/%4)</source>
         <translation type="unfinished">zaměření: %1 %2 (%3/%4)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="220"/>
+        <location filename="../../src/app/tray.cpp" line="222"/>
         <source>Exit meeting (%1)</source>
         <translation type="unfinished">Ukončit schůzku (%1)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="225"/>
+        <location filename="../../src/app/tray.cpp" line="227"/>
         <source>Paused on screen lock</source>
         <translation type="unfinished">Pozastaveno kvůli zámku obrazovky</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="233"/>
+        <location filename="../../src/app/tray.cpp" line="235"/>
         <source>Paused on unknown monitor</source>
         <translation type="unfinished">Pozastaveno kvůli neznámému monitoru</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="235"/>
+        <location filename="../../src/app/tray.cpp" line="237"/>
         <source>Paused by external control</source>
         <translation type="unfinished">Pozastaveno externím ovládáním</translation>
     </message>
@@ -1729,22 +1785,22 @@ v%1
         <translation type="obsolete">Schůzka do %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="221"/>
+        <location filename="../../src/app/tray.cpp" line="223"/>
         <source>Meeting mode — until %1 (%2 left)</source>
         <translation type="unfinished">Režim schůzky — do %1 (%2 zbývá)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="227"/>
+        <location filename="../../src/app/tray.cpp" line="229"/>
         <source>Paused on battery</source>
         <translation type="unfinished">Pozastaveno kvůli baterii</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="229"/>
+        <location filename="../../src/app/tray.cpp" line="231"/>
         <source>Paused on app running</source>
         <translation type="unfinished">Pozastaveno kvůli běžící aplikaci</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="231"/>
+        <location filename="../../src/app/tray.cpp" line="233"/>
         <source>Paused on idle</source>
         <translation type="unfinished">Pozastaveno kvůli nečinnosti</translation>
     </message>
