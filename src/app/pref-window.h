@@ -72,8 +72,6 @@ class PreferenceWindow : public QMainWindow {
   void setTab(int tabNum, int totalTabCount);
   void forceThemeUpdate();
   void openNotice();
-  void openSourceCode();
-  void openWeblate();
   void browseForSound(QComboBox* comboBox);
   void browseForBackgroundImage(QLineEdit* target, BreakType type);
   void browseForHookScript();

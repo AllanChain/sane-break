@@ -6,6 +6,7 @@
 
 #include <qglobal.h>
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QCloseEvent>
 #include <QColor>
@@ -16,8 +17,10 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QHBoxLayout>
 #include <QIcon>
 #include <QKeySequence>
+#include <QLabel>
 #include <QLineEdit>
 #include <QList>
 #include <QListWidget>
@@ -504,11 +507,84 @@ void PreferenceWindow::setupGeneralTab() {
 
 void PreferenceWindow::setupAboutTab() {
   ui->copyrightLabel->setArgs({PROJECT_VERSION});
-  connect(ui->noticeButton, &QPushButton::pressed, this, &PreferenceWindow::openNotice);
-  connect(ui->sourceCodeButton, &QPushButton::pressed, this,
-          &PreferenceWindow::openSourceCode);
-  connect(ui->helpTranslateButton, &QPushButton::pressed, this,
-          &PreferenceWindow::openWeblate);
+
+  const bool rtl = QApplication::isRightToLeft();
+  const QString rowPadding = rtl ? "11px 16px 11px 38px" : "11px 38px 11px 16px";
+  const QString textAlign = rtl ? "right" : "left";
+
+  ui->aboutCardsContainer->setStyleSheet(
+      QStringLiteral("QFrame#aboutLinksCard, QFrame#aboutLegalCard {"
+                     "  background-color: rgba(128, 128, 128, 18);"
+                     "  border: 1px solid rgba(128, 128, 128, 45);"
+                     "  border-radius: 8px;"
+                     "}"
+                     "QFrame#aboutDivider1, QFrame#aboutDivider2 {"
+                     "  background-color: rgba(128, 128, 128, 40);"
+                     "  border: none;"
+                     "}"
+                     "QPushButton {"
+                     "  background-color: transparent;"
+                     "  border: none;"
+                     "  text-align: %1;"
+                     "  padding: %2;"
+                     "}"
+                     "QPushButton:hover {"
+                     "  background-color: rgba(22, 163, 74, 20);"
+                     "}"
+                     "QPushButton:pressed {"
+                     "  background-color: rgba(22, 163, 74, 38);"
+                     "}"
+                     "QPushButton#websiteButton {"
+                     "  border-top-left-radius: 7px;"
+                     "  border-top-right-radius: 7px;"
+                     "  border-bottom-left-radius: 0px;"
+                     "  border-bottom-right-radius: 0px;"
+                     "}"
+                     "QPushButton#sourceCodeButton {"
+                     "  border-radius: 0px;"
+                     "}"
+                     "QPushButton#helpTranslateButton {"
+                     "  border-top-left-radius: 0px;"
+                     "  border-top-right-radius: 0px;"
+                     "  border-bottom-left-radius: 7px;"
+                     "  border-bottom-right-radius: 7px;"
+                     "}"
+                     "QPushButton#noticeButton {"
+                     "  border-radius: 7px;"
+                     "}")
+          .arg(textAlign, rowPadding));
+
+  auto addRowIndicator = [](QPushButton* button, const QString& glyph, int fontSize) {
+    auto* layout = new QHBoxLayout(button);
+    layout->setContentsMargins(16, 0, 16, 0);
+    layout->addStretch();
+    auto* indicator = new QLabel(glyph, button);
+    indicator->setAttribute(Qt::WA_TransparentForMouseEvents);
+    indicator->setStyleSheet(QStringLiteral("color: rgba(128, 128, 128, 180);"
+                                            "background: transparent;"
+                                            "border: none;"
+                                            "font-size: %1px;")
+                                 .arg(fontSize));
+    layout->addWidget(indicator);
+  };
+
+  const QString externalGlyph = rtl ? QStringLiteral("↖") : QStringLiteral("↗");
+  const QString dialogGlyph = rtl ? QStringLiteral("‹") : QStringLiteral("›");
+  addRowIndicator(ui->websiteButton, externalGlyph, 14);
+  addRowIndicator(ui->sourceCodeButton, externalGlyph, 14);
+  addRowIndicator(ui->helpTranslateButton, externalGlyph, 14);
+  addRowIndicator(ui->noticeButton, dialogGlyph, 18);
+
+  connect(ui->websiteButton, &QPushButton::clicked, this, []() {
+    QDesktopServices::openUrl(QUrl("https://allanchain.github.io/sane-break/"));
+  });
+  connect(ui->sourceCodeButton, &QPushButton::clicked, this, []() {
+    QDesktopServices::openUrl(QUrl("https://github.com/AllanChain/sane-break"));
+  });
+  connect(ui->helpTranslateButton, &QPushButton::clicked, this, []() {
+    QDesktopServices::openUrl(QUrl("https://hosted.weblate.org/engage/sane-break/"));
+  });
+  connect(ui->noticeButton, &QPushButton::clicked, this, &PreferenceWindow::openNotice);
 }
 
 void PreferenceWindow::setupControlBar() {
@@ -593,14 +669,6 @@ void PreferenceWindow::openNotice() {
     openingTextWindow->setAttribute(Qt::WA_DeleteOnClose);
     openingTextWindow->show();
   }
-}
-
-void PreferenceWindow::openSourceCode() {
-  QDesktopServices::openUrl(QUrl("https://github.com/AllanChain/sane-break"));
-}
-
-void PreferenceWindow::openWeblate() {
-  QDesktopServices::openUrl(QUrl("https://hosted.weblate.org/engage/sane-break/"));
 }
 
 QString PreferenceWindow::importFileToAppData(const QString& file,
