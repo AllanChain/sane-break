@@ -59,6 +59,25 @@
   </screenshots>
 
   <releases>
+  <release version="0.10.8" date="2026-12-13">
+    <url type="details">https://github.com/AllanChain/sane-break/releases/tag/v0.10.8</url>
+    <description>
+      <p>Features</p>
+      <ul>
+        <li>Choose between color and monochrome tray icons</li>
+      </ul>
+      <p>Bug fixes</p>
+      <ul>
+        <li>Adapt break windows to display resolution changes</li>
+        <li>Defer force break when opening the postpone or meeting window</li>
+        <li>Fix big breaks using the small-break duration in Focus mode</li>
+        <li>Fix stale pause state after leaving Meeting mode</li>
+        <li>Fix overlapping break-window previews in Preferences</li>
+        <li>Fix meeting prompt and tray icon stability issues</li>
+        <li>Fix Flatpak autostart</li>
+      </ul>
+    </description>
+  </release>
   <release version="0.10.7" date="2026-11-03">
     <url type="details">https://github.com/AllanChain/sane-break/releases/tag/v0.10.7</url>
     <description>

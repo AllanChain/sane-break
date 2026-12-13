@@ -8,7 +8,7 @@ set(CMAKE_OSX_DEPLOYMENT_TARGET
 
 project(
   sane-break
-  VERSION 0.10.7
+  VERSION 0.10.8
   LANGUAGES C CXX
 )
 
