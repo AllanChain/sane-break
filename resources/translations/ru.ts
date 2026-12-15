@@ -589,7 +589,7 @@
     <message>
         <location filename="../../src/app/pref-window.ui" line="126"/>
         <source>Pause</source>
-        <translation type="unfinished">Пауза</translation>
+        <translation>Пауза</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="161"/>
@@ -617,7 +617,7 @@
         <location filename="../../src/app/pref-window.ui" line="954"/>
         <source>Time in seconds before forcing break after work reminder appears.</source>
         <extracomment>Tooltip for &quot;Flash break prompt for&quot; config</extracomment>
-        <translation type="unfinished">Время в секундах перед тем, как принудительно начнется перерыв после появления напоминания о работе.</translation>
+        <translation>Время в секундах перед тем, как принудительно начнется перерыв после появления напоминания о работе.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="75"/>
@@ -694,7 +694,7 @@
         <location filename="../../src/app/pref-window.ui" line="1220"/>
         <location filename="../../src/app/pref-window.ui" line="1253"/>
         <source>(One line per message)</source>
-        <translation type="unfinished">(Одна строка для каждого сообщения)</translation>
+        <translation>(Одна строка для каждого сообщения)</translation>
     </message>
     <message>
         <source>Big break prompt messages:</source>
@@ -761,7 +761,7 @@
         <location filename="../../src/app/pref-window.ui" line="1366"/>
         <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
 All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation type="unfinished">&lt;h3&gt;Цветовая схема&lt;/h3&gt;
+        <translation>&lt;h3&gt;Цветовая схема&lt;/h3&gt;
 Все цвета в формате &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
     </message>
     <message>
@@ -771,7 +771,7 @@ All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1552"/>
         <source>Message</source>
-        <translation type="unfinished">Сообщение</translation>
+        <translation>Сообщение</translation>
     </message>
     <message>
         <source>Small break</source>
@@ -784,12 +784,12 @@ All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
-        <translation type="unfinished">Обратный отсчет</translation>
+        <translation>Обратный отсчет</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1619"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Условия паузы&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Условия паузы&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1840"/>
@@ -799,7 +799,7 @@ All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1894"/>
         <source>Short pause threshold</source>
-        <translation type="unfinished">Порог короткой паузы</translation>
+        <translation>Порог короткой паузы</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2188"/>
@@ -812,7 +812,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
     <message>
         <location filename="../../src/app/pref-window.ui" line="2193"/>
         <source>Automatic screen lock after break start</source>
-        <translation type="unfinished">Автоматическая блокировка экрана после начала перерыва</translation>
+        <translation>Автоматическая блокировка экрана после начала перерыва</translation>
     </message>
     <message>
         <source>Please grant accessibility permission and restart app to use auto lock screen</source>
@@ -821,7 +821,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
     <message>
         <location filename="../../src/app/pref-window.ui" line="2104"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
-        <translation type="unfinished">&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Помогите перевести!&lt;/a&gt;</translation>
+        <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Помогите перевести!&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2312"/>
@@ -894,25 +894,25 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="2012"/>
         <location filename="../../src/app/pref-window.ui" line="2026"/>
         <source>Play</source>
-        <translation type="unfinished">Воспроизвести</translation>
+        <translation>Воспроизвести</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1628"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
-        <translation type="unfinished">Sane Break приостановится, если не обнаружит активности в течение этого количества минут</translation>
+        <translation>Sane Break приостановится, если не обнаружит активности в течение этого количества минут</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1631"/>
         <source>Pause if idle for</source>
-        <translation type="unfinished">Пауза при бездействии на</translation>
+        <translation type="unfinished">Пауза при бездействии в</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
         <location filename="../../src/app/pref-window.ui" line="1910"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Короткие перерывы&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Короткие перерывы&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="335"/>
@@ -923,7 +923,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="1824"/>
         <location filename="../../src/app/pref-window.ui" line="1878"/>
         <source> min</source>
-        <translation type="unfinished">мин</translation>
+        <translation> мин</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="284"/>
@@ -933,7 +933,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="1032"/>
         <location filename="../../src/app/pref-window.ui" line="1062"/>
         <source> sec</source>
-        <translation type="unfinished">сек</translation>
+        <translation> сек</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="328"/>
@@ -941,7 +941,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="584"/>
         <location filename="../../src/app/pref-window.ui" line="758"/>
         <source>Break length</source>
-        <translation type="unfinished">Продолжительность перерыва</translation>
+        <translation>Продолжительность перерыва</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: You can use local sound files with URLs like &lt;code&gt;file:/D:sound.mp3&lt;/code&gt;  (Windows) or &lt;code&gt;file:/home/name/sound.mp3&lt;/code&gt; (Linux).</source>
@@ -952,7 +952,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="647"/>
         <location filename="../../src/app/pref-window.ui" line="1983"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Длинные перерывы&lt;/h3&gt;</translation>
+        <translation>&lt;h3&gt;Длинные перерывы&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="268"/>
@@ -969,7 +969,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="410"/>
         <location filename="../../src/app/pref-window.ui" line="666"/>
         <source> breaks</source>
-        <translation type="unfinished">перерывов</translation>
+        <translation> перерывов</translation>
     </message>
     <message>
         <source>&lt;h2&gt;Focus Schedule&lt;/h2&gt;When you activate Focus Mode from the tray, breaks will follow this schedule instead. Use it for shorter breaks when you need to stay focused.</source>
@@ -1005,7 +1005,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="897"/>
         <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
 &lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Поведение напоминания&lt;/h3&gt;
+        <translation>&lt;h3&gt;Поведение напоминания&lt;/h3&gt;
 &lt;p&gt;Sane Break показывает небольшое напоминание на &lt;b&gt;%1&lt;/b&gt; секунд. Если вы прекращаете свою деятельность в это время или выбираете продолжить до окончания таймера, оно переходит в полноэкранный режим. Во время перерыва Sane Break переходит в полноэкранный режим после &lt;b&gt;%2&lt;/b&gt; секунд бездействия. Если вы возобновляете деятельность до блокировки, напоминание временно уменьшается до маленького окна, но снова расширяется до полноэкранного режима, когда вы снова становитесь бездействующим или таймер заканчивается.&lt;/p&gt;</translation>
     </message>
     <message>
@@ -1146,17 +1146,17 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1700"/>
         <source>Pause on battery</source>
-        <translation type="unfinished">Пауза при питании от батареи</translation>
+        <translation>Пауза при питании от батареи</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1707"/>
         <source>Pause breaks when any of the following program is running:</source>
-        <translation type="unfinished">Приостановить перерывы, когда один из следующих программ запущен:</translation>
+        <translation>Приостановить перерывы, когда одна из следующих программ запущена:</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1714"/>
         <source>(Write one program name per line)</source>
-        <translation type="unfinished">(Введите одно имя программы на строку)</translation>
+        <translation>(Введите программы по одной на строку)</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1721"/>
@@ -1186,7 +1186,7 @@ v%1
   &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
   &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Сброс графика перерывов после паузы&lt;/h3&gt;
+        <translation>&lt;h3&gt;Сброс графика перерывов после паузы&lt;/h3&gt;
 &lt;p&gt;Sane Break скорректирует график перерывов после паузы:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;Если пауза короткая, Sane Break сбросит время до следующего перерыва.&lt;/li&gt;
@@ -1222,7 +1222,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Configuration file</source>
-        <translation type="unfinished">Конфигурационный файл</translation>
+        <translation>Файл настроек</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2127"/>
@@ -1242,7 +1242,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="2208"/>
         <source>Launch Sane Break at start up</source>
-        <translation type="unfinished">Запускать Sane Break при старте системы</translation>
+        <translation>Запускать Sane Break при старте системы</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2421"/>
@@ -1262,17 +1262,17 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="2576"/>
         <source>Revert to Last Saved</source>
-        <translation type="unfinished">Вернуться к последнему сохраненному</translation>
+        <translation>Вернуться к последнему сохраненному</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>Language</source>
-        <translation type="unfinished">Язык</translation>
+        <translation>Язык</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2114"/>
         <source>Change of language will take effect after app restart.</source>
-        <translation type="unfinished">Изменение языка вступит в силу после перезапуска приложения.</translation>
+        <translation>Изменение языка вступит в силу после перезапуска приложения.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="2519"/>
@@ -1287,7 +1287,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="2606"/>
         <source>Save</source>
-        <translation type="unfinished">Сохранить</translation>
+        <translation>Сохранить</translation>
     </message>
 </context>
 <context>
@@ -1297,7 +1297,7 @@ v%1
         <location filename="../../src/app/pref-window.cpp" line="472"/>
         <location filename="../../src/app/pref-window.cpp" line="473"/>
         <source>%n min</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n мин</numerusform>
             <numerusform>%n мин</numerusform>
             <numerusform>%n мин</numerusform>
@@ -1307,8 +1307,8 @@ v%1
         <location filename="../../src/app/pref-window.cpp" line="113"/>
         <location filename="../../src/app/pref-window.cpp" line="131"/>
         <source>Every %n min</source>
-        <translation type="unfinished">
-            <numerusform>Каждые %n мин</numerusform>
+        <translation>
+            <numerusform>Каждую %n мин</numerusform>
             <numerusform>Каждые %n мин</numerusform>
             <numerusform>Каждые %n мин</numerusform>
         </translation>
@@ -1325,7 +1325,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.cpp" line="469"/>
         <source>Disabled</source>
-        <translation type="unfinished">Отключено</translation>
+        <translation>Отключено</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.cpp" line="243"/>
@@ -1350,7 +1350,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.cpp" line="449"/>
         <source>Setting autostart failed</source>
-        <translation type="unfinished">Настройка автозапуска не удалась</translation>
+        <translation>Настройка автозапуска не удалась</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.cpp" line="479"/>
