@@ -667,10 +667,6 @@
         <translation>Ieder x-aantal pauzes zal een lange zijn</translation>
     </message>
     <message>
-        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
-        <translation type="vanished">&lt;h3&gt;Uitstellen&lt;/h3&gt;</translation>
-    </message>
-    <message>
         <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
 &lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;Flash break prompt for&lt;/b&gt; seconds. If you stop working or ignore it past this time, it transitions to full-screen. After &lt;b&gt;Confirm break after&lt;/b&gt; seconds of inactivity during the break, it locks until the timer ends.&lt;/p&gt;</source>
         <translation type="vanished">&lt;h3&gt;Flitsherinnering&lt;/h3&gt;
@@ -711,14 +707,17 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
-&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
+        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Pauzeschema herstellen na pauze&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
   &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h3&gt;Pauzeschema herstellen na pauze&lt;/h3&gt;
-&lt;p&gt;Sane Break zal het pauzeschema aanpassen na een pauze:&lt;/p&gt;
+        <translation>&lt;p&gt;Sane Break zal het pauzeschema aanpassen na een pauze:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;Als de pauze kort is, zal Sane Break de tijd instellen op de volgende pauze.&lt;/li&gt;
   &lt;li&gt;Als de pauze langer is, zal Sane Break de gehele cyclus herstellen en de volgende lange pauze instellen als korte.&lt;/li&gt;
@@ -795,10 +794,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
-&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Gedrag van herinnering&lt;/h3&gt;
-&lt;p&gt;Sane Break toont een kleine melding gedurende &lt;b&gt;%1&lt;/b&gt; seconden. Als u stopt met werken of ervoor kiest om door te gaan tot de tijd is verlopen, dan wordt het venster schermvullend weergegeven. Tijdens de pauze wordt het scherm vergrendeld na &lt;b&gt;%2&lt;/b&gt; seconden van inactiviteit. Indien u weer actief bent vóór het vergrendelen, dan krimpt de melding tijdelijk naar een klein venster, maar zodra u weer inactief bent of de tijd is verstreken, wordt het opnieuw schermvullend getoond.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Gedrag van herinnering&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="897"/>
+        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sane Break toont een kleine melding gedurende &lt;b&gt;%1&lt;/b&gt; seconden. Als u stopt met werken of ervoor kiest om door te gaan tot de tijd is verlopen, dan wordt het venster schermvullend weergegeven. Tijdens de pauze wordt het scherm vergrendeld na &lt;b&gt;%2&lt;/b&gt; seconden van inactiviteit. Indien u weer actief bent vóór het vergrendelen, dan krimpt de melding tijdelijk naar een klein venster, maar zodra u weer inactief bent of de tijd is verstreken, wordt het opnieuw schermvullend getoond.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;h3&gt;Prompt Appearance&lt;/h3&gt;</source>
@@ -871,6 +873,13 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="2002"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Korte pauzes&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="275"/>
+        <location filename="../../src/app/pref-window.ui" line="531"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;Korte pauzes&lt;/h4&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="335"/>
@@ -976,10 +985,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
-All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>&lt;h3&gt;Kleurenschema&lt;/h3&gt;
-Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
+        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Kleurenschema&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
+        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
+        <translation>Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
     </message>
     <message>
         <source>Big break</source>
@@ -1019,6 +1031,13 @@ Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
         <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Lange pauzes&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="391"/>
+        <location filename="../../src/app/pref-window.ui" line="647"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;Lange pauzes&lt;/h4&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="410"/>
@@ -1070,8 +1089,8 @@ Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="268"/>
-        <source>&lt;h2&gt;Normal Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Standaardschema&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Standaardschema&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="398"/>
@@ -1085,8 +1104,8 @@ Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="767"/>
-        <source>&lt;h2&gt;Postpone&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Uitstellen&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Uitstellen&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="774"/>
@@ -1178,12 +1197,13 @@ Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
-
-&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Weergavecomponenten&lt;/h3&gt;
-
-&lt;p&gt;Onderdelen van de gebruikersinterface die worden getoond in het schermvullende pauzewedster. De voortgangsbalk verschijnt ook in de flitsherinnering.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Weergavecomponenten&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Onderdelen van de gebruikersinterface die worden getoond in het schermvullende pauzewedster. De voortgangsbalk verschijnt ook in de flitsherinnering.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1274"/>
@@ -1257,8 +1277,8 @@ Alle kleuren zijn in &lt;code&gt;#AARRGGBB&lt;/code&gt;-formaat.</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="511"/>
-        <source>&lt;h2&gt;Focus Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Concentratieschema&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Concentratieschema&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="521"/>

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <QAbstractAnimation>
 #include <QApplication>
 #include <QCheckBox>
 #include <QClipboard>
@@ -14,6 +15,8 @@
 #include <QListWidget>
 #include <QPointer>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QSpinBox>
@@ -22,6 +25,7 @@
 #include <QTemporaryFile>
 #include <QTest>
 #include <QTimer>
+#include <QVariantAnimation>
 #include <memory>
 
 #include "app/break-window.h"
@@ -29,6 +33,9 @@
 #include "app/pref-window.h"
 #include "app/program-picker-dialog.h"
 #include "app/tray.h"
+#include "app/widgets/pref-stacked-widget.h"
+#include "app/widgets/stepped-slider.h"
+#include "app/widgets/toggle-switch.h"
 #include "config.h"
 #include "core/app.h"
 #include "core/flags.h"
@@ -696,6 +703,196 @@ class TestPrefWindow : public QObject {
     emit saveButton->pressed();
     QCOMPARE(prefs->programsToMonitor->get(), QStringList());
 #endif
+  }
+
+  void stepped_slider_click_rounding_and_rtl() {
+    SteppedSlider slider;
+    slider.setOrientation(Qt::Horizontal);
+    slider.setRange(0, 100);
+    slider.setSingleStep(10);
+    slider.resize(224, 24);  // trackLength = 224 - 2*12 = 200px
+    slider.show();
+    QCoreApplication::processEvents();
+
+    // Near 37% of track -> snaps to 40 (nearest step of 10).
+    QTest::mouseClick(&slider, Qt::LeftButton, Qt::NoModifier, QPoint(12 + 74, 12));
+    QCOMPARE(slider.value(), 40);
+
+    // In RTL, 37% from the left corresponds to 63% from the leading right edge -> 60.
+    slider.setLayoutDirection(Qt::RightToLeft);
+    QTest::mouseClick(&slider, Qt::LeftButton, Qt::NoModifier, QPoint(12 + 74, 12));
+    QCOMPARE(slider.value(), 60);
+
+    // range == 0 does not divide by zero or move off minimum.
+    slider.setLayoutDirection(Qt::LeftToRight);
+    slider.setRange(5, 5);
+    QTest::mouseClick(&slider, Qt::LeftButton, Qt::NoModifier, QPoint(100, 12));
+    QCOMPARE(slider.value(), 5);
+
+    // setValueForce expands the range when needed.
+    slider.setValueForce(20);
+    QCOMPARE(slider.maximum(), 20);
+    QCOMPARE(slider.value(), 20);
+    slider.setValueForce(0);
+    QCOMPARE(slider.minimum(), 0);
+    QCOMPARE(slider.value(), 0);
+  }
+
+  void toggle_switch_state_wrapping_and_rtl() {
+    ToggleSwitch emptyToggle;
+    QVERIFY(!emptyToggle.hasHeightForWidth());
+
+    ToggleSwitch toggle(
+        "A very long toggle switch label that should wrap onto multiple lines when "
+        "constrained");
+    QVERIFY(toggle.hasHeightForWidth());
+    QVERIFY(toggle.heightForWidth(160) > toggle.heightForWidth(600));
+
+    toggle.resize(260, toggle.heightForWidth(260));
+    toggle.show();
+    QCoreApplication::processEvents();
+
+    // checkStateSet() syncs state even while signals are blocked.
+    toggle.blockSignals(true);
+    toggle.setChecked(true);
+    QVERIFY(toggle.isChecked());
+    QVERIFY(!toggle.grab().isNull());
+    toggle.setChecked(false);
+    QVERIFY(!toggle.isChecked());
+    QVERIFY(!toggle.grab().isNull());
+    toggle.blockSignals(false);
+
+    // Paint cleanly in RTL and disabled states.
+    toggle.setLayoutDirection(Qt::RightToLeft);
+    toggle.setChecked(true);
+    QVERIFY(!toggle.grab().isNull());
+    toggle.setEnabled(false);
+    QVERIFY(!toggle.grab().isNull());
+  }
+
+  void pref_window_stacked_sizing_and_theme() {
+    QTemporaryFile tempFile;
+    QObject root;
+    SanePreferences* prefs = makePreferences(tempFile, &root);
+
+    PreferenceWindow window(prefs);
+    window.resize(760, 600);
+    window.show();
+    QCoreApplication::processEvents();
+
+    auto* focusToggle = window.findChild<ToggleSwitch*>("focusBigBreakEnabled");
+    QVERIFY(focusToggle);
+    QVERIFY(!focusToggle->isChecked());
+    auto* focusAnim = focusToggle->findChild<QVariantAnimation*>();
+    QVERIFY(focusAnim);
+    QCOMPARE(focusAnim->state(), QAbstractAnimation::Stopped);
+
+    auto* stackedWidget = window.findChild<PrefStackedWidget*>("stackedWidget");
+    auto* scrollArea = window.findChild<QScrollArea*>("scrollArea");
+    auto* controlBar = window.findChild<QWidget*>("controlBar");
+    auto* scheduleButton = window.findChild<QPushButton*>("tabScheduleButton");
+    auto* reminderButton = window.findChild<QPushButton*>("tabReminderButton");
+    auto* soundButton = window.findChild<QPushButton*>("tabSoundButton");
+    auto* interfaceButton = window.findChild<QPushButton*>("tabInterfaceButton");
+    auto* websiteButton = window.findChild<QPushButton*>("websiteButton");
+    auto* noticeButton = window.findChild<QPushButton*>("noticeButton");
+    QVERIFY(stackedWidget && scrollArea && controlBar && scheduleButton &&
+            reminderButton && soundButton && interfaceButton && websiteButton &&
+            noticeButton);
+
+    const int scheduleHeight = stackedWidget->height();
+    soundButton->click();
+    QCoreApplication::processEvents();
+    const int soundHeight = stackedWidget->height();
+    QVERIFY(soundHeight < scheduleHeight);
+
+    scheduleButton->click();
+    QCoreApplication::processEvents();
+    QVERIFY(stackedWidget->height() >= scheduleHeight - 2);
+
+    // Switching to Reminder and updating dynamic wrapped text keeps height synced.
+    reminderButton->click();
+    QCoreApplication::processEvents();
+    auto* flashForBox = window.findChild<QSpinBox*>("flashForBox");
+    auto* resetButton = window.findChild<QPushButton*>("resetButton");
+    QVERIFY(flashForBox && resetButton);
+    flashForBox->setValue(120);
+    QCoreApplication::processEvents();
+    QWidget* reminderPage = stackedWidget->currentWidget();
+    const int expectedReminderHeight =
+        reminderPage->hasHeightForWidth()
+            ? qMax(reminderPage->minimumSizeHint().height(),
+                   reminderPage->heightForWidth(stackedWidget->width()))
+            : reminderPage->sizeHint().height();
+    QVERIFY(stackedWidget->height() >= expectedReminderHeight - 1);
+    resetButton->click();
+    QCoreApplication::processEvents();
+
+    // Minimum width is propagated instead of ignored so horizontal scroll can activate.
+    interfaceButton->click();
+    QCoreApplication::processEvents();
+    QVERIFY(stackedWidget->currentWidget()->minimumSizeHint().width() > 0);
+    QCOMPARE(stackedWidget->minimumSizeHint().width(),
+             stackedWidget->currentWidget()->minimumSizeHint().width());
+
+    const int minScrollWidth = stackedWidget->minimumSizeHint().width();
+    window.setMinimumSize(0, 0);
+    window.resize(qMax(200, minScrollWidth - 100), 600);
+    QCoreApplication::processEvents();
+    QVERIFY(scrollArea->horizontalScrollBar()->maximum() > 0);
+
+    // Dark palette keeps white-text Save button hover contrast accessible.
+    QPalette darkPalette = window.palette();
+    darkPalette.setColor(QPalette::Window, QColor(30, 30, 30));
+    darkPalette.setColor(QPalette::WindowText, Qt::white);
+    window.setPalette(darkPalette);
+    QCoreApplication::processEvents();
+    QVERIFY(controlBar->styleSheet().contains("#15803d"));
+    QVERIFY(!controlBar->styleSheet().contains("#4ade80"));
+
+    // About row indicators use prefMuted and follow layout direction.
+    auto* websiteIndicator = websiteButton->findChild<QLabel*>();
+    auto* noticeIndicator = noticeButton->findChild<QLabel*>();
+    QVERIFY(websiteIndicator && noticeIndicator);
+    QVERIFY(websiteIndicator->property("prefMuted").toBool());
+    QVERIFY(noticeIndicator->property("prefMuted").toBool());
+    QCOMPARE(websiteIndicator->text(), QStringLiteral("↗"));
+    QCOMPARE(noticeIndicator->text(), QStringLiteral("›"));
+
+    // All section titles (<h3>) live outside prefCard frames.
+    auto hasPrefCardAncestor = [](const QWidget* widget) {
+      for (const QWidget* p = widget->parentWidget(); p != nullptr;
+           p = p->parentWidget()) {
+        if (qobject_cast<const QFrame*>(p) && p->property("prefCard").toBool()) {
+          return true;
+        }
+      }
+      return false;
+    };
+    for (QFrame* frame : window.findChildren<QFrame*>()) {
+      if (!frame->property("prefCard").toBool()) continue;
+      for (QLabel* label : frame->findChildren<QLabel*>()) {
+        QVERIFY2(!label->text().contains("<h3>"),
+                 qPrintable(QString("Card %1 contains <h3> label %2")
+                                .arg(frame->objectName(), label->objectName())));
+      }
+    }
+
+    // All section descriptions are muted and live outside prefCard frames.
+    for (const char* name : {"reminderBehaviorLabel", "label_16", "label_2", "label_24",
+                             "label_48", "programListHint"}) {
+      auto* label = window.findChild<QLabel*>(name);
+      QVERIFY2(label != nullptr, name);
+      QVERIFY2(label->property("prefMuted").toBool(), name);
+      QVERIFY2(!hasPrefCardAncestor(label), name);
+    }
+
+    // Flatpak hides programPauseSection as a single unit including title and hint.
+    auto* programPauseSection = window.findChild<QWidget*>("programPauseSection");
+    QVERIFY(programPauseSection != nullptr);
+    QVERIFY(programPauseSection->findChild<QLabel*>("programListLabel") != nullptr);
+    QVERIFY(programPauseSection->findChild<QLabel*>("programListHint") != nullptr);
+    QVERIFY(programPauseSection->findChild<QFrame*>("programPauseCard") != nullptr);
   }
 };
 

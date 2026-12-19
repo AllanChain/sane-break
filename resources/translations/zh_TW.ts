@@ -642,8 +642,8 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="511"/>
-        <source>&lt;h2&gt;Focus Schedule&lt;/h2&gt;</source>
-        <translation>&lt;h2&gt;專注休息計劃&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;專注休息計劃&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="521"/>
@@ -729,10 +729,13 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
-All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>&lt;h3&gt;顏色主題&lt;/h3&gt;
-所有顏色的格式均為 &lt;code&gt;#AARRGGBB&lt;/code&gt;。</translation>
+        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;顏色主題&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
+        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
+        <translation>所有顏色的格式均為 &lt;code&gt;#AARRGGBB&lt;/code&gt;。</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1552"/>
@@ -883,6 +886,13 @@ v%1
         <translation>&lt;h3&gt;小休息&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="275"/>
+        <location filename="../../src/app/pref-window.ui" line="531"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;小休息&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="335"/>
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
@@ -919,9 +929,16 @@ v%1
         <translation>&lt;h3&gt;大休息&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="391"/>
+        <location filename="../../src/app/pref-window.ui" line="647"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;大休息&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="268"/>
-        <source>&lt;h2&gt;Normal Schedule&lt;/h2&gt;</source>
-        <translation>&lt;h2&gt;正常休息計劃&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;正常休息計劃&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="398"/>
@@ -937,8 +954,8 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="767"/>
-        <source>&lt;h2&gt;Postpone&lt;/h2&gt;</source>
-        <translation>&lt;h2&gt;推遲&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;推遲&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="774"/>
@@ -963,10 +980,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
-&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;提醒行為&lt;/h3&gt;
-&lt;p&gt;Sane Break 會顯示一個持續 &lt;b&gt;%1&lt;/b&gt; 秒的小型提示窗。若您在此期間停止活動，或選擇繼續超過這個時間，界面將轉換至全屏模式。休息期間，若持續 &lt;b&gt;%2&lt;/b&gt; 秒無操作，Sane Break 會鎖定全屏狀態。若在鎖定前恢復活動，提示窗會暫時縮成小窗口，但當再次無操作或到時間後，界面將重新轉換至全屏。&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;提醒行為&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="897"/>
+        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sane Break 會顯示一個持續 &lt;b&gt;%1&lt;/b&gt; 秒的小型提示窗。若您在此期間停止活動，或選擇繼續超過這個時間，界面將轉換至全屏模式。休息期間，若持續 &lt;b&gt;%2&lt;/b&gt; 秒無操作，Sane Break 會鎖定全屏狀態。若在鎖定前恢復活動，提示窗會暫時縮成小窗口，但當再次無操作或到時間後，界面將重新轉換至全屏。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="957"/>
@@ -1027,12 +1047,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
-
-&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;顯示組件&lt;/h3&gt;
-
-&lt;p&gt;在全屏休息窗口中顯示的界面組件。進度條也會出現在閃爍提示中。&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;顯示組件&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;在全屏休息窗口中顯示的界面組件。進度條也會出現在閃爍提示中。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1274"/>
@@ -1131,14 +1152,17 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
-&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
+        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;暫停後重置計時&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
   &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation>&lt;h3&gt;暫停後重置計時&lt;/h3&gt;
-&lt;p&gt;Sane Break 會在暫停後調整計時：&lt;/p&gt;
+        <translation>&lt;p&gt;Sane Break 會在暫停後調整計時：&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;短時間暫停後，Sane Break 會重置到下一次休息的時間&lt;/li&gt;
   &lt;li&gt;長時間暫停後，Sane Break 會重置整個休息循環，下一次休息是循環中的第一個小休息&lt;/li&gt;

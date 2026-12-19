@@ -10,6 +10,7 @@
 #include <QPointer>
 #include <QString>
 #include <functional>
+#include <optional>
 
 #include "core/flags.h"
 #include "lib/program-monitor.h"
@@ -20,6 +21,7 @@ class ControllerHolder;
 class QCloseEvent;
 class QComboBox;
 class QEvent;
+class QLabel;
 class QLineEdit;
 class QListWidgetItem;
 class QPushButton;
@@ -27,6 +29,7 @@ class QShowEvent;
 class QTimer;
 class QWidget;
 class SanePreferences;
+class SidebarButton;
 class SoundPlayer;
 class TextWindow;
 
@@ -54,7 +57,9 @@ class PreferenceWindow : public QMainWindow {
 
   Ui::PrefWindow* ui;
   SanePreferences* preferences;
-  QList<QPushButton*> tabButtons;
+  QList<SidebarButton*> tabButtons;
+  QList<QLabel*> aboutExternalIndicators;
+  QLabel* aboutDialogIndicator = nullptr;
   SoundPlayer* soundPlayer;
   ControllerHolder* controllers;
   AutoStart* autoStart;
@@ -68,6 +73,10 @@ class PreferenceWindow : public QMainWindow {
   bool hasCachedRunningProcesses = false;
   QIcon runningDotIcon;
   QIcon emptyDotIcon;
+  bool uiReady = false;
+  bool updatingTheme = false;
+  std::optional<bool> appliedDarkTheme;
+  std::optional<bool> appliedRtl;
 
   void setupTabs();
   void setupScheduleTab();
@@ -85,6 +94,7 @@ class PreferenceWindow : public QMainWindow {
 
   bool confirmLeave();
   void setTab(int tabNum, int totalTabCount);
+  void applyThemeStyles();
   void forceThemeUpdate();
   void openNotice();
   void browseForSound(QComboBox* comboBox);

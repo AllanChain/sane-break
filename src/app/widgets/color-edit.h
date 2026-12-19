@@ -4,41 +4,88 @@
 
 #pragma once
 
+#include <QAction>
+#include <QColor>
 #include <QColorDialog>
 #include <QEvent>
+#include <QIcon>
 #include <QLineEdit>
 #include <QPainter>
-#include <QPalette>
+#include <QPainterPath>
 #include <QPixmap>
+#include <QRectF>
+#include <QShowEvent>
 #include <QString>
 #include <QWidget>
+#include <QtGlobal>
 
 class ColorEdit : public QLineEdit {
   Q_OBJECT
  public:
-  ColorEdit(QWidget* parent = nullptr) : QLineEdit(parent) {
+  explicit ColorEdit(QWidget* parent = nullptr) : QLineEdit(parent) {
     setInputMask("\\#HHHHHHHH");
+    setMinimumWidth(112);
     m_colorAction = addAction(QIcon(), QLineEdit::TrailingPosition);
     connect(this, &QLineEdit::textChanged, this, &ColorEdit::updateIcon);
     connect(m_colorAction, &QAction::triggered, this, &ColorEdit::pickColor);
-  };
+    updateIcon();
+  }
 
  protected:
   void changeEvent(QEvent* event) override {
     QLineEdit::changeEvent(event);
-    if (event->type() == QEvent::PaletteChange) updateIcon();
+    if (event->type() == QEvent::DevicePixelRatioChange) updateIcon();
+  }
+
+  void showEvent(QShowEvent* event) override {
+    QLineEdit::showEvent(event);
+    updateIcon();
   }
 
  private:
-  QAction* m_colorAction;
+  QAction* m_colorAction = nullptr;
 
   void updateIcon() {
-    QPixmap icon(10, 10);
-    QPainter painter(&icon);
-    painter.setPen(palette().color(QPalette::Text));
-    painter.setBrush(QColor(text()));
-    painter.drawRect(icon.rect().adjusted(0, 0, -1, -1));
-    m_colorAction->setIcon(icon);
+    constexpr int kSize = 16;
+    constexpr int kCell = 4;
+    constexpr qreal kRadius = 3.5;
+
+    const qreal dpr = qMax(1.0, devicePixelRatioF());
+    QPixmap pixmap(qRound(kSize * dpr), qRound(kSize * dpr));
+    pixmap.setDevicePixelRatio(dpr);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+    const QRectF swatchRect(0.5, 0.5, kSize - 1.0, kSize - 1.0);
+    QPainterPath clipPath;
+    clipPath.addRoundedRect(swatchRect, kRadius, kRadius);
+
+    painter.save();
+    painter.setClipPath(clipPath);
+
+    // Subtle checkerboard behind translucent colors.
+    const QColor lightCell(255, 255, 255);
+    const QColor darkCell(208, 208, 208);
+    for (int y = 0; y < kSize; y += kCell) {
+      for (int x = 0; x < kSize; x += kCell) {
+        const bool isDark = ((x / kCell) + (y / kCell)) % 2 == 1;
+        painter.fillRect(x, y, kCell, kCell, isDark ? darkCell : lightCell);
+      }
+    }
+
+    const QColor color(text());
+    if (color.isValid()) {
+      painter.fillRect(0, 0, kSize, kSize, color);
+    }
+    painter.restore();
+
+    painter.setPen(QPen(QColor(128, 128, 128, 120), 1.0));
+    painter.setBrush(Qt::NoBrush);
+    painter.drawRoundedRect(swatchRect, kRadius, kRadius);
+
+    m_colorAction->setIcon(QIcon(pixmap));
   }
 
   void pickColor() {

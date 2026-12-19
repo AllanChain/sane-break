@@ -642,8 +642,8 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="511"/>
-        <source>&lt;h2&gt;Focus Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Fókusz ütemezés&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Fókusz ütemezés&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="521"/>
@@ -745,10 +745,13 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
-All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>&lt;h3&gt;Színskála&lt;/h3&gt;
-A színkódok &lt;code&gt;#AARRGGBB&lt;/code&gt; formátumban vannak.</translation>
+        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Színskála&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
+        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
+        <translation>A színkódok &lt;code&gt;#AARRGGBB&lt;/code&gt; formátumban vannak.</translation>
     </message>
     <message>
         <source>Big break</source>
@@ -915,6 +918,13 @@ v%1
         <translation type="unfinished">&lt;h3&gt;Kis szünetek&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="275"/>
+        <location filename="../../src/app/pref-window.ui" line="531"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
+        <translation type="unfinished">&lt;h4&gt;Kis szünetek&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="335"/>
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
@@ -951,9 +961,16 @@ v%1
         <translation type="unfinished">&lt;h3&gt;Nagy szünetek&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="391"/>
+        <location filename="../../src/app/pref-window.ui" line="647"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
+        <translation type="unfinished">&lt;h4&gt;Nagy szünetek&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="268"/>
-        <source>&lt;h2&gt;Normal Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Normál ütemezés&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Normál ütemezés&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="398"/>
@@ -969,8 +986,8 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="767"/>
-        <source>&lt;h2&gt;Postpone&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Elhalasztás&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Elhalasztás&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="774"/>
@@ -995,10 +1012,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
-&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Emlékeztető viselkedése&lt;/h3&gt;
-&lt;p&gt;A Sane Break egy kis értesítést mutat &lt;b&gt;%1&lt;/b&gt; másodpercig. Ha ez alatt az idő alatt abbahagyja az aktivitást, vagy választja a folytatást az időzítő lejártáig, akkor teljes képernyőre vált. A szünet alatt a Sane Break &lt;b&gt;%2&lt;/b&gt; másodperc inaktivitás után teljes képernyős módba zár. Ha a zárolás előtt folytatja az aktivitást, az értesítés ideiglenesen kis ablakká zsugorodik, de újra teljes képernyőre tágul, amikor ismét tétlen lesz, vagy az időzítő lejár.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Emlékeztető viselkedése&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="897"/>
+        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;A Sane Break egy kis értesítést mutat &lt;b&gt;%1&lt;/b&gt; másodpercig. Ha ez alatt az idő alatt abbahagyja az aktivitást, vagy választja a folytatást az időzítő lejártáig, akkor teljes képernyőre vált. A szünet alatt a Sane Break &lt;b&gt;%2&lt;/b&gt; másodperc inaktivitás után teljes képernyős módba zár. Ha a zárolás előtt folytatja az aktivitást, az értesítés ideiglenesen kis ablakká zsugorodik, de újra teljes képernyőre tágul, amikor ismét tétlen lesz, vagy az időzítő lejár.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="957"/>
@@ -1059,9 +1079,12 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
-
-&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
+        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1169,14 +1192,17 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
-&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
+        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Szünet ütemezés visszaállítása szüneteltetés után&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
   &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Szünet ütemezés visszaállítása szüneteltetés után&lt;/h3&gt;
-&lt;p&gt;A Sane Break módosítja a szünet ütemezést szüneteltetés után:&lt;/p&gt;
+        <translation type="unfinished">&lt;p&gt;A Sane Break módosítja a szünet ütemezést szüneteltetés után:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;Ha a szünet rövid, a Sane Break visszaállítja a következő szünetig hátralévő időt.&lt;/li&gt;
   &lt;li&gt;Ha hosszabb, a Sane Break visszaállítja a teljes szünet ciklust, és a következő szünet a ciklus első kis szünete lesz.&lt;/li&gt;

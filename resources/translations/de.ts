@@ -657,10 +657,6 @@
         <translation>Alle so viel Pausen ist eine große Pause</translation>
     </message>
     <message>
-        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
-        <translation type="vanished">&lt;h3&gt;Verschieben&lt;/h3&gt;</translation>
-    </message>
-    <message>
         <location filename="../../src/app/pref-window.ui" line="964"/>
         <source>After idle for that long during break, Sane Break will keep full screen and there&apos;s no way back.</source>
         <extracomment>Tooltip for &quot;Confirm break after&quot; config</extracomment>
@@ -755,10 +751,13 @@
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;
-All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>&lt;h3&gt;Farbschema&lt;/h3&gt;
-Alle Farben sind im &lt;code&gt;#AARRGGBB&lt;/code&gt;-Format.</translation>
+        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Farbschema&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1366"/>
+        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
+        <translation>Alle Farben sind im &lt;code&gt;#AARRGGBB&lt;/code&gt;-Format.</translation>
     </message>
     <message>
         <source>Big break</source>
@@ -887,6 +886,13 @@ v%1
         <translation>&lt;h3&gt;Kleine Pausen&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="275"/>
+        <location filename="../../src/app/pref-window.ui" line="531"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;Kleine Pausen&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="335"/>
         <location filename="../../src/app/pref-window.ui" line="436"/>
         <location filename="../../src/app/pref-window.ui" line="591"/>
@@ -927,9 +933,16 @@ v%1
         <translation>&lt;h3&gt;Große Pausen&lt;/h3&gt;</translation>
     </message>
     <message>
+        <location filename="../../src/app/pref-window.ui" line="391"/>
+        <location filename="../../src/app/pref-window.ui" line="647"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;Große Pausen&lt;/h4&gt;</translation>
+    </message>
+    <message>
         <location filename="../../src/app/pref-window.ui" line="268"/>
-        <source>&lt;h2&gt;Normal Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Standardplan&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Standardplan&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="398"/>
@@ -949,8 +962,8 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="767"/>
-        <source>&lt;h2&gt;Postpone&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Verschieben&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Verschieben&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="774"/>
@@ -975,10 +988,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;
-&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Verhalten der Erinnerung&lt;/h3&gt;
-&lt;p&gt;Sane Break zeigt eine kleine Benachrichtigung für &lt;b&gt;%1&lt;/b&gt; Sekunden an. Wenn Sie Ihre Aktivität während dieser Zeit stoppen oder weiterarbeiten, bis der Timer abläuft, wird zum Vollbildmodus gewechselt. Während der Pause erzwingt Sane Break nach &lt;b&gt;%2&lt;/b&gt; Sekunden Inaktivität den Vollbildmodus. Wenn Sie vor Erzwingung des Vollbildmodus wieder aktiv werden, schrumpft die Benachrichtigung temporär zu einem kleinen Fenster, das sich aber wieder auf Vollbild ausdehnt, wenn Sie erneut inaktiv sind oder der Timer endet.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;Verhalten der Erinnerung&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="897"/>
+        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sane Break zeigt eine kleine Benachrichtigung für &lt;b&gt;%1&lt;/b&gt; Sekunden an. Wenn Sie Ihre Aktivität während dieser Zeit stoppen oder weiterarbeiten, bis der Timer abläuft, wird zum Vollbildmodus gewechselt. Während der Pause erzwingt Sane Break nach &lt;b&gt;%2&lt;/b&gt; Sekunden Inaktivität den Vollbildmodus. Wenn Sie vor Erzwingung des Vollbildmodus wieder aktiv werden, schrumpft die Benachrichtigung temporär zu einem kleinen Fenster, das sich aber wieder auf Vollbild ausdehnt, wenn Sie erneut inaktiv sind oder der Timer endet.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="957"/>
@@ -1039,12 +1055,13 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;
-
-&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Zu zeigende Komponenten&lt;/h3&gt;
-
-&lt;p&gt;Benutzeroberflächenkomponenten, die im Vollbild-Pausenfenster angezeigt werden. Der Fortschrittsbalken erscheint auch in der blinkenden Benachrichtigung.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Zu zeigende Komponenten&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Benutzeroberflächenkomponenten, die im Vollbild-Pausenfenster angezeigt werden. Der Fortschrittsbalken erscheint auch in der blinkenden Benachrichtigung.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1274"/>
@@ -1151,14 +1168,17 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
-&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
+        <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Pausenplan nach Pausen zurücksetzen&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
   &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
 &lt;/ul&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Pausenplan nach Pausen zurücksetzen&lt;/h3&gt;
-&lt;p&gt;Sane Break passt den Pausenplan nach einer Pause an:&lt;/p&gt;
+        <translation type="unfinished">&lt;p&gt;Sane Break passt den Pausenplan nach einer Pause an:&lt;/p&gt;
 &lt;ul&gt;
   &lt;li&gt;Wenn die Pause kurz ist, wird die Zeit auf die nächste Pause zurückgesetzt.&lt;/li&gt;
   &lt;li&gt;Wenn sie länger ist, wird der gesamte Pausenzyklus zurückgesetzt, und die nächste Pause ist die erste kleine Pause im Zyklus.&lt;/li&gt;
@@ -1177,8 +1197,8 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="511"/>
-        <source>&lt;h2&gt;Focus Schedule&lt;/h2&gt;</source>
-        <translation type="unfinished">&lt;h2&gt;Fokusplan&lt;/h2&gt;</translation>
+        <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Fokusplan&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="521"/>

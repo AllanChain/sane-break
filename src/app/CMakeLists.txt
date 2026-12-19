@@ -50,8 +50,14 @@ add_library(
   widgets/stepped-slider.h
   widgets/language-select.cpp
   widgets/language-select.h
-  widgets/wrapped-checkbox.cpp
-  widgets/wrapped-checkbox.h
+  widgets/pref-icons.cpp
+  widgets/pref-icons.h
+  widgets/pref-stacked-widget.h
+  widgets/pref-theme.h
+  widgets/sidebar-button.cpp
+  widgets/sidebar-button.h
+  widgets/toggle-switch.cpp
+  widgets/toggle-switch.h
 )
 
 target_include_directories(

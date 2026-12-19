@@ -18,6 +18,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QFont>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QKeySequence>
@@ -32,6 +33,7 @@
 #include <QPixmap>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QScopedValueRollback>
 #include <QSettings>
 #include <QShortcut>
 #include <QShowEvent>
@@ -43,6 +45,7 @@
 #include <QUrl>
 #include <QWidget>
 #include <Qt>
+#include <iterator>
 #include <optional>
 #include <utility>
 
@@ -52,6 +55,10 @@
 #include "app/sound-player.h"
 #include "app/text-window.h"
 #include "app/widgets/language-select.h"
+#include "app/widgets/pref-icons.h"
+#include "app/widgets/pref-theme.h"
+#include "app/widgets/sidebar-button.h"
+#include "app/widgets/toggle-switch.h"
 #include "config.h"
 #include "core/break-windows.h"
 #include "core/db.h"
@@ -84,15 +91,13 @@ QIcon makeProgramDotIcon(std::optional<QColor> color, qreal dpr) {
 #endif
 
 PreferenceWindow::PreferenceWindow(SanePreferences* preferences, QWidget* parent)
-    : QMainWindow(parent), ui(new Ui::PrefWindow), preferences(preferences) {
+    : QMainWindow(parent), ui(new Ui::PrefWindow{}), preferences(preferences) {
   setWindowFlag(Qt::Dialog);
   setWindowIcon(QIcon(":/images/icon.png"));
   connect(new QShortcut(QKeySequence::Close, this), &QShortcut::activated, this,
           &QWidget::close);
 
   ui->setupUi(this);
-  ui->stackedWidget->setFixedHeight(
-      ui->stackedWidget->currentWidget()->sizeHint().height());
   soundPlayer = new SoundPlayer(this);
   controllers = new ControllerHolder(this);
   autoStart = new AutoStart(this);
@@ -111,6 +116,9 @@ PreferenceWindow::PreferenceWindow(SanePreferences* preferences, QWidget* parent
   setupGeneralTab();
   setupAboutTab();
   setupControlBar();
+
+  uiReady = true;
+  applyThemeStyles();
 }
 
 PreferenceWindow::~PreferenceWindow() {
@@ -125,7 +133,14 @@ void PreferenceWindow::setupTabs() {
   tabButtons = {ui->tabScheduleButton, ui->tabReminderButton, ui->tabInterfaceButton,
                 ui->tabPauseButton,    ui->tabSoundButton,    ui->tabGeneralButton,
                 ui->tabAboutButton};
+  static constexpr PrefTabIcon kIcons[] = {
+      PrefTabIcon::Schedule, PrefTabIcon::Reminder, PrefTabIcon::Interface,
+      PrefTabIcon::Pause,    PrefTabIcon::Sound,    PrefTabIcon::General,
+      PrefTabIcon::About,
+  };
+  Q_ASSERT(tabButtons.size() == std::ssize(kIcons));
   for (int i = 0; i < tabButtons.size(); ++i) {
+    tabButtons[i]->setTabIcon(kIcons[i]);
     connect(tabButtons[i], &QPushButton::released, this,
             [this, i]() { setTab(i, tabButtons.length()); });
   }
@@ -543,7 +558,7 @@ void PreferenceWindow::setupGeneralTab() {
             ui->autoStart->blockSignals(true);
             bool checked = ui->autoStart->isChecked();
             if (!succeeded) {
-              ui->autoStart->setCheckState(!checked ? Qt::Checked : Qt::Unchecked);
+              ui->autoStart->setChecked(!checked);
 
               QMessageBox msgBox;
               msgBox.setText(tr("Setting autostart failed"));
@@ -560,10 +575,8 @@ void PreferenceWindow::setupGeneralTab() {
   controllers->add(PrefGroup::General, new PrefController<LanguageSelect, QString>(
                                            ui->languageSelect, preferences->language));
 #else
-  ui->languageLabel->setHidden(true);
-  ui->languageSelect->setHidden(true);
-  ui->languageHint->setHidden(true);
-  ui->languageLink->setHidden(true);
+  ui->languageSection->setHidden(true);
+  ui->languageDivider->setHidden(true);
 #endif
 
   ui->autoScreenLock->addItem(tr("Disabled"), 0);
@@ -587,13 +600,13 @@ void PreferenceWindow::setupGeneralTab() {
 #endif
 #ifdef Q_OS_MAC
   ui->quickBreak->setHidden(true);
+  ui->quickBreakDivider->setHidden(true);
 #endif
 
 #if defined(LINUX_DIST_FLATPAK) || defined(SANE_APP_STORE)
+  ui->hookScriptDivider->setHidden(true);
   ui->hookScriptLabel->setHidden(true);
-  ui->hookScriptPath->setHidden(true);
-  ui->browseHookScript->setHidden(true);
-  ui->clearHookScript->setHidden(true);
+  ui->hookScriptInputContainer->setHidden(true);
 #else
   controllers->add(PrefGroup::General,
                    new PrefController<QLineEdit, QString>(ui->hookScriptPath,
@@ -609,71 +622,28 @@ void PreferenceWindow::setupAboutTab() {
   ui->copyrightLabel->setArgs({PROJECT_VERSION});
 
   const bool rtl = QApplication::isRightToLeft();
-  const QString rowPadding = rtl ? "11px 16px 11px 38px" : "11px 38px 11px 16px";
-  const QString textAlign = rtl ? "right" : "left";
-
-  ui->aboutCardsContainer->setStyleSheet(
-      QStringLiteral("QFrame#aboutLinksCard, QFrame#aboutLegalCard {"
-                     "  background-color: rgba(128, 128, 128, 18);"
-                     "  border: 1px solid rgba(128, 128, 128, 45);"
-                     "  border-radius: 8px;"
-                     "}"
-                     "QFrame#aboutDivider1, QFrame#aboutDivider2 {"
-                     "  background-color: rgba(128, 128, 128, 40);"
-                     "  border: none;"
-                     "}"
-                     "QPushButton {"
-                     "  background-color: transparent;"
-                     "  border: none;"
-                     "  text-align: %1;"
-                     "  padding: %2;"
-                     "}"
-                     "QPushButton:hover {"
-                     "  background-color: rgba(22, 163, 74, 20);"
-                     "}"
-                     "QPushButton:pressed {"
-                     "  background-color: rgba(22, 163, 74, 38);"
-                     "}"
-                     "QPushButton#websiteButton {"
-                     "  border-top-left-radius: 7px;"
-                     "  border-top-right-radius: 7px;"
-                     "  border-bottom-left-radius: 0px;"
-                     "  border-bottom-right-radius: 0px;"
-                     "}"
-                     "QPushButton#sourceCodeButton {"
-                     "  border-radius: 0px;"
-                     "}"
-                     "QPushButton#helpTranslateButton {"
-                     "  border-top-left-radius: 0px;"
-                     "  border-top-right-radius: 0px;"
-                     "  border-bottom-left-radius: 7px;"
-                     "  border-bottom-right-radius: 7px;"
-                     "}"
-                     "QPushButton#noticeButton {"
-                     "  border-radius: 7px;"
-                     "}")
-          .arg(textAlign, rowPadding));
-
   auto addRowIndicator = [](QPushButton* button, const QString& glyph, int fontSize) {
     auto* layout = new QHBoxLayout(button);
     layout->setContentsMargins(16, 0, 16, 0);
     layout->addStretch();
     auto* indicator = new QLabel(glyph, button);
     indicator->setAttribute(Qt::WA_TransparentForMouseEvents);
-    indicator->setStyleSheet(QStringLiteral("color: rgba(128, 128, 128, 180);"
-                                            "background: transparent;"
-                                            "border: none;"
-                                            "font-size: %1px;")
-                                 .arg(fontSize));
+    indicator->setProperty("prefMuted", true);
+    QFont indicatorFont = indicator->font();
+    indicatorFont.setPixelSize(fontSize);
+    indicator->setFont(indicatorFont);
     layout->addWidget(indicator);
+    return indicator;
   };
 
   const QString externalGlyph = rtl ? QStringLiteral("↖") : QStringLiteral("↗");
   const QString dialogGlyph = rtl ? QStringLiteral("‹") : QStringLiteral("›");
-  addRowIndicator(ui->websiteButton, externalGlyph, 14);
-  addRowIndicator(ui->sourceCodeButton, externalGlyph, 14);
-  addRowIndicator(ui->helpTranslateButton, externalGlyph, 14);
-  addRowIndicator(ui->noticeButton, dialogGlyph, 18);
+  aboutExternalIndicators = {
+      addRowIndicator(ui->websiteButton, externalGlyph, 14),
+      addRowIndicator(ui->sourceCodeButton, externalGlyph, 14),
+      addRowIndicator(ui->helpTranslateButton, externalGlyph, 14),
+  };
+  aboutDialogIndicator = addRowIndicator(ui->noticeButton, dialogGlyph, 18);
 
   connect(ui->websiteButton, &QPushButton::clicked, this, []() {
     QDesktopServices::openUrl(QUrl("https://allanchain.github.io/sane-break/"));
@@ -713,6 +683,10 @@ void PreferenceWindow::closeEvent(QCloseEvent* event) {
 void PreferenceWindow::showEvent(QShowEvent* event) {
   hasCachedRunningProcesses = false;
   controllers->load();
+  for (auto* toggle : findChildren<ToggleSwitch*>()) {
+    toggle->snapToState();
+  }
+  applyThemeStyles();
   forceThemeUpdate();
   if (ui->stackedWidget->currentIndex() == static_cast<int>(PrefGroup::Pause)) {
     refreshProgramMatches();
@@ -721,7 +695,11 @@ void PreferenceWindow::showEvent(QShowEvent* event) {
 }
 
 void PreferenceWindow::changeEvent(QEvent* event) {
-  if (event->type() == QEvent::ThemeChange) forceThemeUpdate();
+  if (event->type() == QEvent::ThemeChange || event->type() == QEvent::PaletteChange ||
+      event->type() == QEvent::LayoutDirectionChange) {
+    applyThemeStyles();
+    forceThemeUpdate();
+  }
   QMainWindow::changeEvent(event);
 }
 
@@ -734,12 +712,162 @@ void PreferenceWindow::setTab(int tabNum, int totalTabCount) {
   for (int i = 0; i < tabButtons.size(); ++i) {
     tabButtons[i]->setChecked(i == tabNum);
   }
-  ui->controlBar->setHidden(tabNum == totalTabCount - 1);
-  ui->stackedWidget->setFixedHeight(
-      ui->stackedWidget->currentWidget()->sizeHint().height());
+  const bool hideFooter = (tabNum == totalTabCount - 1);
+  ui->controlBar->setHidden(hideFooter);
+  ui->controlBarDivider->setHidden(hideFooter);
   if (tabNum == static_cast<int>(PrefGroup::Pause)) {
     refreshProgramMatches();
   }
+}
+
+void PreferenceWindow::applyThemeStyles() {
+  if (!uiReady || updatingTheme) return;
+
+  const bool isDark = PrefTheme::isDark(palette());
+  const bool rtl = QApplication::isRightToLeft();
+  if (appliedDarkTheme == isDark && appliedRtl == rtl) return;
+
+  QScopedValueRollback<bool> guard(updatingTheme, true);
+  appliedDarkTheme = isDark;
+  appliedRtl = rtl;
+
+  const QString textAlign = rtl ? QStringLiteral("right") : QStringLiteral("left");
+
+  const QString sidebarBg = isDark ? QStringLiteral("rgba(255, 255, 255, 8)")
+                                   : QStringLiteral("rgba(0, 0, 0, 9)");
+  const QString cardBg = isDark ? QStringLiteral("rgba(255, 255, 255, 13)")
+                                : QStringLiteral("rgba(255, 255, 255, 135)");
+  const QString cardBorder = isDark ? QStringLiteral("rgba(255, 255, 255, 24)")
+                                    : QStringLiteral("rgba(0, 0, 0, 22)");
+  const QString dividerColor = isDark ? QStringLiteral("rgba(255, 255, 255, 20)")
+                                      : QStringLiteral("rgba(0, 0, 0, 18)");
+  const QString calloutBg = isDark ? QStringLiteral("rgba(34, 197, 94, 18)")
+                                   : QStringLiteral("rgba(22, 163, 74, 12)");
+  const QString calloutBorder = isDark ? QStringLiteral("rgba(34, 197, 94, 48)")
+                                       : QStringLiteral("rgba(22, 163, 74, 38)");
+  const QString mutedColor = isDark ? QStringLiteral("rgba(255, 255, 255, 155)")
+                                    : QStringLiteral("rgba(0, 0, 0, 148)");
+  const QString saveBg = PrefTheme::accent(false).name();
+  const QString saveHoverBg = PrefTheme::accentHover(false).name();
+  const QString savePressedBg = PrefTheme::accentPressed(false).name();
+  const QString saveFocusBorder =
+      isDark ? QStringLiteral("#86efac") : QStringLiteral("#14532d");
+  const QString saveDisabledBg = isDark ? QStringLiteral("rgba(255, 255, 255, 22)")
+                                        : QStringLiteral("rgba(0, 0, 0, 18)");
+  const QString saveDisabledText = isDark ? QStringLiteral("rgba(255, 255, 255, 96)")
+                                          : QStringLiteral("rgba(0, 0, 0, 96)");
+  const QString pathBg = isDark ? QStringLiteral("rgba(255, 255, 255, 10)")
+                                : QStringLiteral("rgba(0, 0, 0, 8)");
+
+  ui->sideBar->setStyleSheet(
+      QStringLiteral("QWidget#sideBar { background-color: %1; }").arg(sidebarBg));
+
+  const QString dividerSheet =
+      QStringLiteral("QFrame { background-color: %1; border: none; }")
+          .arg(dividerColor);
+  ui->sideBarDivider->setStyleSheet(dividerSheet);
+  ui->sidebarAboutDivider->setStyleSheet(dividerSheet);
+  ui->controlBarDivider->setStyleSheet(dividerSheet);
+
+  ui->controlBar->setStyleSheet(QStringLiteral("QPushButton#saveButton {"
+                                               "  background-color: %1;"
+                                               "  color: #ffffff;"
+                                               "  border: none;"
+                                               "  border-radius: 6px;"
+                                               "  padding: 6px 18px;"
+                                               "  font-weight: 600;"
+                                               "}"
+                                               "QPushButton#saveButton:hover {"
+                                               "  background-color: %2;"
+                                               "}"
+                                               "QPushButton#saveButton:pressed {"
+                                               "  background-color: %3;"
+                                               "}"
+                                               "QPushButton#saveButton:focus {"
+                                               "  border: 2px solid %6;"
+                                               "  padding: 4px 16px;"
+                                               "}"
+                                               "QPushButton#saveButton:disabled {"
+                                               "  background-color: %4;"
+                                               "  color: %5;"
+                                               "}")
+                                    .arg(saveBg, saveHoverBg, savePressedBg,
+                                         saveDisabledBg, saveDisabledText,
+                                         saveFocusBorder));
+
+  ui->scrollAreaWidgetContents->setStyleSheet(
+      QStringLiteral("QFrame[prefCard=\"true\"] {"
+                     "  background-color: %1;"
+                     "  border: 1px solid %2;"
+                     "  border-radius: 10px;"
+                     "}"
+                     "QFrame[prefCallout=\"true\"] {"
+                     "  background-color: %3;"
+                     "  border: 1px solid %4;"
+                     "  border-radius: 10px;"
+                     "}"
+                     "QFrame[prefDivider=\"true\"] {"
+                     "  background-color: %5;"
+                     "  border: none;"
+                     "}"
+                     "QLabel[prefMuted=\"true\"] {"
+                     "  color: %6;"
+                     "}"
+                     "QLineEdit[prefReadOnlyPath=\"true\"] {"
+                     "  background-color: %7;"
+                     "  border: 1px solid %5;"
+                     "  border-radius: 6px;"
+                     "  padding: 4px 8px;"
+                     "  color: %6;"
+                     "}")
+          .arg(cardBg, cardBorder, calloutBg, calloutBorder, dividerColor, mutedColor,
+               pathBg));
+
+  const QString rowPadding = rtl ? QStringLiteral("11px 16px 11px 38px")
+                                 : QStringLiteral("11px 38px 11px 16px");
+  const QString rowHoverBg = isDark ? QStringLiteral("rgba(34, 197, 94, 24)")
+                                    : QStringLiteral("rgba(22, 163, 74, 16)");
+  const QString rowPressedBg = isDark ? QStringLiteral("rgba(34, 197, 94, 42)")
+                                      : QStringLiteral("rgba(22, 163, 74, 30)");
+  ui->aboutCardsContainer->setStyleSheet(
+      QStringLiteral("QPushButton {"
+                     "  background-color: transparent;"
+                     "  border: none;"
+                     "  text-align: %1;"
+                     "  padding: %2;"
+                     "}"
+                     "QPushButton:hover, QPushButton:focus {"
+                     "  background-color: %3;"
+                     "}"
+                     "QPushButton:pressed {"
+                     "  background-color: %4;"
+                     "}"
+                     "QPushButton#websiteButton {"
+                     "  border-top-left-radius: 9px;"
+                     "  border-top-right-radius: 9px;"
+                     "  border-bottom-left-radius: 0px;"
+                     "  border-bottom-right-radius: 0px;"
+                     "}"
+                     "QPushButton#sourceCodeButton {"
+                     "  border-radius: 0px;"
+                     "}"
+                     "QPushButton#helpTranslateButton {"
+                     "  border-top-left-radius: 0px;"
+                     "  border-top-right-radius: 0px;"
+                     "  border-bottom-left-radius: 9px;"
+                     "  border-bottom-right-radius: 9px;"
+                     "}"
+                     "QPushButton#noticeButton {"
+                     "  border-radius: 9px;"
+                     "}")
+          .arg(textAlign, rowPadding, rowHoverBg, rowPressedBg));
+
+  const QString externalGlyph = rtl ? QStringLiteral("↖") : QStringLiteral("↗");
+  const QString dialogGlyph = rtl ? QStringLiteral("‹") : QStringLiteral("›");
+  for (QLabel* indicator : aboutExternalIndicators) {
+    if (indicator) indicator->setText(externalGlyph);
+  }
+  if (aboutDialogIndicator) aboutDialogIndicator->setText(dialogGlyph);
 }
 
 bool PreferenceWindow::confirmLeave() {
@@ -875,6 +1003,7 @@ void PreferenceWindow::stopBreakWindowPreview() {
 }
 
 void PreferenceWindow::forceThemeUpdate() {
+  if (!uiReady) return;
   // Some buttons does not update their color automatically.
   // We perform the update manually here.
   auto buttons = findChildren<QPushButton*>();

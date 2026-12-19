@@ -137,15 +137,23 @@ class TestScreenshot : public QObject {
     button->click();
     QApplication::processEvents();
 
-    // Resize window height to fit all tab content without scrolling.
-    // The stacked widget has a fixed height matching current page's sizeHint.
-    // We resize the window tall enough so the scroll area doesn't clip.
+    // Resize to target width first so height-for-width wrapped labels and
+    // ToggleSwitches settle before measuring content height.
+    window.resize(760, 800);
+    QApplication::processEvents();
+
     auto* scrollArea = window.findChild<QScrollArea*>("scrollArea");
     QVERIFY(scrollArea);
-    int contentHeight = scrollArea->widget()->sizeHint().height();
-    // Add margins for menu bar, scroll area frame, and some padding
-    int totalHeight = contentHeight + 40;
-    window.resize(700, totalHeight);
+    QWidget* content = scrollArea->widget();
+    const int viewportWidth = scrollArea->viewport()->width();
+    int contentHeight = content->hasHeightForWidth()
+                            ? content->heightForWidth(viewportWidth)
+                            : content->sizeHint().height();
+    auto* controlBar = window.findChild<QWidget*>("controlBar");
+    int footerHeight = (controlBar && controlBar->isVisible())
+                           ? controlBar->sizeHint().height() + 1
+                           : 0;
+    window.resize(760, contentHeight + footerHeight + 16);
     QApplication::processEvents();
 
     saveScreenshot(&window, screenshotName);
