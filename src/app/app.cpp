@@ -149,8 +149,8 @@ void SaneBreakApp::openStatsWindow() {
 }
 
 void SaneBreakApp::openFocusWindow(std::optional<int> presetMinutes) {
-  if (data->focus().isActive() || m_currentState->getID() == AppState::Meeting ||
-      data->schedule().isPostponing())
+  if (m_data.focus().isActive() || currentStateID() == AppState::Meeting ||
+      m_data.schedule().isPostponing())
     return;
   if (!focusWindow) {
     focusWindow = new FocusWindow(preferences);
@@ -204,7 +204,7 @@ void SaneBreakApp::openPostponeWindow(std::optional<int> presetMinutes) {
 }
 
 void SaneBreakApp::openMeetingWindow(std::optional<int> presetMinutes) {
-  if (m_currentState->getID() == AppState::Meeting) return;
+  if (currentStateID() == AppState::Meeting) return;
   if (!meetingWindow) {
     meetingWindow = new MeetingWindow(preferences);
     connect(meetingWindow, &MeetingWindow::meetingRequested, this,

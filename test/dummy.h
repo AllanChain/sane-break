@@ -143,19 +143,20 @@ class DummyApp : public AbstractApp {
   MOCK_METHOD(QJsonObject, doRunCustomizeHook,
               (const QString&, const QJsonObject&, (const QMap<QString, QString>&)),
               (override));
-  AppState::StateID currentState() { return m_currentState->getID(); }
+  using AbstractApp::closeCurrentSpan;
+  using AbstractApp::openCurrentSpan;
+  AppState::StateID currentState() const { return currentStateID(); }
   void advance(int secs) {
     QVERIFY2(m_countDownTimer->isActive(),
              "Impossible to simulate timer tick with an inactive timer");
     for (int i = 0; i < secs; i++) tick();
   }
   void advanceToBreakEnd() {
-    while (m_currentState->getID() == AppState::Break) tick();
+    while (currentStateID() == AppState::Break) tick();
   }
   void advanceToForceBreakStart() {
-    QCOMPARE(m_currentState->getID(), AppState::Break);
-    auto* breakState = dynamic_cast<AppStateBreak*>(m_currentState.get());
-    while (!breakState->data->isForceBreak()) tick();
+    QCOMPARE(currentStateID(), AppState::Break);
+    while (!std::get<BreakState>(*m_state).isForceBreak()) tick();
   }
   TrayData trayData;
   static DummyAppDependencies makeDeps(QObject* parent = nullptr) {

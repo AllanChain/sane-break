@@ -467,26 +467,33 @@ class TestApp : public QObject {
     QCOMPARE(app.trayData.secondsToNextBreak, smallEvery - 100);
   }
   void finalize_pending_post_break_emits_once() {
-    AppData data(nullptr, deps.preferences);
-    data.makeNextBreakBig();
-    data.schedule().setSecondsToNextBreak(123);
-    data.postBreak().setPending({
-        .completedBreakType = BreakType::Small,
-        .wasPostponed = true,
-        .cycleResetThresholdSeconds = 0,
-        .nextSessionBaseSeconds = 500,
-        .nextSessionAdjustedSeconds = 400,
-    });
+    deps.preferences->smallEvery->set(500);
+    deps.preferences->smallFor->set(10);
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->bigAfter->set(3);
+    deps.preferences->bigFor->set(30);
+    deps.preferences->postponeShrinkNextPercent->set(50);
+    deps.preferences->resetCycleAfterPause->set(600);
 
-    QSignalSpy spy(&data, &AppData::changed);
-    spy.clear();
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.postpone(200);
+    app.advance(app.trayData.secondsToNextBreak);
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
 
-    data.finalizePendingPostBreak(true, false);
+    // Past cycleResetThresholdSeconds (30 - 10 = 20), before resetCycleAfterPause.
+    app.advance(25);
+
+    QSignalSpy spy(&app, &AbstractApp::trayDataUpdated);
+    deps.idleTimer->setIdle(false);
 
     QCOMPARE(spy.count(), 1);
-    QCOMPARE(data.schedule().secondsToNextBreak(), 400);
-    QCOMPARE(data.smallBreaksBeforeBigBreak(), deps.preferences->bigAfter->get() - 1);
-    QVERIFY(!data.postBreak().isActive());
+    QCOMPARE(app.currentState(), AppState::Normal);
+    QCOMPARE(app.trayData.secondsToNextBreak, 400);
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak,
+             deps.preferences->bigAfter->get() - 1);
   }
   // An active inhibitor at break end means the user is still using the machine;
   // resume normal scheduling instead of entering post-break idle.
@@ -921,7 +928,7 @@ class TestApp : public QObject {
     QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
 
     // Triggering small break instead is deleting previous windows and creating new ones
-    QSignalSpy stateSpy(&app, &AppContext::appStateChanged);
+    QSignalSpy stateSpy(&app, &AbstractApp::appStateChanged);
     EXPECT_CALL(*deps.breakWindows,
                 create(Field(&BreakWindowData::type, BreakType::Small)))
         .Times(1);
@@ -1956,7 +1963,7 @@ class TestApp : public QObject {
 
     QCOMPARE(PostponeRules::maxPostponeMinutes(deps.preferences), 10);
 
-    AppData data(nullptr, deps.preferences);
+    AppData data(deps.preferences);
     data.schedule().postpone(300);
     PostponeImpact impact = PostponeRules::calculateImpact(deps.preferences, 300);
     QCOMPARE(impact.breakExtensionSeconds, 15);

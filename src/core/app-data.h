@@ -4,10 +4,6 @@
 
 #pragma once
 
-#include <QObject>
-#include <QString>
-#include <functional>
-
 #include "core/flags.h"
 #include "core/preferences.h"
 
@@ -57,19 +53,18 @@ class BreakCycleCounter {
 
 class BreakScheduleState {
  public:
-  void setOnChanged(std::function<void()> onChanged);
   void init(int secondsToNextBreak);
 
   int secondsToNextBreak() const;
   void tickSecondsToNextBreak();
-  void resetSecondsToNextBreak(const BreakConfig& config, bool notify = true);
-  void setSecondsToNextBreak(int secs, bool notify = true);
+  void resetSecondsToNextBreak(const BreakConfig& config);
+  void setSecondsToNextBreak(int secs);
   void refillSecondsToNextBreak(const BreakConfig& config);
 
   void postpone(int secs);
   bool isPostponing() const;
   int secondsPostponed() const;
-  void resetPostpone(bool notify = true);
+  void resetPostpone();
   void earlyBreak();
   bool isBreakExtendedByPostpone() const;
 
@@ -78,65 +73,14 @@ class BreakScheduleState {
 
  protected:
   friend class AppData;
-  void notifyChanged();
 
-  std::function<void()> m_onChanged;
   BreakCycleCounter m_cycle;
   int m_secondsToNextBreak = 0;
   PostponeData m_postponeData;
 };
 
-class PauseState {
- public:
-  void setOnChanged(std::function<void()> onChanged);
-
-  int secondsPaused() const;
-  void tickSecondsPaused();
-  void addSecondsPaused(int secs);
-  void resetSecondsPaused();
-
-  PauseReasons reasons() const;
-  void addReasons(PauseReasons reasons);
-  void removeReasons(PauseReasons reasons);
-  void clearReasons();
-
- protected:
-  void notifyChanged();
-
-  std::function<void()> m_onChanged;
-  int m_secondsPaused = 0;
-  PauseReasons m_reasons = {};
-};
-
-class MeetingState {
- public:
-  void setOnChanged(std::function<void()> onChanged);
-
-  bool isActive() const;
-  int secondsRemaining() const;
-  int totalSeconds() const;
-  QString reason() const;
-
-  void set(int secondsRemaining, int totalSeconds, const QString& reason);
-  void clear();
-  void tickRemaining();
-  void subtractRemaining(int secs);
-  void extend(int secs);
-
- protected:
-  void notifyChanged();
-
-  std::function<void()> m_onChanged;
-  bool m_isActive = false;
-  int m_secondsRemaining = 0;
-  int m_totalSeconds = 0;
-  QString m_reason;
-};
-
 class FocusState {
  public:
-  void setOnChanged(std::function<void()> onChanged);
-
   bool isActive() const;
   int cyclesRemaining() const;
   int totalCycles() const;
@@ -149,14 +93,12 @@ class FocusState {
   void setSpanId(int id);
 
   const BreakCycleCounter& cycle() const;
-  bool advanceAfterCompletedBreak(bool notify = true);
+  bool advanceAfterCompletedBreak();
 
  protected:
   friend class AppData;
   void clear();
-  void notifyChanged();
 
-  std::function<void()> m_onChanged;
   bool m_isActive = false;
   bool m_entryBreakDone = false;
   int m_cyclesRemaining = 0;
@@ -166,7 +108,7 @@ class FocusState {
 };
 
 struct BreakCompletion {
-  BreakType completedBreakType;
+  BreakType completedBreakType = BreakType::Small;
   bool focusCompleted = false;
   bool wasPostponed = false;
   int cycleResetThresholdSeconds = 0;
@@ -174,105 +116,36 @@ struct BreakCompletion {
   int nextSessionAdjustedSeconds = 0;
 };
 
-class PostBreakState {
+// Cross-state persistent domain data for break scheduling, cycles, postpone, and focus.
+class AppData {
  public:
-  void setPending(const BreakCompletion& completion);
-  bool isActive() const;
-  BreakType breakType() const;
-  bool wasPostponed() const;
-  int cycleResetThresholdSeconds() const;
-  int nextSessionBaseSeconds() const;
-  int nextSessionAdjustedSeconds() const;
-  int idleSeconds() const;
-  void tickIdleSeconds();
-  void addIdleSeconds(int secs);
-  void clear();
-
- protected:
-  bool m_isActive = false;
-  BreakType m_breakType = BreakType::Small;
-  bool m_wasPostponed = false;
-  int m_cycleResetThresholdSeconds = 0;
-  int m_nextSessionBaseSeconds = 0;
-  int m_nextSessionAdjustedSeconds = 0;
-  int m_idleSeconds = 0;
-};
-
-// Manages application state data related to break scheduling and timing
-class AppData : public QObject {
-  Q_OBJECT
- public:
-  AppData(QObject* parent, SanePreferences* preferences);
+  explicit AppData(SanePreferences* preferences);
 
   BreakScheduleState& schedule();
   const BreakScheduleState& schedule() const;
-  PauseState& pause();
-  const PauseState& pause() const;
-  MeetingState& meeting();
-  const MeetingState& meeting() const;
   FocusState& focus();
   const FocusState& focus() const;
-  PostBreakState& postBreak();
-  const PostBreakState& postBreak() const;
 
   BreakConfig currentBreakConfig() const;
   BreakType breakType() const;
   int smallBreaksBeforeBigBreak() const;
-  BreakCompletion completeBreak();
   int breakDuration() const;
+  BreakCompletion completeBreak();
   void resetBreakCycle();
   void makeNextBreakBig();
   void makeNextBreakLastSmallBeforeBig();
-  void finalizePendingPostBreak(bool resetCycle, bool undoPostponeShrink);
+  void settlePostBreak(const BreakCompletion& pending, int idleSeconds);
   // Called when a pause ends: refills the countdown when the pause was long enough
   // to cover the would-be break (or exceeded resetAfterPause), discards an active
   // postpone whose break was covered by the pause, and resets the break cycle for
   // very long pauses.
-  void settlePauseAfterResume();
-
- signals:
-  void changed();
+  void settlePauseAfterResume(int secondsPaused);
 
  protected:
   BreakCycleCounter& activeCycle();
   const BreakCycleCounter& activeCycle() const;
 
   BreakScheduleState m_schedule;
-  PauseState m_pause;
-  MeetingState m_meeting;
   FocusState m_focus;
-  PostBreakState m_postBreak;
   SanePreferences* preferences;
-};
-
-struct BreaksDataInit {
-  int totalSeconds;
-  int flashFor;
-};
-
-class BreaksData {
- public:
-  BreaksData(BreaksDataInit data);
-  void init(BreaksDataInit data);
-
-  int totalSeconds();
-
-  bool isForceBreak();
-  void tickSecondsToForceBreak();
-  void resetSecondsToForceBreak();
-  void deferForceBreak(int minSeconds = 30);
-
-  int remainingSeconds();
-  void tickRemainingTime();
-  void resetRemainingTime();
-
-  int numberForceBreakExits();
-  void recordForceBreakExit();
-
- protected:
-  int m_totalSeconds;
-  int m_secondsToForceBreak;
-  int m_remainingSeconds;
-  int m_numberForceBreakExits = 0;
-  bool m_hasDeferredForceBreak = false;
 };

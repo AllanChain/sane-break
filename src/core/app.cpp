@@ -4,13 +4,12 @@
 
 #include "core/app.h"
 
-#include <QJsonArray>
 #include <QObject>
-#include <memory>
+#include <variant>
 
-#include "break-windows.h"
 #include "core/app-data.h"
 #include "core/app-states.h"
+#include "core/break-windows.h"
 #include "core/db.h"
 #include "core/flags.h"
 #include "core/idle-time.h"
@@ -20,8 +19,7 @@
 #include "core/timer.h"
 
 AbstractApp::AbstractApp(const AppDependencies& deps, QObject* parent)
-    : AppContext(parent) {
-  data = new AppData(this, deps.preferences);
+    : QObject(parent), m_data(deps.preferences) {
   preferences = deps.preferences;
   db = deps.db;
 
@@ -45,8 +43,6 @@ AbstractApp::AbstractApp(const AppDependencies& deps, QObject* parent)
   m_systemMonitor = deps.systemMonitor;
   if (!m_systemMonitor->parent()) m_systemMonitor->setParent(this);
 
-  connect(data, &AppData::changed, this, &AbstractApp::updateTray);
-  connect(this, &AppContext::appStateChanged, this, &AbstractApp::updateTray);
   connect(m_systemMonitor, &AbstractSystemMonitor::sleepEnded, this,
           &AbstractApp::onSleepEnd);
   connect(m_systemMonitor, &AbstractSystemMonitor::pauseRequested, this,
@@ -63,27 +59,9 @@ AbstractApp::AbstractApp(const AppDependencies& deps, QObject* parent)
   connect(breakWindows, &AbstractBreakWindows::pauseMediaRequested, this,
           &AbstractApp::doPauseMedia);
   connect(breakWindows, &AbstractBreakWindows::exitForceBreakRequested, this,
-          [this]() { onMenuAction(Action::ExitForceBreak{}); });
+          &AbstractApp::exitForceBreak);
   connect(breakWindows, &AbstractBreakWindows::startBreakRequested, this,
           &AbstractApp::breakNow);
-
-  connect(preferences->pauseOnBattery, &SettingWithSignal::changed, this,
-          &AbstractApp::onBatterySettingChange);
-  connect(preferences->treatInhibitorAsActivity, &SettingWithSignal::changed, this,
-          [this]() {
-            // Only states that follow the preference re-apply it; Break pins
-            // InputOnly, and Paused/PostBreakIdle inherit the preceding settings.
-            if (m_currentState && (m_currentState->getID() == AppState::Normal ||
-                                   m_currentState->getID() == AppState::Meeting)) {
-              idleTimer->setIdleDetection(idleTimer->minIdleTime(),
-                                          preferredIdleMode());
-            }
-          });
-  connect(preferences->smallEvery, &SettingWithSignal::changed, this, [this]() {
-    if (!this->data->focus().isActive()) {
-      this->data->schedule().resetSecondsToNextBreak(this->data->currentBreakConfig());
-    }
-  });
 
   connect(meetingPrompt, &AbstractMeetingPrompt::breakNowRequested, this,
           &AbstractApp::endMeetingBreakNow);
@@ -91,13 +69,35 @@ AbstractApp::AbstractApp(const AppDependencies& deps, QObject* parent)
           [this]() { endMeetingBreakLater(preferences->smallEvery->get()); });
   connect(meetingPrompt, &AbstractMeetingPrompt::extendRequested, this,
           &AbstractApp::extendMeeting);
-};
+
+  connect(preferences->pauseOnBattery, &SettingWithSignal::changed, this,
+          &AbstractApp::onBatterySettingChange);
+  connect(preferences->treatInhibitorAsActivity, &SettingWithSignal::changed, this,
+          &AbstractApp::onInhibitorPreferenceChanged);
+  connect(preferences->smallEvery, &SettingWithSignal::changed, this, [this]() {
+    if (!m_data.focus().isActive()) {
+      m_data.schedule().resetSecondsToNextBreak(m_data.currentBreakConfig());
+      updateTray();
+    }
+  });
+  connect(preferences->bigBreakEnabled, &SettingWithSignal::changed, this,
+          &AbstractApp::updateTray);
+  connect(preferences->bigAfter, &SettingWithSignal::changed, this,
+          &AbstractApp::updateTray);
+  connect(preferences->focusSmallEvery, &SettingWithSignal::changed, this,
+          &AbstractApp::updateTray);
+  connect(preferences->focusBigBreakEnabled, &SettingWithSignal::changed, this,
+          &AbstractApp::updateTray);
+  connect(preferences->focusBigAfter, &SettingWithSignal::changed, this,
+          &AbstractApp::updateTray);
+}
 
 void AbstractApp::start() {
   db->logEvent("app::start");
-  // AppStateNormal::enter applies the preferred idle threshold and mode, so the
+  TrayUpdateScope scope(this);
+  // Entering NormalState applies the preferred idle threshold and mode, so the
   // correct notification request / wrapper is already active before watching.
-  transitionTo(std::make_unique<AppStateNormal>());
+  transitionTo(NormalState{});
   idleTimer->startWatching();
   m_countDownTimer->start();
   m_systemMonitor->start();
@@ -106,126 +106,52 @@ void AbstractApp::start() {
 void AbstractApp::updateTray() { emit trayDataUpdated(trayDataSnapshot()); }
 
 TrayData AbstractApp::trayDataSnapshot() const {
-  BreakConfig config = data->currentBreakConfig();
+  BreakConfig config = m_data.currentBreakConfig();
   bool bigEnabled = config.bigEnabled;
   int secondsFromLastBreakToNext = config.smallEvery;
   int secondsToNextBigBreak = 0;
   if (bigEnabled) {
     secondsToNextBigBreak =
-        data->schedule().secondsToNextBreak() +
-        data->smallBreaksBeforeBigBreak() * secondsFromLastBreakToNext;
+        m_data.schedule().secondsToNextBreak() +
+        m_data.smallBreaksBeforeBigBreak() * secondsFromLastBreakToNext;
   }
+
   TrayData trayData = {
-      .isBreaking = m_currentState && m_currentState->getID() == AppState::Break,
-      .secondsToNextBreak = data->schedule().secondsToNextBreak(),
+      .isBreaking = false,
+      .secondsToNextBreak = m_data.schedule().secondsToNextBreak(),
       .secondsToNextBigBreak = secondsToNextBigBreak,
       .secondsFromLastBreakToNext = secondsFromLastBreakToNext,
-      .smallBreaksBeforeBigBreak = data->smallBreaksBeforeBigBreak(),
+      .smallBreaksBeforeBigBreak = m_data.smallBreaksBeforeBigBreak(),
       .bigBreakEnabled = bigEnabled,
-      .pauseReasons = data->pause().reasons(),
-      .isInMeeting = data->meeting().isActive(),
-      .meetingSecondsRemaining = data->meeting().secondsRemaining(),
-      .meetingTotalSeconds = data->meeting().totalSeconds(),
-      .isPostponing = data->schedule().isPostponing(),
-      .isFocusMode = data->focus().isActive(),
-      .focusCyclesRemaining = data->focus().cyclesRemaining(),
-      .focusTotalCycles = data->focus().totalCycles(),
+      .pauseReasons = {},
+      .isInMeeting = false,
+      .meetingSecondsRemaining = 0,
+      .meetingTotalSeconds = 0,
+      .isPostponing = m_data.schedule().isPostponing(),
+      .isFocusMode = m_data.focus().isActive(),
+      .focusCyclesRemaining = m_data.focus().cyclesRemaining(),
+      .focusTotalCycles = m_data.focus().totalCycles(),
   };
+
+  if (m_state) {
+    std::visit(
+        [&](const auto& state) {
+          using T = std::decay_t<decltype(state)>;
+          if constexpr (std::is_same_v<T, BreakState>) {
+            trayData.isBreaking = true;
+          } else if constexpr (std::is_same_v<T, PausedState>) {
+            trayData.pauseReasons = state.reasons;
+          } else if constexpr (std::is_same_v<T, PostBreakIdleState>) {
+            trayData.pauseReasons = state.pauseReasons;
+          } else if constexpr (std::is_same_v<T, MeetingState>) {
+            trayData.isInMeeting = true;
+            trayData.meetingSecondsRemaining = state.secondsRemaining;
+            trayData.meetingTotalSeconds = state.totalSeconds;
+          }
+        },
+        *m_state);
+  }
   return trayData;
-}
-
-void AbstractApp::breakNow() { onMenuAction(Action::BreakNow{}); }
-void AbstractApp::bigBreakNow() { onMenuAction(Action::BigBreakNow{}); }
-void AbstractApp::enableBreak() { onMenuAction(Action::EnableBreaks{}); }
-void AbstractApp::smallBreakInstead() { onMenuAction(Action::SmallBreakInstead{}); }
-void AbstractApp::deferForceBreak() { onMenuAction(Action::DeferForceBreak{}); }
-void AbstractApp::pauseByExternalControl() {
-  onPauseRequest(PauseReason::ExternalControl);
-}
-void AbstractApp::resumeFromExternalControl() {
-  onResumeRequest(PauseReason::ExternalControl);
-}
-
-CommandError AbstractApp::startFocus(int totalCycles, const QString& reason) {
-  if (data->focus().isActive()) return CommandError::FocusAlreadyActive;
-  if (m_currentState && m_currentState->getID() == AppState::Meeting) {
-    return CommandError::FocusDuringMeeting;
-  }
-  data->focus().setSpanId(
-      db->openSpan("focus", {{"totalCycles", totalCycles}, {"reason", reason}}));
-  data->focus().start(totalCycles);
-  data->schedule().resetPostpone();
-  if (!m_currentState || m_currentState->getID() != AppState::Break) {
-    data->schedule().earlyBreak();
-  }
-  transitionTo(std::make_unique<AppStateBreak>(), /*force=*/true);
-  return CommandError::None;
-}
-
-CommandError AbstractApp::endFocus() {
-  if (!data->focus().isActive()) return CommandError::FocusNotActive;
-  if (m_currentState && m_currentState->getID() == AppState::Break) {
-    return CommandError::FocusEndDuringBreak;
-  }
-  onMenuAction(Action::EndFocus{});
-  return CommandError::None;
-}
-
-CommandError AbstractApp::startMeeting(int seconds, const QString& reason) {
-  if (m_currentState && m_currentState->getID() == AppState::Meeting) {
-    return CommandError::MeetingAlreadyActive;
-  }
-  data->schedule().resetPostpone();
-  if (data->focus().isActive()) {
-    db->closeSpan(data->focus().spanId(), {{"reason", "meeting"}});
-    data->focus().end();
-  }
-  data->meeting().set(seconds, seconds, reason);
-  transitionTo(std::make_unique<AppStateMeeting>());
-  return CommandError::None;
-}
-
-CommandError AbstractApp::endMeetingBreakNow() {
-  if (!m_currentState || m_currentState->getID() != AppState::Meeting) {
-    return CommandError::MeetingNotActive;
-  }
-  onMenuAction(Action::EndMeetingBreakNow{});
-  return CommandError::None;
-}
-
-CommandError AbstractApp::endMeetingBreakLater(int seconds) {
-  if (!m_currentState || m_currentState->getID() != AppState::Meeting) {
-    return CommandError::MeetingNotActive;
-  }
-  onMenuAction(Action::EndMeetingBreakLater{seconds});
-  return CommandError::None;
-}
-
-CommandError AbstractApp::extendMeeting(int seconds) {
-  if (!m_currentState || m_currentState->getID() != AppState::Meeting) {
-    return CommandError::MeetingNotActive;
-  }
-  onMenuAction(Action::ExtendMeeting{seconds});
-  return CommandError::None;
-}
-
-CommandError AbstractApp::canPostpone() const {
-  if (m_currentState && m_currentState->getID() == AppState::Meeting) {
-    return CommandError::PostponeDuringMeeting;
-  }
-  if (data->focus().isActive()) return CommandError::PostponeDuringFocus;
-  if (data->schedule().isPostponing()) return CommandError::AlreadyPostponing;
-  return CommandError::None;
-}
-
-CommandError AbstractApp::postpone(int seconds) {
-  if (CommandError error = canPostpone(); error != CommandError::None) return error;
-  db->logEvent("postpone", {{"seconds", seconds}});
-  // Exit current break if we are postponing breaks
-  transitionTo(std::make_unique<AppStateNormal>());
-  data->schedule().postpone(seconds);
-  checkBreakReadiness();
-  return CommandError::None;
 }
 
 void AbstractApp::onBatterySettingChange() {

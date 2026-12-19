@@ -59,24 +59,8 @@ PostponeImpact calculateImpact(SanePreferences* preferences, int postponedSecond
 
 }  // namespace PostponeRules
 
-AppData::AppData(QObject* parent, SanePreferences* preferences)
-    : QObject(parent), preferences(preferences) {
-  auto notifyChanged = [this]() { emit changed(); };
-  m_schedule.setOnChanged(notifyChanged);
-  m_pause.setOnChanged(notifyChanged);
-  m_meeting.setOnChanged(notifyChanged);
-  m_focus.setOnChanged(notifyChanged);
+AppData::AppData(SanePreferences* preferences) : preferences(preferences) {
   m_schedule.init(preferences->smallEvery->get());
-
-  connect(preferences->bigBreakEnabled, &SettingWithSignal::changed, this,
-          &AppData::changed);
-  connect(preferences->bigAfter, &SettingWithSignal::changed, this, &AppData::changed);
-  connect(preferences->focusSmallEvery, &SettingWithSignal::changed, this,
-          &AppData::changed);
-  connect(preferences->focusBigBreakEnabled, &SettingWithSignal::changed, this,
-          &AppData::changed);
-  connect(preferences->focusBigAfter, &SettingWithSignal::changed, this,
-          &AppData::changed);
 }
 
 int BreakCycleCounter::smallBreaksBeforeBigBreak(const BreakConfig& config) const {
@@ -102,134 +86,45 @@ void BreakCycleCounter::recordCompletedBreak(BreakType completedBreakType) {
   }
 }
 
-void BreakScheduleState::setOnChanged(std::function<void()> onChanged) {
-  m_onChanged = std::move(onChanged);
-}
 void BreakScheduleState::init(int secondsToNextBreak) {
   m_secondsToNextBreak = secondsToNextBreak;
   m_cycle.reset();
   m_postponeData.reset();
 }
 int BreakScheduleState::secondsToNextBreak() const { return m_secondsToNextBreak; }
-void BreakScheduleState::tickSecondsToNextBreak() {
-  m_secondsToNextBreak--;
-  notifyChanged();
-}
-void BreakScheduleState::resetSecondsToNextBreak(const BreakConfig& config,
-                                                 bool notify) {
+void BreakScheduleState::tickSecondsToNextBreak() { m_secondsToNextBreak--; }
+void BreakScheduleState::resetSecondsToNextBreak(const BreakConfig& config) {
   m_secondsToNextBreak = config.smallEvery;
-  if (notify) notifyChanged();
 }
-void BreakScheduleState::setSecondsToNextBreak(int secs, bool notify) {
+void BreakScheduleState::setSecondsToNextBreak(int secs) {
   m_secondsToNextBreak = secs;
-  if (notify) notifyChanged();
 }
 void BreakScheduleState::refillSecondsToNextBreak(const BreakConfig& config) {
   if (m_secondsToNextBreak < config.smallEvery) {
     m_secondsToNextBreak = config.smallEvery;
-    notifyChanged();
   }
 }
 void BreakScheduleState::postpone(int secs) {
   m_secondsToNextBreak += secs;
   m_postponeData.plannedSecondsToPostpone = secs;
-  notifyChanged();
 }
 bool BreakScheduleState::isPostponing() const { return m_postponeData.isPostponing(); }
 int BreakScheduleState::secondsPostponed() const {
   return m_postponeData.secondsPostponed();
 }
-void BreakScheduleState::resetPostpone(bool notify) {
-  m_postponeData.reset();
-  if (notify) notifyChanged();
-}
+void BreakScheduleState::resetPostpone() { m_postponeData.reset(); }
 void BreakScheduleState::earlyBreak() {
   if (m_postponeData.isPostponing()) {
     m_postponeData.actualSecondsToNextBreakWhenBreak = m_secondsToNextBreak;
   }
   m_secondsToNextBreak = 0;
-  notifyChanged();
 }
 bool BreakScheduleState::isBreakExtendedByPostpone() const {
   return m_postponeData.secondsPostponed() > 0;
 }
 const BreakCycleCounter& BreakScheduleState::cycle() const { return m_cycle; }
 const PostponeData& BreakScheduleState::postponeData() const { return m_postponeData; }
-void BreakScheduleState::notifyChanged() {
-  if (m_onChanged) m_onChanged();
-}
 
-void PauseState::setOnChanged(std::function<void()> onChanged) {
-  m_onChanged = std::move(onChanged);
-}
-int PauseState::secondsPaused() const { return m_secondsPaused; }
-void PauseState::tickSecondsPaused() { addSecondsPaused(1); }
-void PauseState::addSecondsPaused(int secs) {
-  m_secondsPaused += secs;
-  notifyChanged();
-}
-void PauseState::resetSecondsPaused() {
-  m_secondsPaused = 0;
-  notifyChanged();
-}
-PauseReasons PauseState::reasons() const { return m_reasons; }
-void PauseState::addReasons(PauseReasons reasons) {
-  m_reasons |= reasons;
-  notifyChanged();
-}
-void PauseState::removeReasons(PauseReasons reasons) {
-  m_reasons &= ~reasons;
-  notifyChanged();
-}
-void PauseState::clearReasons() {
-  m_reasons = PauseReasons::fromInt(0);
-  notifyChanged();
-}
-void PauseState::notifyChanged() {
-  if (m_onChanged) m_onChanged();
-}
-
-void MeetingState::setOnChanged(std::function<void()> onChanged) {
-  m_onChanged = std::move(onChanged);
-}
-bool MeetingState::isActive() const { return m_isActive; }
-int MeetingState::secondsRemaining() const { return m_secondsRemaining; }
-int MeetingState::totalSeconds() const { return m_totalSeconds; }
-QString MeetingState::reason() const { return m_reason; }
-void MeetingState::set(int secondsRemaining, int totalSeconds, const QString& reason) {
-  m_isActive = true;
-  m_secondsRemaining = secondsRemaining;
-  m_totalSeconds = totalSeconds;
-  m_reason = reason;
-  notifyChanged();
-}
-void MeetingState::clear() {
-  m_isActive = false;
-  m_secondsRemaining = 0;
-  m_totalSeconds = 0;
-  m_reason.clear();
-  notifyChanged();
-}
-void MeetingState::tickRemaining() {
-  m_secondsRemaining--;
-  notifyChanged();
-}
-void MeetingState::subtractRemaining(int secs) {
-  m_secondsRemaining = std::max(0, m_secondsRemaining - secs);
-  notifyChanged();
-}
-void MeetingState::extend(int secs) {
-  m_secondsRemaining += secs;
-  m_totalSeconds += secs;
-  notifyChanged();
-}
-void MeetingState::notifyChanged() {
-  if (m_onChanged) m_onChanged();
-}
-
-void FocusState::setOnChanged(std::function<void()> onChanged) {
-  m_onChanged = std::move(onChanged);
-}
 bool FocusState::isActive() const { return m_isActive; }
 int FocusState::cyclesRemaining() const { return m_cyclesRemaining; }
 int FocusState::totalCycles() const { return m_totalCycles; }
@@ -241,38 +136,24 @@ void FocusState::start(int totalCycles) {
   m_cyclesRemaining = totalCycles;
   m_totalCycles = totalCycles;
   m_cycle.reset();
-  notifyChanged();
 }
-void FocusState::end() {
-  clear();
-  notifyChanged();
-}
-void FocusState::setCyclesRemaining(int cycles) {
-  m_cyclesRemaining = cycles;
-  notifyChanged();
-}
+void FocusState::end() { clear(); }
+void FocusState::setCyclesRemaining(int cycles) { m_cyclesRemaining = cycles; }
 void FocusState::setSpanId(int id) { m_spanId = id; }
 const BreakCycleCounter& FocusState::cycle() const { return m_cycle; }
-bool FocusState::advanceAfterCompletedBreak(bool notify) {
+bool FocusState::advanceAfterCompletedBreak() {
   if (!m_isActive) return false;
 
-  bool changed = false;
-  bool completed = false;
   if (m_entryBreakDone) {
     m_cyclesRemaining--;
-    changed = true;
     if (m_cyclesRemaining <= 0) {
       clear();
-      completed = true;
-      changed = true;
+      return true;
     }
   } else {
     m_entryBreakDone = true;
-    changed = true;
   }
-
-  if (changed && notify) notifyChanged();
-  return completed;
+  return false;
 }
 void FocusState::clear() {
   m_isActive = false;
@@ -282,55 +163,11 @@ void FocusState::clear() {
   m_spanId = -1;
   m_cycle.reset();
 }
-void FocusState::notifyChanged() {
-  if (m_onChanged) m_onChanged();
-}
-
-void PostBreakState::setPending(const BreakCompletion& completion) {
-  m_isActive = true;
-  m_breakType = completion.completedBreakType;
-  m_wasPostponed = completion.wasPostponed;
-  m_cycleResetThresholdSeconds = completion.cycleResetThresholdSeconds;
-  m_nextSessionBaseSeconds = completion.nextSessionBaseSeconds;
-  m_nextSessionAdjustedSeconds = completion.nextSessionAdjustedSeconds;
-  m_idleSeconds = 0;
-}
-bool PostBreakState::isActive() const { return m_isActive; }
-BreakType PostBreakState::breakType() const { return m_breakType; }
-bool PostBreakState::wasPostponed() const { return m_wasPostponed; }
-int PostBreakState::cycleResetThresholdSeconds() const {
-  return m_cycleResetThresholdSeconds;
-}
-int PostBreakState::nextSessionBaseSeconds() const { return m_nextSessionBaseSeconds; }
-int PostBreakState::nextSessionAdjustedSeconds() const {
-  return m_nextSessionAdjustedSeconds;
-}
-int PostBreakState::idleSeconds() const { return m_idleSeconds; }
-void PostBreakState::tickIdleSeconds() { addIdleSeconds(1); }
-void PostBreakState::addIdleSeconds(int secs) {
-  if (!m_isActive) return;
-  m_idleSeconds += secs;
-}
-void PostBreakState::clear() {
-  m_isActive = false;
-  m_breakType = BreakType::Small;
-  m_wasPostponed = false;
-  m_cycleResetThresholdSeconds = 0;
-  m_nextSessionBaseSeconds = 0;
-  m_nextSessionAdjustedSeconds = 0;
-  m_idleSeconds = 0;
-}
 
 BreakScheduleState& AppData::schedule() { return m_schedule; }
 const BreakScheduleState& AppData::schedule() const { return m_schedule; }
-PauseState& AppData::pause() { return m_pause; }
-const PauseState& AppData::pause() const { return m_pause; }
-MeetingState& AppData::meeting() { return m_meeting; }
-const MeetingState& AppData::meeting() const { return m_meeting; }
 FocusState& AppData::focus() { return m_focus; }
 const FocusState& AppData::focus() const { return m_focus; }
-PostBreakState& AppData::postBreak() { return m_postBreak; }
-const PostBreakState& AppData::postBreak() const { return m_postBreak; }
 
 BreakConfig AppData::currentBreakConfig() const {
   if (m_focus.isActive()) {
@@ -356,8 +193,15 @@ BreakType AppData::breakType() const {
 int AppData::smallBreaksBeforeBigBreak() const {
   return activeCycle().smallBreaksBeforeBigBreak(currentBreakConfig());
 }
+int AppData::breakDuration() const {
+  BreakConfig config = currentBreakConfig();
+  int baseSeconds = breakType() == BreakType::Big ? config.bigFor : config.smallFor;
+  PostponeImpact postponeImpact =
+      PostponeRules::calculateImpact(config, m_schedule.secondsPostponed(),
+                                     preferences->postponeExtendBreakPercent->get(), 0);
+  return baseSeconds + postponeImpact.breakExtensionSeconds;
+}
 BreakCompletion AppData::completeBreak() {
-  m_postBreak.clear();
   BreakConfig config = currentBreakConfig();
   int cycleResetThresholdSeconds = std::max(0, config.bigFor - config.smallFor);
   BreakCompletion completion = {
@@ -368,7 +212,7 @@ BreakCompletion AppData::completeBreak() {
 
   activeCycle().recordCompletedBreak(completion.completedBreakType);
   if (m_focus.isActive()) {
-    completion.focusCompleted = m_focus.advanceAfterCompletedBreak(false);
+    completion.focusCompleted = m_focus.advanceAfterCompletedBreak();
   }
   // Must come after focus clear: if focus just ended, currentBreakConfig()
   // returns the normal interval instead of the focus interval.
@@ -379,60 +223,32 @@ BreakCompletion AppData::completeBreak() {
   completion.nextSessionBaseSeconds = nextConfig.smallEvery;
   completion.nextSessionAdjustedSeconds =
       completion.nextSessionBaseSeconds - postponeImpact.nextSessionShrinkSeconds;
-  m_schedule.setSecondsToNextBreak(completion.nextSessionAdjustedSeconds, false);
-  m_schedule.resetPostpone(false);
-  emit changed();
+  m_schedule.setSecondsToNextBreak(completion.nextSessionAdjustedSeconds);
+  m_schedule.resetPostpone();
   return completion;
 }
-int AppData::breakDuration() const {
-  BreakConfig config = currentBreakConfig();
-  int baseSeconds = breakType() == BreakType::Big ? config.bigFor : config.smallFor;
-  PostponeImpact postponeImpact =
-      PostponeRules::calculateImpact(config, m_schedule.secondsPostponed(),
-                                     preferences->postponeExtendBreakPercent->get(), 0);
-  return baseSeconds + postponeImpact.breakExtensionSeconds;
-}
-void AppData::resetBreakCycle() {
-  activeCycle().reset();
-  emit changed();
-}
+void AppData::resetBreakCycle() { activeCycle().reset(); }
 void AppData::makeNextBreakBig() {
   activeCycle().makeNextBreakBig(currentBreakConfig());
-  emit changed();
 }
 void AppData::makeNextBreakLastSmallBeforeBig() {
   activeCycle().makeNextBreakLastSmallBeforeBig(currentBreakConfig());
-  emit changed();
 }
-void AppData::finalizePendingPostBreak(bool resetCycle, bool undoPostponeShrink) {
-  if (!m_postBreak.isActive()) return;
-
-  bool changedState = false;
-
-  if (resetCycle) {
-    BreakConfig config = currentBreakConfig();
-    int previousSmallBreaks = activeCycle().smallBreaksBeforeBigBreak(config);
-    activeCycle().reset();
-    changedState = changedState || previousSmallBreaks !=
-                                       activeCycle().smallBreaksBeforeBigBreak(config);
-  }
-
-  int nextSeconds = undoPostponeShrink ? m_postBreak.nextSessionBaseSeconds()
-                                       : m_postBreak.nextSessionAdjustedSeconds();
-  if (m_schedule.secondsToNextBreak() != nextSeconds) {
-    m_schedule.setSecondsToNextBreak(nextSeconds, false);
-    changedState = true;
-  }
-  m_postBreak.clear();
-
-  if (changedState) emit changed();
+void AppData::settlePostBreak(const BreakCompletion& pending, int idleSeconds) {
+  bool resetCycle = pending.completedBreakType == BreakType::Small &&
+                    idleSeconds > pending.cycleResetThresholdSeconds;
+  bool undoPostponeShrink =
+      pending.wasPostponed && idleSeconds > preferences->resetCycleAfterPause->get();
+  if (resetCycle) activeCycle().reset();
+  m_schedule.setSecondsToNextBreak(undoPostponeShrink
+                                       ? pending.nextSessionBaseSeconds
+                                       : pending.nextSessionAdjustedSeconds);
 }
-void AppData::settlePauseAfterResume() {
+void AppData::settlePauseAfterResume(int secondsPaused) {
   BreakConfig config = currentBreakConfig();
   int nextBreakDuration =
       (breakType() == BreakType::Big ? config.bigFor : config.smallFor);
   int secondsToNextBreakEnd = m_schedule.secondsToNextBreak() + nextBreakDuration;
-  int secondsPaused = m_pause.secondsPaused();
 
   // If user was paused longer than the break duration or longer than
   // resetAfterPause, refill the break timer to avoid immediate breaks.
@@ -455,7 +271,6 @@ void AppData::settlePauseAfterResume() {
   if (secondsPaused > preferences->resetCycleAfterPause->get()) {
     resetBreakCycle();
   }
-  m_pause.resetSecondsPaused();
 }
 bool PostponeData::isPostponing() const { return secondsPostponed() > 0; }
 void PostponeData::reset() {
@@ -464,27 +279,3 @@ void PostponeData::reset() {
 int PostponeData::secondsPostponed() const {
   return std::max(0, plannedSecondsToPostpone - actualSecondsToNextBreakWhenBreak);
 }
-
-BreaksData::BreaksData(BreaksDataInit data) { init(data); }
-void BreaksData::init(BreaksDataInit data) {
-  m_remainingSeconds = m_totalSeconds = data.totalSeconds;
-  m_secondsToForceBreak = data.flashFor;
-  m_numberForceBreakExits = 0;
-}
-int BreaksData::totalSeconds() { return m_totalSeconds; };
-
-bool BreaksData::isForceBreak() { return m_secondsToForceBreak <= 0; };
-void BreaksData::tickSecondsToForceBreak() { m_secondsToForceBreak--; };
-void BreaksData::resetSecondsToForceBreak() { m_secondsToForceBreak = 0; };
-void BreaksData::deferForceBreak(int minSeconds) {
-  if (m_hasDeferredForceBreak || isForceBreak()) return;
-  m_hasDeferredForceBreak = true;
-  m_secondsToForceBreak = std::max(minSeconds, m_secondsToForceBreak);
-}
-
-int BreaksData::remainingSeconds() { return m_remainingSeconds; };
-void BreaksData::tickRemainingTime() { m_remainingSeconds--; };
-void BreaksData::resetRemainingTime() { m_remainingSeconds = m_totalSeconds; };
-
-int BreaksData::numberForceBreakExits() { return m_numberForceBreakExits; };
-void BreaksData::recordForceBreakExit() { m_numberForceBreakExits++; };

@@ -7,21 +7,30 @@
 #include <QDateTime>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QMap>
 #include <QString>
-#include <memory>
+#include <algorithm>
 #include <utility>
 #include <variant>
 
 #include "core/app-data.h"
+#include "core/app.h"
 #include "core/break-windows.h"
 #include "core/flags.h"
 #include "core/idle-time.h"
 
 namespace {
 
+template <class... Ts>
+struct Overloaded : Ts... {
+  using Ts::operator()...;
+};
+template <class... Ts>
+Overloaded(Ts...) -> Overloaded<Ts...>;
+
 QString effectivePauseSpanType(PauseReasons reasons) {
   // Absence - no input, or a locked session - is away time, not a deliberate pause.
-  // Sleep is tracked as its own span in AppContext::onSleepEnd().
+  // Sleep is tracked as its own span in AbstractApp::onSleepEnd().
   if (reasons & AbsencePauseReasons) return "away";
   return "paused";
 }
@@ -39,543 +48,751 @@ QMap<QString, QString> breakHookEnv(BreakType breakType, int durationSeconds) {
 
 }  // namespace
 
-void AppContext::transitionTo(std::unique_ptr<AppState> state, bool force) {
-  if (!force && m_currentState && m_currentState->getID() == state->getID()) {
-    return;  // no need to transition
+AppState::StateID appStateID(const AppStateVariant& state) {
+  return std::visit(
+      Overloaded{
+          [](const NormalState&) { return AppState::Normal; },
+          [](const PausedState&) { return AppState::Paused; },
+          [](const BreakState&) { return AppState::Break; },
+          [](const PostBreakIdleState&) { return AppState::PostBreakIdle; },
+          [](const MeetingState&) { return AppState::Meeting; },
+      },
+      state);
+}
+
+// ============================================================================
+// 1. State transitions, paired lifecycle, idle policy, spans, and heads-up
+// ============================================================================
+
+AppState::StateID AbstractApp::currentStateID() const {
+  return m_state ? appStateID(*m_state) : AppState::Normal;
+}
+
+void AbstractApp::markTrayDirty() { m_trayDirty = true; }
+
+int AbstractApp::openCurrentSpan(const QString& type, const QJsonObject& data,
+                                 const QDateTime& startTime) {
+  m_currentSpanId = db->openSpan(type, data, startTime);
+  return m_currentSpanId;
+}
+
+void AbstractApp::closeCurrentSpan(const QJsonObject& extraData,
+                                   const QDateTime& endTime) {
+  db->closeSpan(m_currentSpanId, extraData, endTime);
+  m_currentSpanId = -1;
+}
+
+IdleMode AbstractApp::preferredIdleMode() const {
+  return preferences->treatInhibitorAsActivity->get() ? IdleMode::InhibitorAware
+                                                      : IdleMode::InputOnly;
+}
+
+void AbstractApp::applyIdlePolicy(const AppStateVariant& state) {
+  std::visit(
+      Overloaded{
+          [this](const NormalState&) {
+            // Use low accuracy (5s) for idle detection in normal state as it can last a
+            // long time. Restore the user's preferred idle threshold and mode.
+            idleTimer->setWatchAccuracy(5000);
+            idleTimer->setIdleDetection(preferences->pauseOnIdleFor->get() * 1000,
+                                        preferredIdleMode());
+          },
+          [this](const MeetingState&) {
+            idleTimer->setWatchAccuracy(5000);
+            idleTimer->setIdleDetection(preferences->pauseOnIdleFor->get() * 1000,
+                                        preferredIdleMode());
+          },
+          [this](const BreakState&) {
+            // Use high accuracy (500ms) for responsive phase transitions. Breaks always
+            // use raw input idle (InputOnly), ignoring idle inhibitors, so a background
+            // video player does not prevent phase transitions or post-break auto-close.
+            idleTimer->setWatchAccuracy(500);
+            idleTimer->setIdleDetection(2000, IdleMode::InputOnly);
+          },
+          // Paused and PostBreakIdle inherit the preceding state's idle settings.
+          [](const PausedState&) {},
+          [](const PostBreakIdleState&) {},
+      },
+      state);
+}
+
+void AbstractApp::onInhibitorPreferenceChanged() {
+  if (!m_state) return;
+  // Only states that follow the preference re-apply it; Break pins InputOnly, and
+  // Paused/PostBreakIdle inherit the preceding settings.
+  if (std::holds_alternative<NormalState>(*m_state) ||
+      std::holds_alternative<MeetingState>(*m_state)) {
+    idleTimer->setIdleDetection(idleTimer->minIdleTime(), preferredIdleMode());
   }
-  if (m_currentState) m_currentState->exit(this);
-  m_currentState = std::move(state);
-  m_currentState->enter(this);
-  emit appStateChanged();
 }
 
-void AppContext::exitCurrentState() {
-  if (m_currentState) m_currentState->exit(this);
-}
+void AbstractApp::checkBreakReadiness() {
+  if (!m_state || !std::holds_alternative<NormalState>(*m_state)) return;
 
-void AppStateBreak::transitionTo(AppContext* app, std::unique_ptr<BreakPhase> phase) {
-  if (m_currentPhase) m_currentPhase->exit(app, this);
-  m_currentPhase = std::move(phase);
-  m_currentPhase->enter(app, this);
-}
-
-BreakCompletion AppStateBreak::completeBreak(AppContext* app) {
-  int focusSpanId = app->data->focus().spanId();
-  BreakCompletion completion = app->data->completeBreak();
-  if (completion.focusCompleted) {
-    app->db->closeSpan(focusSpanId, {{"reason", "completed"}});
-  }
-  return completion;
-}
-
-void AppContext::tick() { m_currentState->tick(this); }
-void AppContext::onIdleStart() { m_currentState->onIdleStart(this); }
-void AppContext::onIdleEnd() { m_currentState->onIdleEnd(this); }
-void AppContext::onMenuAction(MenuAction action) {
-  m_currentState->onMenuAction(this, action);
-}
-int AppContext::openCurrentSpan(const QString& type, const QJsonObject& data,
-                                const QDateTime& startTime) {
-  currentSpanId = db->openSpan(type, data, startTime);
-  return currentSpanId;
-}
-void AppContext::closeCurrentSpan(const QJsonObject& extraData,
-                                  const QDateTime& endTime) {
-  db->closeSpan(currentSpanId, extraData, endTime);
-  currentSpanId = -1;
-}
-
-void AppContext::onSleepEnd(int sleptSeconds) {
-  QDateTime now = QDateTime::currentDateTimeUtc();
-  QDateTime sleepStart = now.addSecs(-sleptSeconds);
-
-  // Close the current state's span at sleep boundary
-  closeCurrentSpan({}, sleepStart);
-
-  // Create a sleep span from sleepStart to now
-  int sleepId = db->openSpan("sleep", {}, sleepStart);
-  db->closeSpan(sleepId);
-
-  if (m_currentState->onSleepEnd(this, sleptSeconds)) return;
-  // Default: treat sleep as a pause/resume cycle
-  onPauseRequest(PauseReason::Sleep);
-  data->pause().addSecondsPaused(sleptSeconds);
-  onResumeRequest(PauseReason::Sleep);
-}
-void AppContext::onPauseRequest(PauseReasons reasons) {
-  m_currentState->onPauseRequest(this, reasons);
-}
-void AppContext::onResumeRequest(PauseReasons reasons) {
-  m_currentState->onResumeRequest(this, reasons);
-}
-
-void AppContext::checkBreakReadiness() {
-  if (!m_currentState || m_currentState->getID() != AppState::Normal) return;
-
-  int secondsToNextBreak = data->schedule().secondsToNextBreak();
+  int secondsToNextBreak = m_data.schedule().secondsToNextBreak();
   int headsUpFor = preferences->headsUpFor->get();
   if (headsUpFor > 0 && secondsToNextBreak > 0 && secondsToNextBreak <= headsUpFor) {
-    breakWindows->showHeadsUp(headsUpFor, data->breakType(), preferences);
+    breakWindows->showHeadsUp(headsUpFor, m_data.breakType(), preferences);
     breakWindows->setHeadsUpTime(secondsToNextBreak);
   } else {
     breakWindows->hideHeadsUp();
   }
 
-  if (secondsToNextBreak <= 0) transitionTo(std::make_unique<AppStateBreak>());
+  if (secondsToNextBreak <= 0) transitionTo(BreakState{});
 }
 
-IdleMode AppContext::preferredIdleMode() const {
-  return preferences->treatInhibitorAsActivity->get() ? IdleMode::InhibitorAware
-                                                      : IdleMode::InputOnly;
-}
-
-void AppStateNormal::enter(AppContext* app) {
-  app->openCurrentSpan("normal");
-  // Use low accuracy (5s) for idle detection in normal state as it can last a long time
-  app->idleTimer->setWatchAccuracy(5000);
-  // Restore the user's preferred idle threshold and mode (inhibitor-aware idle
-  // pause suppression belongs here, not during breaks which override it to InputOnly).
-  app->idleTimer->setIdleDetection(app->preferences->pauseOnIdleFor->get() * 1000,
-                                   app->preferredIdleMode());
-}
-void AppStateNormal::exit(AppContext* app) {
-  app->closeCurrentSpan();
-  app->breakWindows->hideHeadsUp();
-}
-void AppStateNormal::tick(AppContext* app) {
-  app->data->schedule().tickSecondsToNextBreak();
-  app->checkBreakReadiness();
-}
-void AppStateNormal::onIdleStart(AppContext* app) {
-  // A transient idle right after postponing must not swallow the postponed
-  // break: keep the countdown running and let the break fire on schedule.
-  if (app->data->schedule().isPostponing()) return;
-  app->data->pause().addReasons(PauseReason::Idle);
-  app->transitionTo(std::make_unique<AppStatePaused>());
-}
-void AppStateNormal::onPauseRequest(AppContext* app, PauseReasons reasons) {
-  // Explicit pause requests (meeting apps, battery, external control, ...) are
-  // honored even while a break is postponed: a user-configured pause takes
-  // precedence over the postponed break. Only transient idle pauses are
-  // suppressed during postpone, see onIdleStart.
-  app->data->pause().addReasons(reasons);
-  app->transitionTo(std::make_unique<AppStatePaused>());
-}
-void AppStateNormal::onMenuAction(AppContext* app, MenuAction action) {
-  if (std::get_if<Action::BreakNow>(&action)) {
-    app->data->schedule().earlyBreak();
-    app->transitionTo(std::make_unique<AppStateBreak>());
-  } else if (std::get_if<Action::BigBreakNow>(&action)) {
-    app->data->schedule().earlyBreak();
-    if (app->data->currentBreakConfig().bigEnabled) app->data->makeNextBreakBig();
-    app->transitionTo(std::make_unique<AppStateBreak>());
-  } else if (std::get_if<Action::EndFocus>(&action)) {
-    app->data->focus().setCyclesRemaining(1);
-    app->data->schedule().earlyBreak();
-    app->transitionTo(std::make_unique<AppStateBreak>());
-  }
-}
-
-// The paused state will inherit the idle time settings from the state before:
-// - For normal state to paused: low accuracy because the pause may be long
-// - For break state to paused: high accuracy because we want it to be instant
-// Moreover, setting idle interval will reset the event-based watchers.
-void AppStatePaused::enter(AppContext* app) {
-  m_currentSpanReasons = app->data->pause().reasons();
-  m_currentSpanType = effectivePauseSpanType(m_currentSpanReasons);
-  app->openCurrentSpan(m_currentSpanType, pausedSpanData(m_currentSpanReasons));
-  app->doRunHook("pause-start", {{"SANE_BREAK_PAUSE_REASONS",
-                                  pauseReasonIds(m_currentSpanReasons).join(",")}});
-}
-
-/* To avoid immediate breaks after break resume, we consider the user have already
- * taken the break if there shall be breaks during the pause. Of course, if the user
- * have configured `resetAfterPause`, we just reset it.
- */
-void AppStatePaused::exit(AppContext* app) {
-  app->doRunHook("pause-end", {{"SANE_BREAK_PAUSE_REASONS",
-                                pauseReasonIds(m_currentSpanReasons).join(",")}});
-  app->closeCurrentSpan(pausedSpanData(m_currentSpanReasons));
-  app->data->settlePauseAfterResume();
-  // Ensure pause reasons are cleared on exit
-  app->data->pause().clearReasons();
-  m_currentSpanType.clear();
-  m_currentSpanReasons = {};
-}
-void AppStatePaused::syncPauseSpan(AppContext* app) {
-  PauseReasons reasons = app->data->pause().reasons();
-  if (!reasons) {
-    app->transitionTo(std::make_unique<AppStateNormal>());
+void AbstractApp::transitionTo(AppStateVariant next, bool force) {
+  if (!force && m_state && m_state->index() == next.index()) {
     return;
   }
-  m_currentSpanReasons |= reasons;
-  QString nextSpanType = effectivePauseSpanType(reasons);
-  if (nextSpanType != m_currentSpanType) {
-    app->closeCurrentSpan(pausedSpanData(m_currentSpanReasons));
-    m_currentSpanType = nextSpanType;
-    m_currentSpanReasons = reasons;
-    app->openCurrentSpan(m_currentSpanType, pausedSpanData(m_currentSpanReasons));
+  if (m_state) exitState(*m_state, &next);
+  m_state.emplace(std::move(next));
+  enterState(*m_state);
+  markTrayDirty();
+  emit appStateChanged();
+}
+
+void AbstractApp::exitCurrentState() {
+  if (m_state) exitState(*m_state, nullptr);
+}
+
+void AbstractApp::enterState(AppStateVariant& state) {
+  std::visit(
+      Overloaded{
+          [this](NormalState& s) {
+            openCurrentSpan("normal");
+            applyIdlePolicy(s);
+          },
+          [this](PausedState& s) {
+            s.currentSpanReasons = s.reasons;
+            s.currentSpanType = effectivePauseSpanType(s.currentSpanReasons);
+            openCurrentSpan(s.currentSpanType, pausedSpanData(s.currentSpanReasons));
+            doRunHook("pause-start",
+                      {{"SANE_BREAK_PAUSE_REASONS",
+                        pauseReasonIds(s.currentSpanReasons).join(",")}});
+          },
+          [this](BreakState& b) { enterBreak(b); },
+          [this](PostBreakIdleState& s) {
+            openPostBreakSpan();
+            screenLockTimer->stop();
+            if (s.keepWindowOpen) {
+              breakWindows->showButtons(AbstractBreakWindows::Button::ExitForceBreak |
+                                            AbstractBreakWindows::Button::LockScreen |
+                                            AbstractBreakWindows::Button::PauseMedia,
+                                        false);
+            }
+          },
+          [this](MeetingState& s) {
+            openMeetingSpan(s);
+            m_data.schedule().resetSecondsToNextBreak(m_data.currentBreakConfig());
+            applyIdlePolicy(s);
+          },
+      },
+      state);
+}
+
+void AbstractApp::exitState(AppStateVariant& state, const AppStateVariant* next) {
+  std::visit(Overloaded{
+                 [this](NormalState&) {
+                   closeCurrentSpan();
+                   breakWindows->hideHeadsUp();
+                 },
+                 [this](PausedState& s) {
+                   doRunHook("pause-end",
+                             {{"SANE_BREAK_PAUSE_REASONS",
+                               pauseReasonIds(s.currentSpanReasons).join(",")}});
+                   closeCurrentSpan(pausedSpanData(s.currentSpanReasons));
+                   m_data.settlePauseAfterResume(s.secondsPaused);
+                 },
+                 [this, next](BreakState& b) { exitBreak(b, next); },
+                 [this](PostBreakIdleState& s) {
+                   closeCurrentSpan();
+                   if (s.keepWindowOpen) breakWindows->destroy();
+                 },
+                 [this](MeetingState&) {
+                   closeCurrentSpan();
+                   meetingPrompt->closeEndPrompt();
+                 },
+             },
+             state);
+}
+
+void AbstractApp::syncPauseSpan(PausedState& s) {
+  if (!s.reasons) {
+    transitionTo(NormalState{});
+    return;
   }
-}
-void AppStatePaused::tick(AppContext* app) { app->data->pause().tickSecondsPaused(); }
-void AppStatePaused::onIdleStart(AppContext* app) {
-  app->data->pause().addReasons(PauseReason::Idle);
-  syncPauseSpan(app);
-}
-void AppStatePaused::onIdleEnd(AppContext* app) {
-  // We need to clear screenLockTimer when going through break -> paused -> idleEnd
-  app->screenLockTimer->stop();
-  app->data->pause().removeReasons(PauseReason::Idle);
-  syncPauseSpan(app);
-}
-void AppStatePaused::onPauseRequest(AppContext* app, PauseReasons reasons) {
-  app->data->pause().addReasons(reasons);
-  syncPauseSpan(app);
-}
-void AppStatePaused::onResumeRequest(AppContext* app, PauseReasons reasons) {
-  app->data->pause().removeReasons(reasons);
-  syncPauseSpan(app);
-}
-void AppStatePaused::onMenuAction(AppContext* app, MenuAction action) {
-  if (std::get_if<Action::EnableBreaks>(&action)) {
-    app->data->pause().clearReasons();
-    app->transitionTo(std::make_unique<AppStateNormal>());
-  } else if (std::get_if<Action::EndFocus>(&action)) {
-    app->data->pause().clearReasons();
-    app->data->focus().setCyclesRemaining(1);
-    app->data->schedule().earlyBreak();
-    app->transitionTo(std::make_unique<AppStateBreak>());
+  s.currentSpanReasons |= s.reasons;
+  QString nextSpanType = effectivePauseSpanType(s.reasons);
+  if (nextSpanType != s.currentSpanType) {
+    closeCurrentSpan(pausedSpanData(s.currentSpanReasons));
+    s.currentSpanType = nextSpanType;
+    s.currentSpanReasons = s.reasons;
+    openCurrentSpan(s.currentSpanType, pausedSpanData(s.currentSpanReasons));
   }
 }
 
-void AppStateBreak::enter(AppContext* app) {
-  breakType = app->data->breakType();
-  app->openCurrentSpan("break",
-                       {{"type", breakType == BreakType::Big ? "big" : "small"}});
-  data = std::make_unique<BreaksData>(dataInit(app));
-  // On focus entry break, exhaust force break exits so the exit button is hidden
-  if (app->data->focus().isActive() && !app->data->focus().entryBreakDone()) {
-    for (int i = 0; i < app->preferences->maxForceBreakExits->get(); i++)
-      data->recordForceBreakExit();
-  }
-  // Use high accuracy (500ms) for idle detection during breaks for responsive
-  // transitions
-  app->idleTimer->setWatchAccuracy(500);
-  // Breaks always use raw input idle (InputOnly), ignoring idle inhibitors. A
-  // background video player holding an inhibitor must not make the break think the
-  // user is active — we need to detect actual presence to drive phase transitions
-  // (prompt ↔ full-screen), force-break escalation, and post-break auto-close.
-  app->idleTimer->setIdleDetection(2000, IdleMode::InputOnly);
-  QMap<QString, QString> hookEnv = breakHookEnv(breakType, data->totalSeconds());
-  BreakWindowData windowData =
-      BreakWindowData::create(breakType, app->preferences, data->totalSeconds(),
-                              app->data->schedule().isBreakExtendedByPostpone());
-  QJsonObject overrides = app->doRunCustomizeHook(
-      "break-customize", windowData.toCustomizationJson(), hookEnv);
-  windowData.applyCustomizationJson(overrides);
-  app->breakWindows->create(windowData);
-  // Ensure we set the time at least once to initialize the UI in case user is idle and
-  // no tick occurs
-  app->breakWindows->setTime(data->remainingSeconds());
-  app->breakWindows->playEnterSound(breakType, app->preferences);
-  app->doRunHook("break-start", hookEnv);
-  if (app->idleTimer->isIdle()) {
-    this->transitionTo(app, std::make_unique<BreakPhaseFullScreen>());
-  } else {
-    this->transitionTo(app, std::make_unique<BreakPhasePrompt>());
-  }
-}
-void AppStateBreak::exit(AppContext* app) {
-  if (m_currentPhase) m_currentPhase->exit(app, this);
-  const bool normalExit = data->remainingSeconds() <= 0;
-  QMap<QString, QString> hookEnv = breakHookEnv(breakType, data->totalSeconds());
-  hookEnv.insert("SANE_BREAK_COMPLETED", normalExit ? "1" : "0");
-  app->doRunHook("break-end", hookEnv);
-  app->closeCurrentSpan({{"normal-exit", normalExit}});
-  if (!m_preserveBreakWindowsOnExit) app->breakWindows->destroy();
-  m_preserveBreakWindowsOnExit = false;
-}
-void AppStateBreak::tick(AppContext* app) { m_currentPhase->tick(app, this); }
-void AppStateBreak::onIdleStart(AppContext* app) {
-  // Idle signals only make sense relative to an existing phase — they drive the
-  // Prompt <-> FullScreen transitions. During enter() no phase exists yet, and the
-  // initial phase is picked from idleTimer->isIdle() instead. setIdleDetection()
-  // can still fire idleStart synchronously (the proxy re-evaluates on a mode
-  // change), but that signal reports the same state the isIdle() check is about to
-  // read, so dropping it cannot change the chosen phase.
-  if (!m_currentPhase) return;
-  m_currentPhase->onIdleStart(app, this);
-}
-void AppStateBreak::onIdleEnd(AppContext* app) {
-  // Same invariant: before the first phase exists, the idle state is applied by
-  // enter()'s isIdle() check, not by these signals.
-  if (!m_currentPhase) return;
-  m_currentPhase->onIdleEnd(app, this);
-}
-void AppStateBreak::onPauseRequest(AppContext* app, PauseReasons reasons) {
-  // An absence pause (idle, a locked screen) must not exit the break: the break tracks
-  // presence on its own, so ignore it without recording a stale pause reason.
-  const PauseReasons needsAttending = reasons & ~AbsencePauseReasons;
-  if (!needsAttending) return;
-  // For other pause requests, finish current break and transition to paused state
-  this->completeBreak(app);
-  app->data->pause().addReasons(reasons);
-  app->transitionTo(std::make_unique<AppStatePaused>());
-}
-BreaksDataInit AppStateBreak::dataInit(AppContext* app) {
-  int flashFor = app->preferences->flashFor->get();
-  // On focus entry break (first break when entering focus mode), force immediate
-  // full-screen by setting flashFor to 0
-  if (app->data->focus().isActive() && !app->data->focus().entryBreakDone()) {
-    flashFor = 0;
-  }
-  return {
-      .totalSeconds = app->data->breakDuration(),
-      .flashFor = flashFor,
-  };
-}
-void AppStateBreak::onMenuAction(AppContext* app, MenuAction action) {
-  if (std::get_if<Action::SmallBreakInstead>(&action)) {
-    app->data->makeNextBreakLastSmallBeforeBig();
-    app->db->logEvent("break::small-instead");
-    app->transitionTo(std::make_unique<AppStateBreak>(), /*force=*/true);
-  } else if (std::get_if<Action::ExitForceBreak>(&action)) {
-    data->init(dataInit(app));
-    data->recordForceBreakExit();
-    app->db->logEvent("break::exit-force");
-    this->transitionTo(app, std::make_unique<BreakPhasePrompt>());
-  } else if (std::get_if<Action::DeferForceBreak>(&action)) {
-    data->deferForceBreak();
-  }
-}
-
-void BreakPhasePrompt::enter(AppContext* app, AppStateBreak* breakState) {
-  m_spanId = app->db->openSpan("flash");
-  app->breakWindows->showFlashPrompt();
-  app->breakWindows->showButtons(AbstractBreakWindows::Button::ExitForceBreak |
-                                     AbstractBreakWindows::Button::LockScreen |
-                                     AbstractBreakWindows::Button::PauseMedia,
-                                 false);
-  // screenLockTimer should only be active in BreakPhaseFullScreen and AppStatePaused
-  app->screenLockTimer->stop();
-  app->doRunHook("break-prompt",
-                 breakHookEnv(breakState->breakType, breakState->data->totalSeconds()));
-}
-void BreakPhasePrompt::exit(AppContext* app, AppStateBreak*) {
-  app->db->closeSpan(m_spanId);
-}
-void BreakPhasePrompt::tick(AppContext* app, AppStateBreak* breakState) {
-  breakState->data->tickSecondsToForceBreak();
-  app->breakWindows->setTime(breakState->data->remainingSeconds());
-  if (breakState->data->isForceBreak()) {
-    breakState->transitionTo(app, std::make_unique<BreakPhaseFullScreen>());
-  }
-}
-void BreakPhasePrompt::onIdleStart(AppContext* app, AppStateBreak* breakState) {
-  breakState->transitionTo(app, std::make_unique<BreakPhaseFullScreen>());
-}
-
-void BreakPhaseFullScreen::enter(AppContext* app, AppStateBreak* breakState) {
-  app->breakWindows->showFullScreen();
-  if (!canExitOnActivity(app, breakState)) {
-    showWindowClickableWidgets(app, breakState);
-  }
-  if (int secs = app->preferences->autoScreenLock->get(); secs > 0) {
-    app->screenLockTimer->start(secs * 1000);
-  }
-  app->doRunHook("break-fullscreen",
-                 breakHookEnv(breakState->breakType, breakState->data->totalSeconds()));
-}
-void BreakPhaseFullScreen::tick(AppContext* app, AppStateBreak* breakState) {
-  breakState->data->tickRemainingTime();
-  app->breakWindows->setTime(breakState->data->remainingSeconds());
-  if (!canExitOnActivity(app, breakState)) {
-    showWindowClickableWidgets(app, breakState);
-  }
-  if (breakState->data->remainingSeconds() <= 0) {
-    app->breakWindows->playExitSound(app->data->breakType(), app->preferences);
-    // record break type before break completion mutates the cycle
-    auto breakType = app->data->breakType();
-    BreakCompletion completion = breakState->completeBreak(app);
-    // An active inhibitor means the user is still using the machine (e.g.
-    // watching a video); resume instead of entering post-break idle.
-    bool inhibitorCountsAsActivity =
-        app->preferences->treatInhibitorAsActivity->get() &&
-        app->idleTimer->isInhibited();
-    if (app->idleTimer->isIdle() && !inhibitorCountsAsActivity) {
-      // Check if window should auto-close based on preferences and break type
-      bool keepWindowOpen =
-          !app->preferences->breakSettings(breakType).autoCloseWindow->get();
-      app->data->postBreak().setPending(completion);
-      breakState->preserveBreakWindowsOnExit(keepWindowOpen);
-      app->transitionTo(std::make_unique<AppStatePostBreakIdle>(keepWindowOpen));
-    } else {
-      app->screenLockTimer->stop();
-      app->transitionTo(std::make_unique<AppStateNormal>());
+void AbstractApp::applySleepAsPause(int sleptSeconds) {
+  onPauseRequest(PauseReason::Sleep);
+  if (m_state) {
+    if (auto* paused = std::get_if<PausedState>(&*m_state)) {
+      paused->secondsPaused += sleptSeconds;
+      markTrayDirty();
     }
   }
+  onResumeRequest(PauseReason::Sleep);
 }
-void BreakPhaseFullScreen::onIdleEnd(AppContext* app, AppStateBreak* breakState) {
-  if (canExitOnActivity(app, breakState)) {
-    breakState->data->resetRemainingTime();
-    breakState->transitionTo(app, std::make_unique<BreakPhasePrompt>());
+
+void AbstractApp::openPostBreakSpan() {
+  openCurrentSpan("away", {{"reasons", QJsonArray{pauseReasonId(PauseReason::Idle)}}});
+}
+
+void AbstractApp::finalizePostBreak(PostBreakIdleState& s) {
+  // Copy fields before transitionTo() replaces and destroys s.
+  BreakCompletion pending = s.pending;
+  int idleSeconds = s.idleSeconds;
+  PauseReasons remainingPauseReasons =
+      s.pauseReasons & ~PauseReasons(PauseReason::Idle);
+
+  m_data.settlePostBreak(pending, idleSeconds);
+  markTrayDirty();
+
+  if (remainingPauseReasons) {
+    transitionTo(PausedState{.reasons = remainingPauseReasons});
+  } else {
+    transitionTo(NormalState{});
   }
 }
-bool BreakPhaseFullScreen::canExitOnActivity(AppContext* app,
-                                             AppStateBreak* breakState) {
-  // Allow exit full screen on user activity if: not in force break AND time elapsed is
-  // less than confirmAfter setting.
-  return !breakState->data->isForceBreak() &&
-         (breakState->data->totalSeconds() - breakState->data->remainingSeconds() <
-          app->preferences->confirmAfter->get());
+
+void AbstractApp::openMeetingSpan(const MeetingState& s) {
+  openCurrentSpan("meeting",
+                  {{"scheduledSeconds", s.totalSeconds}, {"reason", s.reason}});
 }
-void BreakPhaseFullScreen::showWindowClickableWidgets(AppContext* app,
-                                                      AppStateBreak* breakState) {
+
+// ============================================================================
+// 2. Break sub-state helpers (Prompt <-> FullScreen)
+// ============================================================================
+
+int AbstractApp::computeBreakFlashFor() const {
+  int flashFor = preferences->flashFor->get();
+  // On focus entry break (first break when entering focus mode), force immediate
+  // full-screen by setting flashFor to 0.
+  if (m_data.focus().isActive() && !m_data.focus().entryBreakDone()) {
+    flashFor = 0;
+  }
+  return flashFor;
+}
+
+BreakCompletion AbstractApp::completeBreak() {
+  int focusSpanId = m_data.focus().spanId();
+  BreakCompletion completion = m_data.completeBreak();
+  if (completion.focusCompleted) {
+    db->closeSpan(focusSpanId, {{"reason", "completed"}});
+  }
+  markTrayDirty();
+  return completion;
+}
+
+bool AbstractApp::canExitOnActivity(const BreakState& b) const {
+  return !b.isForceBreak() &&
+         (b.totalSeconds - b.remainingSeconds < preferences->confirmAfter->get());
+}
+
+void AbstractApp::showBreakButtons(const BreakState& b) {
   AbstractBreakWindows::Buttons buttons = AbstractBreakWindows::Button::LockScreen |
                                           AbstractBreakWindows::Button::PauseMedia;
-  if (breakState->data->numberForceBreakExits() <
-      app->preferences->maxForceBreakExits->get()) {
+  if (b.numberForceBreakExits < preferences->maxForceBreakExits->get()) {
     buttons |= AbstractBreakWindows::Button::ExitForceBreak;
   }
-  app->breakWindows->showButtons(buttons);
+  breakWindows->showButtons(buttons);
 }
 
-void AppStatePostBreakIdle::enter(AppContext* app) {
-  app->openCurrentSpan("away",
-                       {{"reasons", QJsonArray{pauseReasonId(PauseReason::Idle)}}});
-  app->screenLockTimer->stop();
-  app->data->pause().addReasons(PauseReason::Idle);
-  if (m_keepWindowOpen) {
-    app->breakWindows->showButtons(AbstractBreakWindows::Button::ExitForceBreak |
-                                       AbstractBreakWindows::Button::LockScreen |
-                                       AbstractBreakWindows::Button::PauseMedia,
-                                   false);
+void AbstractApp::transitionBreakPhase(BreakState& b, BreakPhase next) {
+  exitBreakPhase(b);
+  b.phase = std::move(next);
+  enterBreakPhase(b);
+}
+
+void AbstractApp::enterBreakPhase(BreakState& b) {
+  std::visit(Overloaded{
+                 [](std::monostate) {},
+                 [this, &b](BreakPromptPhase& p) {
+                   p.spanId = db->openSpan("flash");
+                   breakWindows->showFlashPrompt();
+                   breakWindows->showButtons(
+                       AbstractBreakWindows::Button::ExitForceBreak |
+                           AbstractBreakWindows::Button::LockScreen |
+                           AbstractBreakWindows::Button::PauseMedia,
+                       false);
+                   // screenLockTimer should only be active in FullScreen and Paused.
+                   screenLockTimer->stop();
+                   doRunHook("break-prompt", breakHookEnv(b.type, b.totalSeconds));
+                 },
+                 [this, &b](BreakFullScreenPhase&) {
+                   breakWindows->showFullScreen();
+                   if (!canExitOnActivity(b)) showBreakButtons(b);
+                   if (int secs = preferences->autoScreenLock->get(); secs > 0) {
+                     screenLockTimer->start(secs * 1000);
+                   }
+                   doRunHook("break-fullscreen", breakHookEnv(b.type, b.totalSeconds));
+                 },
+             },
+             b.phase);
+}
+
+void AbstractApp::exitBreakPhase(BreakState& b) {
+  std::visit(Overloaded{
+                 [](std::monostate) {},
+                 [this](BreakPromptPhase& p) {
+                   db->closeSpan(p.spanId);
+                   p.spanId = -1;
+                 },
+                 [](BreakFullScreenPhase&) {},
+             },
+             b.phase);
+}
+
+void AbstractApp::enterBreak(BreakState& b) {
+  b.type = m_data.breakType();
+  openCurrentSpan("break", {{"type", b.type == BreakType::Big ? "big" : "small"}});
+  b.initTiming(m_data.breakDuration(), computeBreakFlashFor());
+  // On focus entry break, exhaust force break exits so the exit button is hidden.
+  if (m_data.focus().isActive() && !m_data.focus().entryBreakDone()) {
+    b.numberForceBreakExits = preferences->maxForceBreakExits->get();
   }
-}
-
-void AppStatePostBreakIdle::exit(AppContext* app) {
-  app->closeCurrentSpan();
-  app->data->pause().removeReasons(PauseReason::Idle);
-  app->data->postBreak().clear();
-  if (m_keepWindowOpen) app->breakWindows->destroy();
-}
-
-void AppStatePostBreakIdle::tick(AppContext* app) {
-  app->data->postBreak().tickIdleSeconds();
-}
-
-void AppStatePostBreakIdle::finalize(AppContext* app) {
-  int idleSeconds = app->data->postBreak().idleSeconds();
-  int cycleResetThreshold = app->data->postBreak().cycleResetThresholdSeconds();
-  int undoPostponeShrinkThreshold = app->preferences->resetCycleAfterPause->get();
-  bool resetCycle = app->data->postBreak().breakType() == BreakType::Small &&
-                    idleSeconds > cycleResetThreshold;
-  bool undoPostponeShrink = app->data->postBreak().wasPostponed() &&
-                            idleSeconds > undoPostponeShrinkThreshold;
-
-  app->data->finalizePendingPostBreak(resetCycle, undoPostponeShrink);
-
-  PauseReasons remainingPauseReasons = app->data->pause().reasons();
-  remainingPauseReasons &= ~PauseReasons(PauseReason::Idle);
-  if (remainingPauseReasons) {
-    app->transitionTo(std::make_unique<AppStatePaused>());
+  applyIdlePolicy(b);
+  QMap<QString, QString> hookEnv = breakHookEnv(b.type, b.totalSeconds);
+  BreakWindowData windowData =
+      BreakWindowData::create(b.type, preferences, b.totalSeconds,
+                              m_data.schedule().isBreakExtendedByPostpone());
+  QJsonObject overrides =
+      doRunCustomizeHook("break-customize", windowData.toCustomizationJson(), hookEnv);
+  windowData.applyCustomizationJson(overrides);
+  breakWindows->create(windowData);
+  // Set the time at least once to initialize the UI in case user is idle and no tick
+  // occurs.
+  breakWindows->setTime(b.remainingSeconds);
+  breakWindows->playEnterSound(b.type, preferences);
+  doRunHook("break-start", hookEnv);
+  if (idleTimer->isIdle()) {
+    transitionBreakPhase(b, BreakFullScreenPhase{});
   } else {
-    app->transitionTo(std::make_unique<AppStateNormal>());
+    transitionBreakPhase(b, BreakPromptPhase{});
   }
 }
 
-void AppStatePostBreakIdle::onIdleEnd(AppContext* app) {
-  app->screenLockTimer->stop();
-  finalize(app);
+void AbstractApp::exitBreak(BreakState& b, const AppStateVariant* next) {
+  exitBreakPhase(b);
+  const bool normalExit = b.remainingSeconds <= 0;
+  QMap<QString, QString> hookEnv = breakHookEnv(b.type, b.totalSeconds);
+  hookEnv.insert("SANE_BREAK_COMPLETED", normalExit ? "1" : "0");
+  doRunHook("break-end", hookEnv);
+  closeCurrentSpan({{"normal-exit", normalExit}});
+  bool preserveWindows = next && std::holds_alternative<PostBreakIdleState>(*next) &&
+                         std::get<PostBreakIdleState>(*next).keepWindowOpen;
+  if (!preserveWindows) breakWindows->destroy();
 }
 
-bool AppStatePostBreakIdle::onSleepEnd(AppContext* app, int sleptSeconds) {
-  // Sleep contributes to post-break inactivity, but this state should remain in the
-  // same deferred-finalization mode after wake.
-  app->openCurrentSpan("away",
-                       {{"reasons", QJsonArray{pauseReasonId(PauseReason::Idle)}}});
-  app->data->postBreak().addIdleSeconds(sleptSeconds);
-  return true;
+void AbstractApp::tickBreak(BreakState& b) {
+  std::visit(
+      Overloaded{
+          [](std::monostate) {},
+          [this, &b](BreakPromptPhase&) {
+            b.secondsToForceBreak--;
+            breakWindows->setTime(b.remainingSeconds);
+            if (b.isForceBreak()) {
+              transitionBreakPhase(b, BreakFullScreenPhase{});
+            }
+          },
+          [this, &b](BreakFullScreenPhase&) {
+            b.remainingSeconds--;
+            breakWindows->setTime(b.remainingSeconds);
+            if (!canExitOnActivity(b)) showBreakButtons(b);
+            if (b.remainingSeconds <= 0) {
+              // Record break type before completeBreak() mutates the cycle.
+              BreakType completedType = m_data.breakType();
+              breakWindows->playExitSound(completedType, preferences);
+              BreakCompletion completion = completeBreak();
+              // An active inhibitor means the user is still using the machine (e.g.
+              // watching a video); resume instead of entering post-break idle.
+              bool inhibitorCountsAsActivity =
+                  preferences->treatInhibitorAsActivity->get() &&
+                  idleTimer->isInhibited();
+              if (idleTimer->isIdle() && !inhibitorCountsAsActivity) {
+                bool keepWindowOpen =
+                    !preferences->breakSettings(completedType).autoCloseWindow->get();
+                transitionTo(PostBreakIdleState{
+                    .pending = completion,
+                    .idleSeconds = 0,
+                    .keepWindowOpen = keepWindowOpen,
+                    .pauseReasons = PauseReason::Idle,
+                });
+              } else {
+                screenLockTimer->stop();
+                transitionTo(NormalState{});
+              }
+            }
+          },
+      },
+      b.phase);
 }
 
-void AppStatePostBreakIdle::onPauseRequest(AppContext* app, PauseReasons reasons) {
-  app->data->pause().addReasons(reasons);
-}
-
-void AppStatePostBreakIdle::onMenuAction(AppContext* app, MenuAction action) {
-  if (std::get_if<Action::EndFocus>(&action)) {
-    app->data->pause().clearReasons();
-    app->data->focus().setCyclesRemaining(1);
-    app->data->schedule().earlyBreak();
-    app->transitionTo(std::make_unique<AppStateBreak>());
+void AbstractApp::onBreakIdleStart(BreakState& b) {
+  // Before enterBreak() sets the initial phase, b.phase is std::monostate.
+  // Synchronous idleStart from setIdleDetection() reports the same state that
+  // enterBreak()'s isIdle() check is about to read, so dropping it is safe.
+  if (std::holds_alternative<BreakPromptPhase>(b.phase)) {
+    transitionBreakPhase(b, BreakFullScreenPhase{});
   }
 }
 
-void AppStatePostBreakIdle::onResumeRequest(AppContext* app, PauseReasons reasons) {
-  app->data->pause().removeReasons(reasons);
-}
-
-void AppStateMeeting::enter(AppContext* app) {
-  app->openCurrentSpan("meeting",
-                       {{"scheduledSeconds", app->data->meeting().totalSeconds()},
-                        {"reason", app->data->meeting().reason()}});
-  app->data->schedule().resetSecondsToNextBreak(app->data->currentBreakConfig());
-  app->idleTimer->setWatchAccuracy(5000);
-  app->idleTimer->setIdleDetection(app->preferences->pauseOnIdleFor->get() * 1000,
-                                   app->preferredIdleMode());
-}
-
-void AppStateMeeting::exit(AppContext* app) {
-  app->closeCurrentSpan();
-  app->data->meeting().clear();
-  app->meetingPrompt->closeEndPrompt();
-}
-
-void AppStateMeeting::tick(AppContext* app) {
-  if (app->data->meeting().secondsRemaining() > 0) app->data->meeting().tickRemaining();
-  int remaining = app->data->meeting().secondsRemaining();
-  if (remaining > 0 && remaining <= 60) {
-    app->meetingPrompt->showEndPrompt();
-    app->meetingPrompt->setTime(remaining);
-  } else if (remaining <= 0) {
-    app->db->logEvent("meeting::end", {{"next-break", 0}});
-    if (app->data->currentBreakConfig().bigEnabled) app->data->makeNextBreakBig();
-    app->transitionTo(std::make_unique<AppStateNormal>());
+void AbstractApp::onBreakIdleEnd(BreakState& b) {
+  // Same invariant as onBreakIdleStart(): ignore signals before the first phase.
+  if (std::holds_alternative<BreakFullScreenPhase>(b.phase) && canExitOnActivity(b)) {
+    b.remainingSeconds = b.totalSeconds;
+    transitionBreakPhase(b, BreakPromptPhase{});
   }
 }
 
-void AppStateMeeting::onMenuAction(AppContext* app, MenuAction action) {
-  if (std::get_if<Action::EndMeetingBreakNow>(&action)) {
-    app->db->logEvent("meeting::end", {{"next-break", 0}});
-    if (app->data->currentBreakConfig().bigEnabled) app->data->makeNextBreakBig();
-    app->data->schedule().earlyBreak();
-    app->transitionTo(std::make_unique<AppStateBreak>());
-  } else if (auto* a = std::get_if<Action::EndMeetingBreakLater>(&action)) {
-    app->db->logEvent("meeting::end", {{"next-break", a->seconds}});
-    if (app->data->currentBreakConfig().bigEnabled) app->data->makeNextBreakBig();
-    app->data->schedule().setSecondsToNextBreak(a->seconds);
-    app->transitionTo(std::make_unique<AppStateNormal>());
-  } else if (auto* a = std::get_if<Action::ExtendMeeting>(&action)) {
-    app->db->logEvent("meeting::extend", {{"seconds", a->seconds}});
-    app->data->meeting().extend(a->seconds);
-    app->meetingPrompt->closeEndPrompt();
+void AbstractApp::exitForceBreak() {
+  TrayUpdateScope scope(this);
+  if (!m_state) return;
+  auto* b = std::get_if<BreakState>(&*m_state);
+  if (!b) return;
+  b->initTiming(m_data.breakDuration(), computeBreakFlashFor());
+  b->numberForceBreakExits++;
+  db->logEvent("break::exit-force");
+  transitionBreakPhase(*b, BreakPromptPhase{});
+}
+
+// ============================================================================
+// 3. Cross-state event handlers (exhaustive std::visit)
+// ============================================================================
+
+void AbstractApp::tick() {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  std::visit(Overloaded{
+                 [this](NormalState&) {
+                   m_data.schedule().tickSecondsToNextBreak();
+                   markTrayDirty();
+                   checkBreakReadiness();
+                 },
+                 [this](PausedState& s) {
+                   s.secondsPaused++;
+                   markTrayDirty();
+                 },
+                 [this](BreakState& b) { tickBreak(b); },
+                 [](PostBreakIdleState& s) { s.idleSeconds++; },
+                 [this](MeetingState& s) {
+                   if (s.secondsRemaining > 0) {
+                     s.secondsRemaining--;
+                     markTrayDirty();
+                   }
+                   if (s.secondsRemaining > 0 && s.secondsRemaining <= 60) {
+                     meetingPrompt->showEndPrompt();
+                     meetingPrompt->setTime(s.secondsRemaining);
+                   } else if (s.secondsRemaining <= 0) {
+                     db->logEvent("meeting::end", {{"next-break", 0}});
+                     if (m_data.currentBreakConfig().bigEnabled)
+                       m_data.makeNextBreakBig();
+                     transitionTo(NormalState{});
+                   }
+                 },
+             },
+             *m_state);
+}
+
+void AbstractApp::onIdleStart() {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  std::visit(Overloaded{
+                 [this](NormalState&) {
+                   // A transient idle right after postponing must not swallow the
+                   // postponed break: keep the countdown running and let the break fire
+                   // on schedule.
+                   if (m_data.schedule().isPostponing()) return;
+                   transitionTo(PausedState{.reasons = PauseReason::Idle});
+                 },
+                 [this](PausedState& s) {
+                   s.reasons |= PauseReason::Idle;
+                   markTrayDirty();
+                   syncPauseSpan(s);
+                 },
+                 [this](BreakState& b) { onBreakIdleStart(b); },
+                 [](PostBreakIdleState&) {},
+                 [](MeetingState&) {},
+             },
+             *m_state);
+}
+
+void AbstractApp::onIdleEnd() {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  std::visit(Overloaded{
+                 [](NormalState&) {},
+                 [this](PausedState& s) {
+                   // Clear screenLockTimer when going through break -> paused ->
+                   // idleEnd.
+                   screenLockTimer->stop();
+                   s.reasons &= ~PauseReasons(PauseReason::Idle);
+                   markTrayDirty();
+                   syncPauseSpan(s);
+                 },
+                 [this](BreakState& b) { onBreakIdleEnd(b); },
+                 [this](PostBreakIdleState& s) {
+                   screenLockTimer->stop();
+                   finalizePostBreak(s);
+                 },
+                 [](MeetingState&) {},
+             },
+             *m_state);
+}
+
+void AbstractApp::onPauseRequest(PauseReasons reasons) {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  std::visit(Overloaded{
+                 [this, reasons](NormalState&) {
+                   // Explicit pause requests are honored even while a break is
+                   // postponed.
+                   transitionTo(PausedState{.reasons = reasons});
+                 },
+                 [this, reasons](PausedState& s) {
+                   s.reasons |= reasons;
+                   markTrayDirty();
+                   syncPauseSpan(s);
+                 },
+                 [this, reasons](BreakState&) {
+                   // Absence pauses (idle, locked screen) must not exit the break: the
+                   // break tracks presence on its own.
+                   if (!(reasons & ~AbsencePauseReasons)) return;
+                   completeBreak();
+                   transitionTo(PausedState{.reasons = reasons});
+                 },
+                 [this, reasons](PostBreakIdleState& s) {
+                   s.pauseReasons |= reasons;
+                   markTrayDirty();
+                 },
+                 [](MeetingState&) {},
+             },
+             *m_state);
+}
+
+void AbstractApp::onResumeRequest(PauseReasons reasons) {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  std::visit(Overloaded{
+                 [](NormalState&) {},
+                 [this, reasons](PausedState& s) {
+                   s.reasons &= ~reasons;
+                   markTrayDirty();
+                   syncPauseSpan(s);
+                 },
+                 [](BreakState&) {},
+                 [this, reasons](PostBreakIdleState& s) {
+                   s.pauseReasons &= ~reasons;
+                   markTrayDirty();
+                 },
+                 [](MeetingState&) {},
+             },
+             *m_state);
+}
+
+void AbstractApp::onSleepEnd(int sleptSeconds) {
+  if (!m_state) return;
+  TrayUpdateScope scope(this);
+  QDateTime now = QDateTime::currentDateTimeUtc();
+  QDateTime sleepStart = now.addSecs(-sleptSeconds);
+
+  // Close the current state's span at sleep boundary and record a sleep span.
+  closeCurrentSpan({}, sleepStart);
+  int sleepId = db->openSpan("sleep", {}, sleepStart);
+  db->closeSpan(sleepId);
+
+  std::visit(
+      Overloaded{
+          [this, sleptSeconds](PostBreakIdleState& s) {
+            // Sleep contributes to post-break inactivity while staying in deferred
+            // finalization mode after wake.
+            openPostBreakSpan();
+            s.idleSeconds += sleptSeconds;
+          },
+          [this, sleptSeconds](MeetingState& s) {
+            BreakConfig config = m_data.currentBreakConfig();
+            int breakDuration = config.bigEnabled ? config.bigFor : config.smallFor;
+            int skipIfSleptFor = s.secondsRemaining + breakDuration;
+            if (sleptSeconds >= skipIfSleptFor) {
+              db->logEvent("meeting::end", {{"next-break", -1}});
+              m_data.resetBreakCycle();
+              m_data.schedule().resetSecondsToNextBreak(config);
+              transitionTo(NormalState{});
+              return;
+            }
+            // Short sleep: reopen meeting span at current time.
+            openMeetingSpan(s);
+            s.secondsRemaining = std::max(0, s.secondsRemaining - sleptSeconds);
+            markTrayDirty();
+          },
+          [this, sleptSeconds](NormalState&) { applySleepAsPause(sleptSeconds); },
+          [this, sleptSeconds](PausedState&) { applySleepAsPause(sleptSeconds); },
+          [this, sleptSeconds](BreakState&) { applySleepAsPause(sleptSeconds); },
+      },
+      *m_state);
+}
+
+// ============================================================================
+// 4. Public commands and guards
+// ============================================================================
+
+void AbstractApp::breakNow() {
+  if (!m_state || !std::holds_alternative<NormalState>(*m_state)) return;
+  TrayUpdateScope scope(this);
+  m_data.schedule().earlyBreak();
+  transitionTo(BreakState{});
+}
+
+void AbstractApp::bigBreakNow() {
+  if (!m_state || !std::holds_alternative<NormalState>(*m_state)) return;
+  TrayUpdateScope scope(this);
+  m_data.schedule().earlyBreak();
+  if (m_data.currentBreakConfig().bigEnabled) m_data.makeNextBreakBig();
+  transitionTo(BreakState{});
+}
+
+void AbstractApp::smallBreakInstead() {
+  if (!m_state || !std::holds_alternative<BreakState>(*m_state)) return;
+  TrayUpdateScope scope(this);
+  m_data.makeNextBreakLastSmallBeforeBig();
+  db->logEvent("break::small-instead");
+  transitionTo(BreakState{}, /*force=*/true);
+}
+
+void AbstractApp::deferForceBreak() {
+  if (!m_state) return;
+  if (auto* b = std::get_if<BreakState>(&*m_state)) {
+    b->deferForceBreak();
   }
 }
-bool AppStateMeeting::onSleepEnd(AppContext* app, int sleptSeconds) {
-  BreakConfig config = app->data->currentBreakConfig();
-  int breakDuration = config.bigEnabled ? config.bigFor : config.smallFor;
-  int skipIfSleptFor = app->data->meeting().secondsRemaining() + breakDuration;
-  if (sleptSeconds >= skipIfSleptFor) {
-    app->db->logEvent("meeting::end", {{"next-break", -1}});
-    app->data->resetBreakCycle();
-    app->data->schedule().resetSecondsToNextBreak(app->data->currentBreakConfig());
-    app->transitionTo(std::make_unique<AppStateNormal>());
-    return true;
+
+void AbstractApp::enableBreak() {
+  if (!m_state || !std::holds_alternative<PausedState>(*m_state)) return;
+  TrayUpdateScope scope(this);
+  transitionTo(NormalState{});
+}
+
+void AbstractApp::pauseByExternalControl() {
+  onPauseRequest(PauseReason::ExternalControl);
+}
+
+void AbstractApp::resumeFromExternalControl() {
+  onResumeRequest(PauseReason::ExternalControl);
+}
+
+CommandError AbstractApp::startFocus(int totalCycles, const QString& reason) {
+  if (m_data.focus().isActive()) return CommandError::FocusAlreadyActive;
+  if (m_state && std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::FocusDuringMeeting;
   }
-  // Short sleep: reopen meeting span at current time
-  app->openCurrentSpan("meeting",
-                       {{"scheduledSeconds", app->data->meeting().totalSeconds()},
-                        {"reason", app->data->meeting().reason()}});
-  app->data->meeting().subtractRemaining(sleptSeconds);
-  return true;
+  TrayUpdateScope scope(this);
+  m_data.focus().setSpanId(
+      db->openSpan("focus", {{"totalCycles", totalCycles}, {"reason", reason}}));
+  m_data.focus().start(totalCycles);
+  m_data.schedule().resetPostpone();
+  if (!m_state || !std::holds_alternative<BreakState>(*m_state)) {
+    m_data.schedule().earlyBreak();
+  }
+  transitionTo(BreakState{}, /*force=*/true);
+  return CommandError::None;
+}
+
+CommandError AbstractApp::endFocus() {
+  if (!m_data.focus().isActive()) return CommandError::FocusNotActive;
+  if (m_state && std::holds_alternative<BreakState>(*m_state)) {
+    return CommandError::FocusEndDuringBreak;
+  }
+  if (m_state && std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::None;
+  }
+  TrayUpdateScope scope(this);
+  m_data.focus().setCyclesRemaining(1);
+  m_data.schedule().earlyBreak();
+  transitionTo(BreakState{});
+  return CommandError::None;
+}
+
+CommandError AbstractApp::startMeeting(int seconds, const QString& reason) {
+  if (m_state && std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::MeetingAlreadyActive;
+  }
+  TrayUpdateScope scope(this);
+  m_data.schedule().resetPostpone();
+  if (m_data.focus().isActive()) {
+    db->closeSpan(m_data.focus().spanId(), {{"reason", "meeting"}});
+    m_data.focus().end();
+  }
+  transitionTo(MeetingState{
+      .secondsRemaining = seconds,
+      .totalSeconds = seconds,
+      .reason = reason,
+  });
+  return CommandError::None;
+}
+
+CommandError AbstractApp::endMeetingBreakNow() {
+  if (!m_state || !std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::MeetingNotActive;
+  }
+  TrayUpdateScope scope(this);
+  db->logEvent("meeting::end", {{"next-break", 0}});
+  if (m_data.currentBreakConfig().bigEnabled) m_data.makeNextBreakBig();
+  m_data.schedule().earlyBreak();
+  transitionTo(BreakState{});
+  return CommandError::None;
+}
+
+CommandError AbstractApp::endMeetingBreakLater(int seconds) {
+  if (!m_state || !std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::MeetingNotActive;
+  }
+  TrayUpdateScope scope(this);
+  db->logEvent("meeting::end", {{"next-break", seconds}});
+  if (m_data.currentBreakConfig().bigEnabled) m_data.makeNextBreakBig();
+  m_data.schedule().setSecondsToNextBreak(seconds);
+  transitionTo(NormalState{});
+  return CommandError::None;
+}
+
+CommandError AbstractApp::extendMeeting(int seconds) {
+  if (!m_state) return CommandError::MeetingNotActive;
+  auto* meeting = std::get_if<MeetingState>(&*m_state);
+  if (!meeting) return CommandError::MeetingNotActive;
+  TrayUpdateScope scope(this);
+  db->logEvent("meeting::extend", {{"seconds", seconds}});
+  meeting->secondsRemaining += seconds;
+  meeting->totalSeconds += seconds;
+  meetingPrompt->closeEndPrompt();
+  markTrayDirty();
+  return CommandError::None;
+}
+
+CommandError AbstractApp::canPostpone() const {
+  if (m_state && std::holds_alternative<MeetingState>(*m_state)) {
+    return CommandError::PostponeDuringMeeting;
+  }
+  if (m_data.focus().isActive()) return CommandError::PostponeDuringFocus;
+  if (m_data.schedule().isPostponing()) return CommandError::AlreadyPostponing;
+  return CommandError::None;
+}
+
+CommandError AbstractApp::postpone(int seconds) {
+  if (CommandError error = canPostpone(); error != CommandError::None) return error;
+  TrayUpdateScope scope(this);
+  db->logEvent("postpone", {{"seconds", seconds}});
+  // Exit current break if we are postponing breaks.
+  transitionTo(NormalState{});
+  m_data.schedule().postpone(seconds);
+  markTrayDirty();
+  checkBreakReadiness();
+  return CommandError::None;
 }
