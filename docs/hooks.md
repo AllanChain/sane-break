@@ -2,7 +2,7 @@
 
 Sane Break can execute a custom command or script whenever a break or pause lifecycle event occurs, and even let your script dynamically override the message, colors, background image, or visible widgets of each break window right before it appears.
 
-The script path is configured under **Preferences -> General -> Lifecycle hook script** (stored as `hook-script` in `SaneBreak.ini`).
+The script path is configured under **Preferences -> General -> Automation -> Lifecycle hook script** (stored as `hook-script` in `SaneBreak.ini`).
 
 ::: info Platform Availability
 Lifecycle hook scripts are available in native builds on Linux, macOS, and Windows. They are disabled in sandboxed builds (Linux Flatpak and the Mac App Store / Microsoft Store packages).

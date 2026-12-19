@@ -587,71 +587,67 @@
 <context>
     <name>PrefWindow</name>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="126"/>
+        <location filename="../../src/app/pref-window.ui" line="90"/>
         <source>Pause</source>
         <translation>השהיה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="161"/>
+        <location filename="../../src/app/pref-window.ui" line="104"/>
         <source>General</source>
         <translation>כללי</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="183"/>
+        <location filename="../../src/app/pref-window.ui" line="151"/>
         <source>About</source>
         <translation>על אודות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2059"/>
-        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Bell before breaks</source>
-        <translation>צלצול פעמונים לפני הפסקות</translation>
+        <translation type="vanished">צלצול פעמונים לפני הפסקות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2014"/>
-        <location filename="../../src/app/pref-window.ui" line="2139"/>
         <source>Bell after breaks</source>
-        <translation>צלצול פעמונים אחרי הפסקות</translation>
+        <translation type="vanished">צלצול פעמונים אחרי הפסקות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="954"/>
+        <location filename="../../src/app/pref-window.ui" line="1590"/>
         <source>Time in seconds before forcing break after work reminder appears.</source>
         <extracomment>Tooltip for &quot;Flash break prompt for&quot; config</extracomment>
         <translation>זמן בשניות לפני אכיפת הפסקה לאחר שמופיעה התזכורת לעבודה.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="75"/>
+        <location filename="../../src/app/pref-window.ui" line="66"/>
         <source>Schedule</source>
         <translation>תזמון</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="94"/>
+        <location filename="../../src/app/pref-window.ui" line="76"/>
         <source>Reminder</source>
         <translation>תזכורת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="142"/>
+        <location filename="../../src/app/pref-window.ui" line="97"/>
         <source>Sound</source>
         <translation>צליל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="379"/>
-        <location filename="../../src/app/pref-window.ui" line="635"/>
+        <location filename="../../src/app/pref-window.ui" line="361"/>
+        <location filename="../../src/app/pref-window.ui" line="740"/>
         <source>Length of work time between breaks</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (small break)</extracomment>
         <translation>משך זמן עבודה בין הפסקות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="382"/>
-        <location filename="../../src/app/pref-window.ui" line="429"/>
-        <location filename="../../src/app/pref-window.ui" line="638"/>
-        <location filename="../../src/app/pref-window.ui" line="685"/>
+        <location filename="../../src/app/pref-window.ui" line="364"/>
+        <location filename="../../src/app/pref-window.ui" line="533"/>
+        <location filename="../../src/app/pref-window.ui" line="743"/>
+        <location filename="../../src/app/pref-window.ui" line="912"/>
         <source>Break every</source>
         <translation>הפסקה כל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="426"/>
-        <location filename="../../src/app/pref-window.ui" line="682"/>
+        <location filename="../../src/app/pref-window.ui" line="530"/>
+        <location filename="../../src/app/pref-window.ui" line="909"/>
         <source>Every so many breaks will be a big break</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (big break)</extracomment>
         <translation type="unfinished">כל כך הרבה הפסקות יהיו הפסקות גדולות</translation>
@@ -661,34 +657,34 @@
         <translation type="obsolete">הצגת תזכורת פופאפ למשך</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="964"/>
+        <location filename="../../src/app/pref-window.ui" line="1699"/>
         <source>After idle for that long during break, Sane Break will keep full screen and there&apos;s no way back.</source>
         <extracomment>Tooltip for &quot;Confirm break after&quot; config</extracomment>
         <translation>לאחר חוסר פעילות במחשב לאורך הזמן הזה, Sane Break יישאר במסך מלא ולא תהיה דרך חזרה.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="967"/>
+        <location filename="../../src/app/pref-window.ui" line="1702"/>
         <source>Confirm break after</source>
         <translation type="unfinished">אשר את הפסקה לאחר</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1098"/>
+        <location filename="../../src/app/pref-window.ui" line="1892"/>
         <source>Close windows right after small break ends</source>
         <translation>סגירת החלונות מיד לאחר סיום ההפסקה הקצרה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1105"/>
+        <location filename="../../src/app/pref-window.ui" line="1921"/>
         <source>Close windows right after big break ends</source>
         <translation>סגירת החלונות מיד לאחר סיום ההפסקה הארוכה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1158"/>
+        <location filename="../../src/app/pref-window.ui" line="2791"/>
         <source>Flash speed</source>
         <translation type="unfinished">מהירות הבזק</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1220"/>
-        <location filename="../../src/app/pref-window.ui" line="1253"/>
+        <location filename="../../src/app/pref-window.ui" line="2176"/>
+        <location filename="../../src/app/pref-window.ui" line="2189"/>
         <source>(One line per message)</source>
         <translation>(שורה אחת לכל מסר)</translation>
     </message>
@@ -701,17 +697,16 @@
         <translation type="obsolete">הודעות תזכורת לפסקות קטנות:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1082"/>
         <source>Max number of force break exits</source>
-        <translation type="unfinished">מספר מקסימלי של יציאות מהפסקה מאלצת</translation>
+        <translation type="obsolete">מספר מקסימלי של יציאות מהפסקה מאלצת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="110"/>
+        <location filename="../../src/app/pref-window.ui" line="83"/>
         <source>Interface</source>
         <translation>ממשק משתמש</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1089"/>
+        <location filename="../../src/app/pref-window.ui" line="1833"/>
         <source> times</source>
         <translation> פעמים</translation>
     </message>
@@ -724,51 +719,41 @@
 &lt;p&gt;רכיבי ממשק המשתמש להצגה בתזכורת ובחלון במסך מלא.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1290"/>
-        <location filename="../../src/app/pref-window.ui" line="1336"/>
+        <location filename="../../src/app/pref-window.ui" line="2299"/>
+        <location filename="../../src/app/pref-window.ui" line="2373"/>
         <source>Time when break ends</source>
         <translation type="unfinished">הזמן שבו מסתיימת ההפסקה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1311"/>
-        <location filename="../../src/app/pref-window.ui" line="1357"/>
+        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="2359"/>
         <source>Countdown timer</source>
         <translation type="unfinished">טיימר ספירה לאחור</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1283"/>
-        <location filename="../../src/app/pref-window.ui" line="1329"/>
+        <location filename="../../src/app/pref-window.ui" line="2278"/>
+        <location filename="../../src/app/pref-window.ui" line="2352"/>
         <source>Progress bar</source>
         <translation>שורת התקדמות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1297"/>
-        <location filename="../../src/app/pref-window.ui" line="1343"/>
+        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2366"/>
         <source>Clock</source>
         <translation>שעון</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1304"/>
-        <location filename="../../src/app/pref-window.ui" line="1350"/>
+        <location filename="../../src/app/pref-window.ui" line="2309"/>
+        <location filename="../../src/app/pref-window.ui" line="2383"/>
         <source>Buttons</source>
         <translation>כפתורים</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
-        <translation>&lt;h3&gt;ערכת צבעים&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>כל הצבעים נכתבים בתבנית &lt;code&gt;‎#AARRGGBB&lt;/code&gt;‏.</translation>
     </message>
     <message>
         <source>Big break</source>
         <translation type="vanished">הפסקה ארוכה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1552"/>
+        <location filename="../../src/app/pref-window.ui" line="2691"/>
         <source>Message</source>
         <translation>מסר</translation>
     </message>
@@ -781,27 +766,24 @@
         <translation type="vanished">רקע</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
-        <translation>ספירה לאחור</translation>
+        <translation type="vanished">ספירה לאחור</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1619"/>
+        <location filename="../../src/app/pref-window.ui" line="2992"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;תנאי השהיה&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1932"/>
         <source>Long pause threshold</source>
-        <translation>סף השהיה ארוכה</translation>
+        <translation type="vanished">סף השהיה ארוכה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1986"/>
         <source>Short pause threshold</source>
-        <translation>סף השהיה קצרה</translation>
+        <translation type="vanished">סף השהיה קצרה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2280"/>
+        <location filename="../../src/app/pref-window.ui" line="1973"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -811,7 +793,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
 ההפסקה. אם ההפסקה ארוכה מ-2 דקות, המסך י נעול בכל מקרה.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="1978"/>
         <source>Automatic screen lock after break start</source>
         <translation type="unfinished">נעילת מסך אוטומטית לאחר תחילת ההפסקה</translation>
     </message>
@@ -820,12 +802,12 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
         <translation type="obsolete">יש להעניק הרשאת נגישות ו рестארט את האפליקציה כדי להשתמש בנעילת מסך אוטומטית</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2196"/>
+        <location filename="../../src/app/pref-window.ui" line="4049"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;עזרו לנו לתרגם!&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2404"/>
+        <location filename="../../src/app/pref-window.ui" line="4444"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -842,18 +824,16 @@ v%1
 &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="325"/>
-        <location filename="../../src/app/pref-window.ui" line="581"/>
+        <location filename="../../src/app/pref-window.ui" line="421"/>
+        <location filename="../../src/app/pref-window.ui" line="800"/>
         <source>Duration of small breaks (in seconds)</source>
         <extracomment>Tooltip for &quot;Break length&quot; config (small break)</extracomment>
         <translation>משך הזמן של ההפסקות הקצרות (בשניות)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="499"/>
-        <location filename="../../src/app/pref-window.ui" line="755"/>
         <source>Duration of big breaks (in seconds)</source>
         <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
-        <translation>משך הזמן של ההפסקות הארוכות (בשניות)</translation>
+        <translation type="vanished">משך הזמן של ההפסקות הארוכות (בשניות)</translation>
     </message>
     <message>
         <source>Postpone minutes</source>
@@ -884,70 +864,107 @@ v%1
         <translation type="obsolete">מהיר יותר</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2011"/>
-        <location filename="../../src/app/pref-window.ui" line="2056"/>
         <source>Try restart Sane Break if no sound</source>
-        <translation>כדאי לנסות לפתוח את Sane Break מחדש אם אין צליל</translation>
+        <translation type="vanished">כדאי לנסות לפתוח את Sane Break מחדש אם אין צליל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2028"/>
-        <location filename="../../src/app/pref-window.ui" line="2042"/>
-        <location filename="../../src/app/pref-window.ui" line="2104"/>
-        <location filename="../../src/app/pref-window.ui" line="2118"/>
+        <location filename="../../src/app/pref-window.ui" line="3706"/>
+        <location filename="../../src/app/pref-window.ui" line="3762"/>
+        <location filename="../../src/app/pref-window.ui" line="3849"/>
+        <location filename="../../src/app/pref-window.ui" line="3905"/>
         <source>Play</source>
         <translation>ניגון</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="3044"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation>הפעילות של Sane Break תושהה אם הוא יזהה חוסר פעילות למשך מספר הדקות שהוגדר</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1631"/>
+        <location filename="../../src/app/pref-window.ui" line="688"/>
+        <source>Start Focus Mode from the tray menu to use this schedule instead.</source>
+        <translation type="unfinished">הפעל את מצב המיקוד מתפריט המגש כדי להשתמש בלוח הזמנים הזה במקום.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1156"/>
+        <source>Postponing adds extra time to the delayed break. At 100%, the extra time matches your normal break-to-work ratio.</source>
+        <translation type="unfinished">דחייה מוסיפה זמן נוסף להפסקה שנדחתה. ב-100%, הזמן הנוסף תואם את היחס הרגיל שלך בין הפסקות לעבודה.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1755"/>
+        <source>Locks full screen after this much idle time so mouse or keyboard activity won&apos;t shrink and reset the break.</source>
+        <translation type="unfinished">נועל את המסך במלא לאחר פרק זמן זה של חוסר פעילות, כך שפעילות בעכבר או במקלדת לא תקטין ולא תאפס את ההפסקה.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1812"/>
+        <source>How many times you can use &quot;Exit Force Break&quot; during a locked break to return to the prompt.</source>
+        <translation type="unfinished">כמה פעמים ניתן להשתמש ב-&quot;יציאה מההפסקה הנאכפת&quot; במהלך הפסקה נעולה כדי לחזור לתזכורת.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2064"/>
+        <source>Preview how your small and big break windows look. Save your changes first.</source>
+        <translation type="unfinished">צפה מראש כיצד ייראו חלונות ההפסקה הקצרה והארוכה שלך. שמור קודם לכן את השינויים.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3047"/>
         <source>Pause if idle for</source>
         <translation>השהיה לאחר חוסר פעילות למשך</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="3214"/>
+        <source>Enter a program name (e.g. obs, Zoom.app) or path. Use * as a wildcard.</source>
+        <translation type="unfinished">הזן שם תוכנית (למשל obs, Zoom.app) או נתיב. השתמש ב-* כגוקה כללית.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3352"/>
+        <source>Useful when connecting to a projector or TV. Mark your regular monitors as known first.</source>
+        <translation type="unfinished">שימושי בעת חיבור למקרן או לטלוויזיה. סמן תחילה את הצגים הרגילים שלך כידועים.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3393"/>
+        <source>Mark your current monitors as known to enable detection.</source>
+        <translation type="unfinished">סמן את הצגים הנוכחיים שלך כידועים כדי לאפשר זיהוי.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3655"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;הפסקות קצרות&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="340"/>
+        <location filename="../../src/app/pref-window.ui" line="719"/>
+        <location filename="../../src/app/pref-window.ui" line="2271"/>
+        <location filename="../../src/app/pref-window.ui" line="2457"/>
         <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;הפסקות קצרות&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="335"/>
-        <location filename="../../src/app/pref-window.ui" line="436"/>
-        <location filename="../../src/app/pref-window.ui" line="591"/>
-        <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1672"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1970"/>
+        <location filename="../../src/app/pref-window.ui" line="399"/>
+        <location filename="../../src/app/pref-window.ui" line="625"/>
+        <location filename="../../src/app/pref-window.ui" line="778"/>
+        <location filename="../../src/app/pref-window.ui" line="1004"/>
+        <location filename="../../src/app/pref-window.ui" line="3082"/>
+        <location filename="../../src/app/pref-window.ui" line="3550"/>
+        <location filename="../../src/app/pref-window.ui" line="3595"/>
         <source> min</source>
         <translation> דק׳</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="284"/>
-        <location filename="../../src/app/pref-window.ui" line="540"/>
-        <location filename="../../src/app/pref-window.ui" line="913"/>
-        <location filename="../../src/app/pref-window.ui" line="1002"/>
-        <location filename="../../src/app/pref-window.ui" line="1032"/>
-        <location filename="../../src/app/pref-window.ui" line="1062"/>
+        <location filename="../../src/app/pref-window.ui" line="459"/>
+        <location filename="../../src/app/pref-window.ui" line="838"/>
+        <location filename="../../src/app/pref-window.ui" line="1423"/>
+        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="1734"/>
         <source> sec</source>
         <translation> שנ׳</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="328"/>
-        <location filename="../../src/app/pref-window.ui" line="502"/>
-        <location filename="../../src/app/pref-window.ui" line="584"/>
-        <location filename="../../src/app/pref-window.ui" line="758"/>
+        <location filename="../../src/app/pref-window.ui" line="424"/>
+        <location filename="../../src/app/pref-window.ui" line="590"/>
+        <location filename="../../src/app/pref-window.ui" line="803"/>
+        <location filename="../../src/app/pref-window.ui" line="969"/>
         <source>Break length</source>
         <translation>אורך הפסקה</translation>
     </message>
@@ -956,33 +973,32 @@ v%1
         <translation type="obsolete">&lt;strong&gt;טיפ&lt;/strong&gt;: ניתן להשתמש בקבצי צליל מקומיים עם כתובות כמו &lt;code&gt;file:/D:sound.mp3&lt;/code&gt;  (וינדוס) או &lt;code&gt;file:/home/name/sound.mp3&lt;/code&gt; (לינוקס).</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="3798"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;הפסקות ארוכות&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="499"/>
+        <location filename="../../src/app/pref-window.ui" line="878"/>
+        <location filename="../../src/app/pref-window.ui" line="2345"/>
+        <location filename="../../src/app/pref-window.ui" line="2568"/>
         <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;הפסקות ארוכות&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="268"/>
+        <location filename="../../src/app/pref-window.ui" line="312"/>
         <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;לוח זמנים רגיל&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="398"/>
-        <location filename="../../src/app/pref-window.ui" line="654"/>
+        <location filename="../../src/app/pref-window.ui" line="506"/>
+        <location filename="../../src/app/pref-window.ui" line="885"/>
         <source>Enabled</source>
         <translation>מופעל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="410"/>
-        <location filename="../../src/app/pref-window.ui" line="666"/>
+        <location filename="../../src/app/pref-window.ui" line="565"/>
+        <location filename="../../src/app/pref-window.ui" line="944"/>
         <source> breaks</source>
         <translation> הפסקות</translation>
     </message>
@@ -991,179 +1007,150 @@ v%1
         <translation type="obsolete">&lt;h2&gt;לוח זמנים לריכוז&lt;/h2&gt;כאשר תפעיל את מצב הריכוז מהמקלדת, ההפסקות יתנהלו לפי לוח זה במקום. השתמש בו לפסקות קצרות כשאתה צריך לשמור על ריכוז.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="767"/>
+        <location filename="../../src/app/pref-window.ui" line="1054"/>
         <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;דחייה&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="774"/>
         <source>Maximum postpone time as a percentage of your work session (&lt;b&gt;%1&lt;/b&gt; min)</source>
-        <translation type="unfinished">הזמן המרבי להדחה כאחוז ממושב העבודה שלך (&lt;b&gt;%1&lt;/b&gt; דקות)</translation>
+        <translation type="obsolete">הזמן המרבי להדחה כאחוז ממושב העבודה שלך (&lt;b&gt;%1&lt;/b&gt; דקות)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="811"/>
         <source>Postponing breaks adds extra time to your next long break, proportional to how much time you postponed. You can adjust the multiplier for how much extra time is added.</source>
-        <translation type="unfinished">דחיית הפסקות מוסיפה זמן נוסף להפסקה הארוכה הבאה שלך, באופן פרופורציונלי לכמה זמן דחתה. ניתן להתאים את המקדם עבור כמות הזמן הנוספת שהמתווספת.</translation>
+        <translation type="obsolete">דחיית הפסקות מוסיפה זמן נוסף להפסקה הארוכה הבאה שלך, באופן פרופורציונלי לכמה זמן דחתה. ניתן להתאים את המקדם עבור כמות הזמן הנוספת שהמתווספת.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="862"/>
+        <location filename="../../src/app/pref-window.ui" line="1266"/>
         <source>Minimum number of characters required for the reason when entering meeting or focus mode. Set to 0 to make the reason optional.</source>
         <extracomment>Tooltip for minimum reason length</extracomment>
         <translation type="unfinished">מספר התווים המינימלי הנדרש עבור הסיבה בכניסה למצב פגישה או מיקוד. הגדר ל-0 כדי להפוך את הסיבה לאופציונלית.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="865"/>
         <source>Minimum reason length for meeting and focus mode</source>
-        <translation type="unfinished">אורך מינימלי של סיבה למצב פגישה ומיקוד</translation>
+        <translation type="obsolete">אורך מינימלי של סיבה למצב פגישה ומיקוד</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;התנהגות התזכורת&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Sane Break מציג תזכורת קטנה למשך &lt;b&gt;%1&lt;/b&gt; שניות. אם אתה עוצר את הפעילות שלך בזמן זה, או שאתה בוחר להמשיך עד שהטיימר נגמר, הוא עובר למצב מסך מלא. במהלך ההפסקה, Sane Break נעול במצב מסך מלא לאחר &lt;b&gt;%2&lt;/b&gt; שניות של חוסר פעולה. אם אתה מתאפס לפעילות לפני הנעילה, התזכורת מצטמצמת לחלון קטן באופן זמני אך מתרחבת שוב למצב מסך מלא כאשר אתה חוסר פעילות או שהטיימר נגמר.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="957"/>
+        <location filename="../../src/app/pref-window.ui" line="1593"/>
         <source>Show break prompt for</source>
         <translation type="unfinished">הצג תזכורת להפסקה למשך</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1022"/>
+        <location filename="../../src/app/pref-window.ui" line="1468"/>
         <source>Tray icon will start flashing this many seconds before the break. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Flash tray icon before break&quot; config</extracomment>
         <translation type="unfinished">סמל המקלדת יתחיל לבהק מספר שניות זה לפני ההפסקה. הגדר ל-0 כדי להשבית את התכונה.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1025"/>
+        <location filename="../../src/app/pref-window.ui" line="1471"/>
         <source>Flash tray icon before break</source>
         <translation type="unfinished">בהק סמל המקלדת לפני ההפסקה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1052"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
         <source>Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Show heads-up before break&quot; config</extracomment>
         <translation type="unfinished">הצג התראה קטנה מספר שניות זה לפני תחילת ההפסקה. לחץ עליה כדי להתחיל את ההפסקה מוקדם יותר. הגדר ל-0 כדי להשבית.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1055"/>
         <source>Show heads-up before break</source>
-        <translation type="unfinished">הצג התראה לפני הפסקה</translation>
+        <translation type="obsolete">הצג התראה לפני הפסקה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <location filename="../../src/app/pref-window.ui" line="2866"/>
         <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;סמל המגש&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <location filename="../../src/app/pref-window.ui" line="2899"/>
         <source>Tray icon style</source>
         <translation type="unfinished">סגנון סמל המגש</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1143"/>
+        <location filename="../../src/app/pref-window.ui" line="2749"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;תזכורת מבזקת&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1202"/>
         <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;הפסקה במסך מלא&lt;/h3&gt;</translation>
+        <translation type="obsolete">&lt;h3&gt;הפסקה במסך מלא&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1227"/>
         <source>Big break messages:</source>
-        <translation type="unfinished">הודעות הפסקה ארוכה:</translation>
+        <translation type="obsolete">הודעות הפסקה ארוכה:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1237"/>
         <source>Small break messages:</source>
-        <translation type="unfinished">הודעות הפסקה קצרה:</translation>
+        <translation type="obsolete">הודעות הפסקה קצרה:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <location filename="../../src/app/pref-window.ui" line="2220"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;רכיבים להצגה&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;רכיבי ממשק המשתמש להצגה בחלון ההפסקה במסך מלא. שורת ההתקדמות מופיעה גם בתזכורת המבזקת.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1274"/>
-        <location filename="../../src/app/pref-window.ui" line="1374"/>
         <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
-        <translation>&lt;h4&gt;הפסקה קצרה&lt;/h4&gt;</translation>
+        <translation type="vanished">&lt;h4&gt;הפסקה קצרה&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1320"/>
-        <location filename="../../src/app/pref-window.ui" line="1457"/>
         <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
-        <translation>&lt;h4&gt;הפסקה ארוכה&lt;/h4&gt;</translation>
+        <translation type="vanished">&lt;h4&gt;הפסקה ארוכה&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1386"/>
-        <location filename="../../src/app/pref-window.ui" line="1469"/>
+        <location filename="../../src/app/pref-window.ui" line="2469"/>
+        <location filename="../../src/app/pref-window.ui" line="2580"/>
         <source>Background color</source>
         <translation type="unfinished">צבע רקע</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1403"/>
-        <location filename="../../src/app/pref-window.ui" line="1486"/>
+        <location filename="../../src/app/pref-window.ui" line="2489"/>
+        <location filename="../../src/app/pref-window.ui" line="2600"/>
         <source>Prompt flash</source>
         <translation type="unfinished">בהק התזכורת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1424"/>
-        <location filename="../../src/app/pref-window.ui" line="1507"/>
+        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="2624"/>
         <source>Background image</source>
         <translation>תמונה רקע</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1434"/>
-        <location filename="../../src/app/pref-window.ui" line="1517"/>
-        <location filename="../../src/app/pref-window.ui" line="2250"/>
+        <location filename="../../src/app/pref-window.ui" line="2523"/>
+        <location filename="../../src/app/pref-window.ui" line="2634"/>
+        <location filename="../../src/app/pref-window.ui" line="4204"/>
         <source>None</source>
         <translation>ללא</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1448"/>
-        <location filename="../../src/app/pref-window.ui" line="1531"/>
-        <location filename="../../src/app/pref-window.ui" line="2264"/>
+        <location filename="../../src/app/pref-window.ui" line="2537"/>
+        <location filename="../../src/app/pref-window.ui" line="2648"/>
+        <location filename="../../src/app/pref-window.ui" line="4218"/>
         <source>Clear</source>
         <translation>ניקוי</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1540"/>
         <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
-        <translation type="unfinished">&lt;h4&gt;משותף&lt;/h4&gt;</translation>
+        <translation type="obsolete">&lt;h4&gt;משותף&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1595"/>
         <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;כדי לצפות מראש בחלונות ההפסקות, יש לשמור קודם לכן את כל השינויים. התצוגה הראשונית מתחילה בתזכורת מבזקת של שנייה אחת, ולאחר מכן הפסקה במסך מלא של ארבע שניות. ראשית יופיע חלון הפסקה הקטנה, ואחר כך חלון הפסקה הגדולה.&lt;/p&gt;</translation>
+        <translation type="obsolete">&lt;p&gt;כדי לצפות מראש בחלונות ההפסקות, יש לשמור קודם לכן את כל השינויים. התצוגה הראשונית מתחילה בתזכורת מבזקת של שנייה אחת, ולאחר מכן הפסקה במסך מלא של ארבע שניות. ראשית יופיע חלון הפסקה הקטנה, ואחר כך חלון הפסקה הגדולה.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1605"/>
+        <location filename="../../src/app/pref-window.ui" line="2074"/>
         <source>Preview Break Windows</source>
         <translation type="unfinished">תצוגה מקדימה של חלונות ההפסקות</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1690"/>
+        <location filename="../../src/app/pref-window.ui" line="3127"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation type="unfinished">נגני וידאו, מצגות ומשחקים מסוימים מונעים מהמסך להיכנס למצב שינה. כאשר אפשרות זו פעילה, הדבר נחשב כפעילות ולכן ההשהיה עקב חוסר פעילות לא תופעל בזמן שהם רצים; כאשר היא כבויה, רק הקלט הישיר שלך נספר. היעילות משתנה לפי הפלטפורמה: מלא ב-Wayland עם ext-idle-notify; מאמץ מיטבי ב-X11 שם מזוהה רק מניעה המבוססת על XScreenSaverSuspend.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1693"/>
         <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
-        <translation type="unfinished">כשאפליקציה שומרת את המסך ער, ספור זאת כפעילות (למשל השמעת וידאו)</translation>
+        <translation type="obsolete">כשאפליקציה שומרת את המסך ער, ספור זאת כפעילות (למשל השמעת וידאו)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1700"/>
+        <location filename="../../src/app/pref-window.ui" line="3174"/>
         <source>Pause on battery</source>
         <translation>השהיה בעת שימוש בסוללה</translation>
     </message>
@@ -1176,162 +1163,394 @@ v%1
         <translation type="obsolete">(כתוב שם תוכנה אחת לשורה)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="3342"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;צגים חיצוניים&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1820"/>
+        <location filename="../../src/app/pref-window.ui" line="3383"/>
         <source>Pause when unknown monitor is connected</source>
         <translation type="unfinished">השהה כאשר מחובר מוניטור לא מוכר</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1842"/>
+        <location filename="../../src/app/pref-window.ui" line="3421"/>
         <source>Mark currently connected monitors as known</source>
         <translation type="unfinished">סמן את המוניטורים המחוברים כרגע כידועים</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1801"/>
-        <location filename="../../src/app/pref-window.ui" line="1862"/>
+        <location filename="../../src/app/pref-window.ui" line="3310"/>
+        <location filename="../../src/app/pref-window.ui" line="3441"/>
         <source>Remove selected</source>
         <translation type="unfinished">הסר את הנבחר</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <location filename="../../src/app/pref-window.ui" line="3472"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;אפס את לוחות הזמנים לאחר השהייה&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
-  &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
-&lt;/ul&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Sane Break יעדכן את לוחות הזמנים לאחר השהייה:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;אם ההשהייה קצרה, Sane Break יאפס את הזמן להפסקה הבאה.&lt;/li&gt;
-  &lt;li&gt;אם היא ארוכה יותר, Sane Break יאפס את מחזור ההפסקות כולו, וההפסקה הבאה תהיה ההפסקה הקטנה הראשונה במחזור.&lt;/li&gt;
-&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1441"/>
-        <location filename="../../src/app/pref-window.ui" line="1524"/>
-        <location filename="../../src/app/pref-window.ui" line="2035"/>
-        <location filename="../../src/app/pref-window.ui" line="2049"/>
-        <location filename="../../src/app/pref-window.ui" line="2111"/>
-        <location filename="../../src/app/pref-window.ui" line="2125"/>
-        <location filename="../../src/app/pref-window.ui" line="2257"/>
+        <location filename="../../src/app/pref-window.ui" line="2530"/>
+        <location filename="../../src/app/pref-window.ui" line="2641"/>
+        <location filename="../../src/app/pref-window.ui" line="3713"/>
+        <location filename="../../src/app/pref-window.ui" line="3769"/>
+        <location filename="../../src/app/pref-window.ui" line="3856"/>
+        <location filename="../../src/app/pref-window.ui" line="3912"/>
+        <location filename="../../src/app/pref-window.ui" line="4211"/>
         <source>Browse</source>
         <translation>עיון</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="511"/>
+        <location filename="../../src/app/pref-window.ui" line="675"/>
         <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;לוח זמנים לריכוז&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="521"/>
         <source>When you activate Focus Mode from the tray, breaks will follow this schedule instead. Use it for shorter breaks when you need to stay focused.</source>
-        <translation type="unfinished">כאשר תפעיל את מצב הריכוז מהמקלדת, ההפסקות יתנהלו לפי לוח זה במקום. השתמש בו לפסקות קצרות כשאתה צריך לשמור על ריכוז.</translation>
+        <translation type="obsolete">כאשר תפעיל את מצב הריכוז מהמקלדת, ההפסקות יתנהלו לפי לוח זה במקום. השתמש בו לפסקות קצרות כשאתה צריך לשמור על ריכוז.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1725"/>
+        <location filename="../../src/app/pref-window.ui" line="3204"/>
         <source>&lt;h3&gt;Pause on Running Programs&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;השהיה בעת הרצת תוכניות&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1732"/>
-        <source>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</source>
-        <translation type="unfinished">השהה הפסקות כאשר כל תוכנית מתאימה פועלת. הזן שם תוכנית (למשל obs, Zoom.app) או נתיב. השתמש ב-* כמקף מודל.</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1744"/>
+        <location filename="../../src/app/pref-window.ui" line="3250"/>
         <source>Add program or pattern (e.g. obs, obs*.exe)…</source>
         <translation type="unfinished">הוסף תוכנית או דפוס (למשל obs, obs*.exe)…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1751"/>
+        <location filename="../../src/app/pref-window.ui" line="3257"/>
         <source>Add</source>
         <translation type="unfinished">הוסף</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1781"/>
+        <location filename="../../src/app/pref-window.ui" line="3290"/>
         <source>Pick Running…</source>
         <translation type="unfinished">בחר רצים…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2151"/>
+        <location filename="../../src/app/pref-window.ui" line="3927"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation type="unfinished">&lt;strong&gt;טיפ&lt;/strong&gt;: השתמש ב-&lt;i&gt;דפדף&lt;/i&gt; כדי לבחור קובץ צליל מותאם אישית. עותק של הקובץ יישמר כדי שיהיה ניתן לנגן אותו תמיד.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2189"/>
+        <location filename="../../src/app/pref-window.ui" line="4282"/>
         <source>Configuration file</source>
         <translation>קובץ תצורה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2219"/>
+        <location filename="../../src/app/pref-window.ui" line="4334"/>
         <source>Database file</source>
         <translation>קובץ מסד נתונים</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2238"/>
+        <location filename="../../src/app/pref-window.ui" line="4176"/>
         <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
         <translation type="unfinished">פקודה או סקריפט שמופעלים באירועי הפסקה והשהיה (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2241"/>
+        <location filename="../../src/app/pref-window.ui" line="4142"/>
+        <source>Run a script on break and pause events. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;Learn more&lt;/a&gt;</source>
+        <translation type="unfinished">הרץ סקריפט באירועי הפסקה והשהיה. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;למידע נוסף&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4179"/>
         <source>Lifecycle hook script</source>
         <translation type="unfinished">סקריפט הוק למחזור חיים</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2300"/>
+        <location filename="../../src/app/pref-window.ui" line="4102"/>
         <source>Launch Sane Break at start up</source>
         <translation>הפעלת Sane Break בעת עליית המערכת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="587"/>
+        <location filename="../../src/app/pref-window.ui" line="966"/>
+        <source>Duration of big breaks (in minutes)</source>
+        <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
+        <translation type="unfinished">משך הזמן של ההפסקות הארוכות (בדקות)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1082"/>
+        <source>Maximum postpone time as a percentage of your work session (up to &lt;b&gt;%1 min&lt;/b&gt;)</source>
+        <translation type="unfinished">הזמן המרבי לדחייה כאחוז מסבב העבודה שלך (עד &lt;b&gt;%1 דקות&lt;/b&gt;)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1233"/>
+        <source>&lt;h3&gt;Focus &amp;amp; Meeting Modes&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;מצבי מיקוד ופגישה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1269"/>
+        <source>Minimum reason length</source>
+        <translation type="unfinished">אורך מינימלי של סיבה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1285"/>
+        <source>Optional</source>
+        <translation type="unfinished">אופציונלי</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1288"/>
+        <source> chars</source>
+        <translation type="unfinished">תווים</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1348"/>
+        <source>&lt;h3&gt;Before Break&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;לפני ההפסקה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1389"/>
+        <source>Show heads-up banner before break</source>
+        <translation type="unfinished">הצג באנר התראה לפני ההפסקה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1402"/>
+        <source>Shows a small countdown banner at the top of the screen. Click it to start the break early.</source>
+        <translation type="unfinished">מציג באנר ספירה לאחור קטן בחלק העליון של המסך. לחץ עליו כדי להתחיל את ההפסקה מוקדם יותר.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1420"/>
+        <location filename="../../src/app/pref-window.ui" line="1487"/>
+        <location filename="../../src/app/pref-window.ui" line="1830"/>
+        <source>Disabled</source>
+        <translation type="unfinished">מושבת</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1530"/>
+        <source>&lt;h3&gt;Break Prompt &amp;amp; Lock-In&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;תזכורת להפסקה ונעילה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1543"/>
+        <source>When a break starts, a small prompt flashes at the top of your screen and expands to full screen once you stop working.</source>
+        <translation type="unfinished">כאשר מתחילה הפסקה, תזכורת קטנה מבזיקה בחלק העליון של המסך ומתרחבת למסך מלא ברגע שתפסיק לעבוד.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1649"/>
+        <source>If you keep working past this time, Sane Break forces a locked full-screen break.</source>
+        <translation type="unfinished">אם תמשיך לעבוד מעבר לזמן זה, Sane Break יאכוף הפסקה במסך מלא נעול.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1799"/>
+        <source>Max force break exits (per break)</source>
+        <translation type="unfinished">מספר מקסימלי של יציאות מהפסקה מאלצת (להפסקה)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1864"/>
+        <source>&lt;h3&gt;After Break&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;אחרי ההפסקה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1931"/>
+        <source>When off, the break window stays open until you return.</source>
+        <translation type="unfinished">כאשר כבוי, חלון ההפסקה נשאר פתוח עד שתחזור.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1991"/>
+        <source>Locks the screen after this delay if you remain idle, or during the break if the break is longer.</source>
+        <translation type="unfinished">נועל את המסך לאחר עיכוב זה אם תישאר במצב חוסר פעילות, או במהלך ההפסקה אם ההפסקה ארוכה יותר.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2101"/>
+        <source>&lt;h3&gt;Break Messages&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;הודעות הפסקה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2111"/>
+        <source>Enter one message per line. One is chosen at random for each break.</source>
+        <translation type="unfinished">הזן הודעה אחת לכל שורה. הודעה אחת נבחרת באופן אקראי לכל הפסקה.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2150"/>
+        <source>Small break messages</source>
+        <translation type="unfinished">הודעות הפסקה קצרה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2160"/>
+        <source>Big break messages</source>
+        <translation type="unfinished">הודעות הפסקה ארוכה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2230"/>
+        <source>Elements shown in full-screen breaks. The progress bar also appears in the flashing prompt.</source>
+        <translation type="unfinished">רכיבים המוצגים בהפסקות במסך מלא. שורת ההתקדמות מופיעה גם בתזכורת המבזיקה.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2306"/>
+        <location filename="../../src/app/pref-window.ui" line="2380"/>
+        <source>Lock Screen, Pause Media, and Exit Force Break buttons</source>
+        <translation type="unfinished">כפתורי נעילת מסך, השהיית מדיה ויציאה מההפסקה הנאכפת</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2416"/>
+        <source>&lt;h3&gt;Appearance &amp;amp; Colors&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;מראה וצבעים&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2426"/>
+        <source>Click a color swatch to pick a color, or enter a &lt;code&gt;#AARRGGBB&lt;/code&gt; hex value.</source>
+        <translation type="unfinished">לחץ על דוגמת צבע כדי לבחור צבע, או הזן ערך הקסאדצימלי &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2486"/>
+        <location filename="../../src/app/pref-window.ui" line="2597"/>
+        <source>Tint color of the flashing break prompt</source>
+        <translation type="unfinished">צבע הגוון של תזכורת ההפסקה המבזיקה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2679"/>
+        <source>&lt;h4&gt;Shared Text&lt;/h4&gt;</source>
+        <translation type="unfinished">&lt;h4&gt;טקסט משותף&lt;/h4&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2708"/>
+        <source>Countdown</source>
+        <translation type="unfinished">ספירה לאחור</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2823"/>
+        <source>No flashing</source>
+        <translation type="unfinished">ללא הבזקה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3002"/>
+        <source>Breaks also pause automatically when your screen locks or your computer sleeps.</source>
+        <translation type="unfinished">ההפסקות מושהות אוטומטית גם כאשר המסך שלך ננעל או המחשב שלך נכנס למצב שינה.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3130"/>
+        <source>Count screen-awake apps as activity</source>
+        <translation type="unfinished">ספור יישומים המשמרים את המסך ער כפעילות</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3140"/>
+        <source>Keeps breaks running while watching videos or giving presentations.</source>
+        <translation type="unfinished">משאיר את ההפסקות רצות בעת צפייה בסרטונים או מתן מצגות.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3482"/>
+        <source>Pauses shorter than &lt;b&gt;%1 min&lt;/b&gt; resume where you left off. Pauses of &lt;b&gt;%1 min&lt;/b&gt; or more reset the next break, and pauses of &lt;b&gt;%2 min&lt;/b&gt; or more reset the full break cycle.</source>
+        <translation type="unfinished">השהיות קצרות מ-&lt;b&gt;%1 דקות&lt;/b&gt; ממשיכות מאותה נקודה. השהיות של &lt;b&gt;%1 דקות&lt;/b&gt; או יותר מאפסות את ההפסקה הבאה, והשהיות של &lt;b&gt;%2 דקות&lt;/b&gt; או יותר מאפסות את מחזור ההפסקות המלא.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3521"/>
+        <source>Reset next break after</source>
+        <translation type="unfinished">אפס את ההפסקה הבאה לאחר</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3566"/>
+        <source>Reset break cycle after</source>
+        <translation type="unfinished">אפס את מחזור ההפסקות לאחר</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3686"/>
+        <location filename="../../src/app/pref-window.ui" line="3829"/>
+        <source>Played when the break prompt appears. Try restarting Sane Break if no sound plays.</source>
+        <translation type="unfinished">מושמע כאשר מופיעה תזכורת ההפסקה. נסה להפעיל מחדש את Sane Break אם לא נשמע צליל.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3689"/>
+        <location filename="../../src/app/pref-window.ui" line="3832"/>
+        <source>Sound when break starts</source>
+        <translation type="unfinished">צליל בתחילת ההפסקה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3742"/>
+        <location filename="../../src/app/pref-window.ui" line="3885"/>
+        <source>Played when the break finishes. Try restarting Sane Break if no sound plays.</source>
+        <translation type="unfinished">מושמע כאשר ההפסקה מסתיימת. נסה להפעיל מחדש את Sane Break אם לא נשמע צליל.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3745"/>
+        <location filename="../../src/app/pref-window.ui" line="3888"/>
+        <source>Sound when break ends</source>
+        <translation type="unfinished">צליל בסיום ההפסקה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3974"/>
+        <source>&lt;h3&gt;Application&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;יישום&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4132"/>
+        <source>&lt;h3&gt;Automation&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;אוטומציה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4251"/>
+        <source>&lt;h3&gt;Data &amp;amp; Configuration&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;נתונים ותצורה&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4331"/>
+        <source>Local SQLite database storing your break and activity statistics.</source>
+        <translation type="unfinished">מסד נתוני SQLite מקומי המאחסן את הסטטיסטיקות של ההפסקות והפעילות שלך.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4556"/>
         <source>Website &amp;&amp; User Guide</source>
         <translation type="unfinished">אתר האינטרנט ומדריך המשתמש</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2545"/>
+        <location filename="../../src/app/pref-window.ui" line="4591"/>
         <source>Get the Source Code</source>
         <translation type="unfinished">קבל את קוד המקור</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2577"/>
+        <location filename="../../src/app/pref-window.ui" line="4626"/>
         <source>Help Us Translate!</source>
         <translation type="unfinished">עזרו לנו לתרגם!</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2668"/>
+        <location filename="../../src/app/pref-window.ui" line="4758"/>
         <source>Revert to Last Saved</source>
         <translation type="unfinished">שחזר להגדרות האחרונות שנשמרו</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2167"/>
+        <location filename="../../src/app/pref-window.ui" line="4765"/>
+        <source>Reset settings on the current tab to their default values</source>
+        <translation type="unfinished">איפוס ההגדרות בלשונית הנוכחית לערכי ברירת המחדל שלהן</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4768"/>
+        <source>Reset Tab Defaults</source>
+        <translation type="unfinished">איפוס ברירות מחדל של הלשונית</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4025"/>
         <source>Language</source>
         <translation>שפה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2206"/>
+        <location filename="../../src/app/pref-window.ui" line="4062"/>
         <source>Change of language will take effect after app restart.</source>
         <translation>שינוי השפה ייכנס לתוקף לאחר פתיחת היישום מחדש.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2611"/>
+        <location filename="../../src/app/pref-window.ui" line="4299"/>
+        <location filename="../../src/app/pref-window.ui" line="4351"/>
+        <source>Open containing folder</source>
+        <translation type="unfinished">פתח את התיקייה המכילה</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4302"/>
+        <location filename="../../src/app/pref-window.ui" line="4354"/>
+        <source>Open</source>
+        <translation type="unfinished">פתח</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4663"/>
         <source>Third-party Libraries Licenses</source>
         <translation>רישיונות של ספריות צד־שלישי</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2675"/>
         <source>Defaults</source>
-        <translation>ברירות מחדל</translation>
+        <translation type="vanished">ברירות מחדל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2698"/>
+        <location filename="../../src/app/pref-window.ui" line="4791"/>
         <source>Save</source>
         <translation>שמירה</translation>
     </message>
@@ -1339,9 +1558,9 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="571"/>
-        <location filename="../../src/app/pref-window.cpp" line="572"/>
-        <location filename="../../src/app/pref-window.cpp" line="573"/>
+        <location filename="../../src/app/pref-window.cpp" line="320"/>
+        <location filename="../../src/app/pref-window.cpp" line="321"/>
+        <location filename="../../src/app/pref-window.cpp" line="322"/>
         <source>%n min</source>
         <translation>
             <numerusform>דקה</numerusform>
@@ -1349,8 +1568,8 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="143"/>
-        <location filename="../../src/app/pref-window.cpp" line="161"/>
+        <location filename="../../src/app/pref-window.cpp" line="160"/>
+        <location filename="../../src/app/pref-window.cpp" line="168"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>כל דקה</numerusform>
@@ -1358,7 +1577,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="570"/>
+        <location filename="../../src/app/pref-window.cpp" line="319"/>
         <source>%n sec</source>
         <translation>
             <numerusform>שנייה</numerusform>
@@ -1366,82 +1585,91 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="569"/>
+        <location filename="../../src/app/pref-window.cpp" line="318"/>
         <source>Disabled</source>
         <translation>מושבת</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="162"/>
+        <location filename="../../src/app/pref-window.cpp" line="170"/>
+        <source>Big break every %n min of work</source>
+        <translation type="unfinished">
+            <numerusform>הפסקה ארוכה כל דקה של עבודה</numerusform>
+            <numerusform>הפסקה ארוכה כל %n דקות של עבודה</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="273"/>
+        <location filename="../../src/app/pref-window.cpp" line="329"/>
         <source>Color</source>
         <translation type="unfinished">צבעוני</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="275"/>
+        <location filename="../../src/app/pref-window.cpp" line="331"/>
         <source>Monochrome</source>
         <translation type="unfinished">מונוכרום</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="277"/>
+        <location filename="../../src/app/pref-window.cpp" line="333"/>
         <source>Monochrome (Light)</source>
         <translation type="unfinished">מונוכרום (בהיר)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="278"/>
+        <location filename="../../src/app/pref-window.cpp" line="334"/>
         <source>Monochrome (Dark)</source>
         <translation type="unfinished">מונוכרום (כהה)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="579"/>
+        <location filename="../../src/app/pref-window.cpp" line="419"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation type="unfinished">התחל את ההפסקה הבאה לאחר לחיצה אמצעית בסמל במקלדת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="584"/>
+        <location filename="../../src/app/pref-window.cpp" line="424"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation type="unfinished">התחל את ההפסקה הבאה לאחר לחיצה כפולה בסמל במקלדת</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="752"/>
+        <location filename="../../src/app/pref-window.cpp" line="933"/>
         <source>Save</source>
         <translation>שמירה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="753"/>
+        <location filename="../../src/app/pref-window.cpp" line="934"/>
         <source>Discard</source>
         <translation>השלכה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="754"/>
+        <location filename="../../src/app/pref-window.cpp" line="935"/>
         <source>Cancel</source>
         <translation>ביטול</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="792"/>
+        <location filename="../../src/app/pref-window.cpp" line="973"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation type="unfinished">נכשל בשמירת עותק של הקובץ שנבחר.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="800"/>
+        <location filename="../../src/app/pref-window.cpp" line="981"/>
         <source>Select Sound File</source>
         <translation type="unfinished">בחר קובץ צליל</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="801"/>
+        <location filename="../../src/app/pref-window.cpp" line="982"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation type="unfinished">קובצי צליל (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="822"/>
+        <location filename="../../src/app/pref-window.cpp" line="1003"/>
         <source>Select Hook Script</source>
         <translation type="unfinished">בחר סקריפט הוק</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="920"/>
+        <location filename="../../src/app/pref-window.cpp" line="1104"/>
         <source>Not currently running</source>
         <translation type="unfinished">לא פועל כרגע</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <location filename="../../src/app/pref-window.cpp" line="1109"/>
         <source>… and %n more</source>
         <translation type="unfinished">
             <numerusform>… ועוד %n</numerusform>
@@ -1449,14 +1677,14 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="928"/>
+        <location filename="../../src/app/pref-window.cpp" line="1112"/>
         <source>Running:
 %1</source>
         <translation type="unfinished">רצים:
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="791"/>
+        <location filename="../../src/app/pref-window.cpp" line="972"/>
         <source>Error</source>
         <translation>שגיאה</translation>
     </message>
@@ -1465,12 +1693,12 @@ v%1
         <translation type="obsolete">נכשל בשמירת עותק של קובץ הצליל שנבחר.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="811"/>
+        <location filename="../../src/app/pref-window.cpp" line="992"/>
         <source>Select Background Image</source>
         <translation type="unfinished">בחר תמונה לרקע</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="812"/>
+        <location filename="../../src/app/pref-window.cpp" line="993"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation type="unfinished">קבצי תמונה (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
@@ -1479,17 +1707,17 @@ v%1
         <translation type="obsolete">נכשל בשמירת עותק של קובץ התמונה שנבחר.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="549"/>
+        <location filename="../../src/app/pref-window.cpp" line="634"/>
         <source>Setting autostart failed</source>
         <translation>הגדרת ההפעלה האוטומטית נכשלה</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="749"/>
+        <location filename="../../src/app/pref-window.cpp" line="930"/>
         <source>The preferences have been modified.</source>
         <translation>ההעדפות השתנו.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="750"/>
+        <location filename="../../src/app/pref-window.cpp" line="931"/>
         <source>Do you want to save your changes?</source>
         <translation>לשמור את השינויים?</translation>
     </message>

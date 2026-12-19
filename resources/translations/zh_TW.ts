@@ -571,239 +571,219 @@
 <context>
     <name>PrefWindow</name>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="126"/>
+        <location filename="../../src/app/pref-window.ui" line="90"/>
         <source>Pause</source>
         <translation>暫停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="161"/>
+        <location filename="../../src/app/pref-window.ui" line="104"/>
         <source>General</source>
         <translation>通用</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="183"/>
+        <location filename="../../src/app/pref-window.ui" line="151"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2059"/>
-        <location filename="../../src/app/pref-window.ui" line="2097"/>
-        <source>Bell before breaks</source>
-        <translation>休息前提示音</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2014"/>
-        <location filename="../../src/app/pref-window.ui" line="2139"/>
-        <source>Bell after breaks</source>
-        <translation>休息後提示音</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="954"/>
+        <location filename="../../src/app/pref-window.ui" line="1590"/>
         <source>Time in seconds before forcing break after work reminder appears.</source>
         <extracomment>Tooltip for &quot;Flash break prompt for&quot; config</extracomment>
         <translation>休息提醒彈出後允許繼續工作的時長（秒），超時則強制休息。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="75"/>
+        <location filename="../../src/app/pref-window.ui" line="66"/>
         <source>Schedule</source>
         <translation>休息計劃</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="94"/>
+        <location filename="../../src/app/pref-window.ui" line="76"/>
         <source>Reminder</source>
         <translation>提示窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="142"/>
+        <location filename="../../src/app/pref-window.ui" line="97"/>
         <source>Sound</source>
         <translation>聲音</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="379"/>
-        <location filename="../../src/app/pref-window.ui" line="635"/>
+        <location filename="../../src/app/pref-window.ui" line="361"/>
+        <location filename="../../src/app/pref-window.ui" line="740"/>
         <source>Length of work time between breaks</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (small break)</extracomment>
         <translation>兩次休息之間的工作時間</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="382"/>
-        <location filename="../../src/app/pref-window.ui" line="429"/>
-        <location filename="../../src/app/pref-window.ui" line="638"/>
-        <location filename="../../src/app/pref-window.ui" line="685"/>
+        <location filename="../../src/app/pref-window.ui" line="364"/>
+        <location filename="../../src/app/pref-window.ui" line="533"/>
+        <location filename="../../src/app/pref-window.ui" line="743"/>
+        <location filename="../../src/app/pref-window.ui" line="912"/>
         <source>Break every</source>
         <translation>休息提示間隔</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="426"/>
-        <location filename="../../src/app/pref-window.ui" line="682"/>
+        <location filename="../../src/app/pref-window.ui" line="530"/>
+        <location filename="../../src/app/pref-window.ui" line="909"/>
         <source>Every so many breaks will be a big break</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (big break)</extracomment>
         <translation>每這麼多次休息開始大休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="511"/>
+        <location filename="../../src/app/pref-window.ui" line="587"/>
+        <location filename="../../src/app/pref-window.ui" line="966"/>
+        <source>Duration of big breaks (in minutes)</source>
+        <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
+        <translation>大休息持續多少分鐘（單位：分鐘）</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="675"/>
         <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;專注休息計劃&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="521"/>
-        <source>When you activate Focus Mode from the tray, breaks will follow this schedule instead. Use it for shorter breaks when you need to stay focused.</source>
-        <translation>在托盤中啟用專注模式將按此計劃進行休息。您可以用它來減少休息時長以保持專注。</translation>
+        <location filename="../../src/app/pref-window.ui" line="688"/>
+        <source>Start Focus Mode from the tray menu to use this schedule instead.</source>
+        <translation>從托盤菜單啟動專注模式以使用此計劃。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="964"/>
+        <location filename="../../src/app/pref-window.ui" line="1156"/>
+        <source>Postponing adds extra time to the delayed break. At 100%, the extra time matches your normal break-to-work ratio.</source>
+        <translation>推遲休息會增加延遲後的休息時間。設為 100% 時，增加的時間與正常的休息與工作比例相匹配。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1699"/>
         <source>After idle for that long during break, Sane Break will keep full screen and there&apos;s no way back.</source>
         <extracomment>Tooltip for &quot;Confirm break after&quot; config</extracomment>
         <translation>休息提示開始後，在給定時間內持續處於空閒狀態，則將自動進入強制休息狀態，不會因為用戶輸入而重新計時。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="967"/>
+        <location filename="../../src/app/pref-window.ui" line="1702"/>
         <source>Confirm break after</source>
         <translation>確認休息時間</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1098"/>
+        <location filename="../../src/app/pref-window.ui" line="1755"/>
+        <source>Locks full screen after this much idle time so mouse or keyboard activity won&apos;t shrink and reset the break.</source>
+        <translation>空閒達到此時間後鎖定全屏，防止鼠標或鍵盤活動縮小窗口並重置休息。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1812"/>
+        <source>How many times you can use &quot;Exit Force Break&quot; during a locked break to return to the prompt.</source>
+        <translation>在強制休息期間，您可以使用“退出強制休息”返回提示窗口的次數。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1892"/>
         <source>Close windows right after small break ends</source>
         <translation>小休息結束後立即關閉窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1105"/>
+        <location filename="../../src/app/pref-window.ui" line="1921"/>
         <source>Close windows right after big break ends</source>
         <translation>大休息結束後立即關閉窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1158"/>
+        <location filename="../../src/app/pref-window.ui" line="2064"/>
+        <source>Preview how your small and big break windows look. Save your changes first.</source>
+        <translation>預覽小休息和大休息窗口的外觀。請先保存更改。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2791"/>
         <source>Flash speed</source>
         <translation>閃爍速度</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1220"/>
-        <location filename="../../src/app/pref-window.ui" line="1253"/>
+        <location filename="../../src/app/pref-window.ui" line="2176"/>
+        <location filename="../../src/app/pref-window.ui" line="2189"/>
         <source>(One line per message)</source>
         <translation>（每行一條提示文本）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1082"/>
-        <source>Max number of force break exits</source>
-        <translation>退出強制休息次數上限</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="110"/>
+        <location filename="../../src/app/pref-window.ui" line="83"/>
         <source>Interface</source>
         <translation>界面</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1089"/>
+        <location filename="../../src/app/pref-window.ui" line="1833"/>
         <source> times</source>
         <translation> 次</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1290"/>
-        <location filename="../../src/app/pref-window.ui" line="1336"/>
+        <location filename="../../src/app/pref-window.ui" line="2299"/>
+        <location filename="../../src/app/pref-window.ui" line="2373"/>
         <source>Time when break ends</source>
         <translation>休息結束時間</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1311"/>
-        <location filename="../../src/app/pref-window.ui" line="1357"/>
+        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="2359"/>
         <source>Countdown timer</source>
         <translation>倒計時</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1283"/>
-        <location filename="../../src/app/pref-window.ui" line="1329"/>
+        <location filename="../../src/app/pref-window.ui" line="2278"/>
+        <location filename="../../src/app/pref-window.ui" line="2352"/>
         <source>Progress bar</source>
         <translation>進度條</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1297"/>
-        <location filename="../../src/app/pref-window.ui" line="1343"/>
+        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2366"/>
         <source>Clock</source>
         <translation>時鐘</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1304"/>
-        <location filename="../../src/app/pref-window.ui" line="1350"/>
+        <location filename="../../src/app/pref-window.ui" line="2309"/>
+        <location filename="../../src/app/pref-window.ui" line="2383"/>
         <source>Buttons</source>
         <translation>按鈕</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
-        <translation>&lt;h3&gt;顏色主題&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation>所有顏色的格式均為 &lt;code&gt;#AARRGGBB&lt;/code&gt;。</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1552"/>
+        <location filename="../../src/app/pref-window.ui" line="2691"/>
         <source>Message</source>
         <translation>提示文本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1569"/>
-        <source>Count down</source>
-        <translation>倒計時</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1619"/>
+        <location filename="../../src/app/pref-window.ui" line="2992"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;暫停條件&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1725"/>
+        <location filename="../../src/app/pref-window.ui" line="3204"/>
         <source>&lt;h3&gt;Pause on Running Programs&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;運行程序時暫停&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1732"/>
-        <source>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</source>
-        <translation>當任何匹配的程序運行時暫停休息。輸入程序名稱（例如 obs、Zoom.app）或路徑。使用 * 作為通配符。</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1744"/>
+        <location filename="../../src/app/pref-window.ui" line="3250"/>
         <source>Add program or pattern (e.g. obs, obs*.exe)…</source>
         <translation>添加程序或模式（例如 obs、obs*.exe）…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1751"/>
+        <location filename="../../src/app/pref-window.ui" line="3257"/>
         <source>Add</source>
         <translation>添加</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1781"/>
+        <location filename="../../src/app/pref-window.ui" line="3290"/>
         <source>Pick Running…</source>
         <translation>選擇運行中的程序…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1932"/>
-        <source>Long pause threshold</source>
-        <translation>長時間暫停閾值</translation>
+        <location filename="../../src/app/pref-window.ui" line="3352"/>
+        <source>Useful when connecting to a projector or TV. Mark your regular monitors as known first.</source>
+        <translation>連接投影儀或電視時很有用。請先將常規顯示器標記為已知。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1986"/>
-        <source>Short pause threshold</source>
-        <translation>短時間暫停閾值</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2151"/>
-        <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
-        <translation>&lt;strong&gt;提示&lt;/strong&gt;: 使用 &lt;i&gt;瀏覽&lt;/i&gt; 來選取自定義的聲音文件。文件會被複制一份以保證可以被播放。</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2238"/>
+        <location filename="../../src/app/pref-window.ui" line="4176"/>
         <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
         <translation>在休息和暫停事件（break-customize、break-start、break-prompt、break-fullscreen、break-end、pause-start、pause-end）時執行的命令或腳本。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2241"/>
+        <location filename="../../src/app/pref-window.ui" line="4179"/>
         <source>Lifecycle hook script</source>
         <translation>生命週期鉤子腳本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2280"/>
+        <location filename="../../src/app/pref-window.ui" line="1973"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -813,17 +793,44 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
 定。如果休息持續超過 2 分鐘，則屏幕必然會自動鎖定。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="1978"/>
         <source>Automatic screen lock after break start</source>
         <translation>休息開始一段時間後自動鎖屏</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2196"/>
+        <location filename="../../src/app/pref-window.ui" line="3214"/>
+        <source>Enter a program name (e.g. obs, Zoom.app) or path. Use * as a wildcard.</source>
+        <translation>輸入程序名稱（例如 obs、Zoom.app）或路徑。使用 * 作為通配符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3393"/>
+        <source>Mark your current monitors as known to enable detection.</source>
+        <translation>將當前連接的顯示器標記為已知以啟用檢測。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4049"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;幫我們翻譯！&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2404"/>
+        <location filename="../../src/app/pref-window.ui" line="4142"/>
+        <source>Run a script on break and pause events. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;Learn more&lt;/a&gt;</source>
+        <translation>在休息和暫停事件時運行腳本。&lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;瞭解更多&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4299"/>
+        <location filename="../../src/app/pref-window.ui" line="4351"/>
+        <source>Open containing folder</source>
+        <translation>打開所在文件夾</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4302"/>
+        <location filename="../../src/app/pref-window.ui" line="4354"/>
+        <source>Open</source>
+        <translation>打開</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4444"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -840,402 +847,525 @@ v%1
 &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="325"/>
-        <location filename="../../src/app/pref-window.ui" line="581"/>
+        <location filename="../../src/app/pref-window.ui" line="421"/>
+        <location filename="../../src/app/pref-window.ui" line="800"/>
         <source>Duration of small breaks (in seconds)</source>
         <extracomment>Tooltip for &quot;Break length&quot; config (small break)</extracomment>
         <translation>小休息持續多少秒</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="499"/>
-        <location filename="../../src/app/pref-window.ui" line="755"/>
-        <source>Duration of big breaks (in seconds)</source>
-        <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
-        <translation>大休息持續多少秒</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2011"/>
-        <location filename="../../src/app/pref-window.ui" line="2056"/>
-        <source>Try restart Sane Break if no sound</source>
-        <translation>如果沒有聲音，請嘗試重啟 Sane Break</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2028"/>
-        <location filename="../../src/app/pref-window.ui" line="2042"/>
-        <location filename="../../src/app/pref-window.ui" line="2104"/>
-        <location filename="../../src/app/pref-window.ui" line="2118"/>
+        <location filename="../../src/app/pref-window.ui" line="3706"/>
+        <location filename="../../src/app/pref-window.ui" line="3762"/>
+        <location filename="../../src/app/pref-window.ui" line="3849"/>
+        <location filename="../../src/app/pref-window.ui" line="3905"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="3044"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation>在這麼多時間內沒有活動，Sane Break 將暫停計時</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1631"/>
+        <location filename="../../src/app/pref-window.ui" line="3047"/>
         <source>Pause if idle for</source>
         <translation>空閒一段時間後暫停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="3655"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;小休息&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="340"/>
+        <location filename="../../src/app/pref-window.ui" line="719"/>
+        <location filename="../../src/app/pref-window.ui" line="2271"/>
+        <location filename="../../src/app/pref-window.ui" line="2457"/>
         <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;小休息&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="335"/>
-        <location filename="../../src/app/pref-window.ui" line="436"/>
-        <location filename="../../src/app/pref-window.ui" line="591"/>
-        <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1672"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1970"/>
+        <location filename="../../src/app/pref-window.ui" line="399"/>
+        <location filename="../../src/app/pref-window.ui" line="625"/>
+        <location filename="../../src/app/pref-window.ui" line="778"/>
+        <location filename="../../src/app/pref-window.ui" line="1004"/>
+        <location filename="../../src/app/pref-window.ui" line="3082"/>
+        <location filename="../../src/app/pref-window.ui" line="3550"/>
+        <location filename="../../src/app/pref-window.ui" line="3595"/>
         <source> min</source>
         <translation> 分鐘</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="284"/>
-        <location filename="../../src/app/pref-window.ui" line="540"/>
-        <location filename="../../src/app/pref-window.ui" line="913"/>
-        <location filename="../../src/app/pref-window.ui" line="1002"/>
-        <location filename="../../src/app/pref-window.ui" line="1032"/>
-        <location filename="../../src/app/pref-window.ui" line="1062"/>
+        <location filename="../../src/app/pref-window.ui" line="459"/>
+        <location filename="../../src/app/pref-window.ui" line="838"/>
+        <location filename="../../src/app/pref-window.ui" line="1423"/>
+        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="1734"/>
         <source> sec</source>
         <translation> 秒鐘</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="328"/>
-        <location filename="../../src/app/pref-window.ui" line="502"/>
-        <location filename="../../src/app/pref-window.ui" line="584"/>
-        <location filename="../../src/app/pref-window.ui" line="758"/>
+        <location filename="../../src/app/pref-window.ui" line="424"/>
+        <location filename="../../src/app/pref-window.ui" line="590"/>
+        <location filename="../../src/app/pref-window.ui" line="803"/>
+        <location filename="../../src/app/pref-window.ui" line="969"/>
         <source>Break length</source>
         <translation>休息時長</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="3798"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;大休息&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="499"/>
+        <location filename="../../src/app/pref-window.ui" line="878"/>
+        <location filename="../../src/app/pref-window.ui" line="2345"/>
+        <location filename="../../src/app/pref-window.ui" line="2568"/>
         <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
         <translation>&lt;h4&gt;大休息&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="268"/>
+        <location filename="../../src/app/pref-window.ui" line="312"/>
         <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;正常休息計劃&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="398"/>
-        <location filename="../../src/app/pref-window.ui" line="654"/>
+        <location filename="../../src/app/pref-window.ui" line="506"/>
+        <location filename="../../src/app/pref-window.ui" line="885"/>
         <source>Enabled</source>
         <translation>啟用</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="410"/>
-        <location filename="../../src/app/pref-window.ui" line="666"/>
+        <location filename="../../src/app/pref-window.ui" line="565"/>
+        <location filename="../../src/app/pref-window.ui" line="944"/>
         <source> breaks</source>
         <translation> 次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="767"/>
+        <location filename="../../src/app/pref-window.ui" line="1054"/>
         <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;推遲&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="774"/>
-        <source>Maximum postpone time as a percentage of your work session (&lt;b&gt;%1&lt;/b&gt; min)</source>
-        <translation>最大延遲時間佔工作時段的百分比（&lt;b&gt;%1&lt;/b&gt; 分鐘）</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="811"/>
-        <source>Postponing breaks adds extra time to your next long break, proportional to how much time you postponed. You can adjust the multiplier for how much extra time is added.</source>
-        <translation>推遲休息時間會為下次長休息增加額外時長，該時長與推遲的時長成正比。您可以調整係數數來控制額外增加的時長。</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="862"/>
+        <location filename="../../src/app/pref-window.ui" line="1266"/>
         <source>Minimum number of characters required for the reason when entering meeting or focus mode. Set to 0 to make the reason optional.</source>
         <extracomment>Tooltip for minimum reason length</extracomment>
         <translation>進入會議或專注模式時，原因所需的最小字符數。設為 0 則原因變為可選。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="865"/>
-        <source>Minimum reason length for meeting and focus mode</source>
-        <translation>會議和專注模式的最小原因長度</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
-        <translation>&lt;h3&gt;提醒行為&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sane Break 會顯示一個持續 &lt;b&gt;%1&lt;/b&gt; 秒的小型提示窗。若您在此期間停止活動，或選擇繼續超過這個時間，界面將轉換至全屏模式。休息期間，若持續 &lt;b&gt;%2&lt;/b&gt; 秒無操作，Sane Break 會鎖定全屏狀態。若在鎖定前恢復活動，提示窗會暫時縮成小窗口，但當再次無操作或到時間後，界面將重新轉換至全屏。&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="957"/>
+        <location filename="../../src/app/pref-window.ui" line="1593"/>
         <source>Show break prompt for</source>
         <translation>提示窗口顯示時間</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1022"/>
+        <location filename="../../src/app/pref-window.ui" line="1468"/>
         <source>Tray icon will start flashing this many seconds before the break. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Flash tray icon before break&quot; config</extracomment>
         <translation>閃爍托盤圖標會在休息開始前幾秒鐘開始閃爍。設為 0 以禁用。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1025"/>
+        <location filename="../../src/app/pref-window.ui" line="1471"/>
         <source>Flash tray icon before break</source>
         <translation>休息開始前閃爍托盤圖標</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1052"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
         <source>Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Show heads-up before break&quot; config</extracomment>
         <translation>在休息開始前這麼多秒顯示一個小通知。點擊可提前開始休息。設為 0 以禁用。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1055"/>
-        <source>Show heads-up before break</source>
-        <translation>休息前顯示懸浮通知</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <location filename="../../src/app/pref-window.ui" line="2866"/>
         <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;托盤圖標&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <location filename="../../src/app/pref-window.ui" line="2899"/>
         <source>Tray icon style</source>
         <translation>托盤圖標樣式</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1143"/>
+        <location filename="../../src/app/pref-window.ui" line="2749"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;閃爍提示&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1202"/>
-        <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
-        <translation>&lt;h3&gt;全屏休息&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1227"/>
-        <source>Big break messages:</source>
-        <translation>大休息提示文本：</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1237"/>
-        <source>Small break messages:</source>
-        <translation>小休息提示文本：</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <location filename="../../src/app/pref-window.ui" line="2220"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;顯示組件&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;在全屏休息窗口中顯示的界面組件。進度條也會出現在閃爍提示中。&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1274"/>
-        <location filename="../../src/app/pref-window.ui" line="1374"/>
-        <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
-        <translation>&lt;h4&gt;小休息&lt;/h4&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1320"/>
-        <location filename="../../src/app/pref-window.ui" line="1457"/>
-        <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
-        <translation>&lt;h4&gt;大休息&lt;/h4&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1386"/>
-        <location filename="../../src/app/pref-window.ui" line="1469"/>
+        <location filename="../../src/app/pref-window.ui" line="2469"/>
+        <location filename="../../src/app/pref-window.ui" line="2580"/>
         <source>Background color</source>
         <translation>背景顏色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1403"/>
-        <location filename="../../src/app/pref-window.ui" line="1486"/>
+        <location filename="../../src/app/pref-window.ui" line="2489"/>
+        <location filename="../../src/app/pref-window.ui" line="2600"/>
         <source>Prompt flash</source>
         <translation>提示閃爍</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1424"/>
-        <location filename="../../src/app/pref-window.ui" line="1507"/>
+        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="2624"/>
         <source>Background image</source>
         <translation>背景圖片</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1434"/>
-        <location filename="../../src/app/pref-window.ui" line="1517"/>
-        <location filename="../../src/app/pref-window.ui" line="2250"/>
+        <location filename="../../src/app/pref-window.ui" line="2523"/>
+        <location filename="../../src/app/pref-window.ui" line="2634"/>
+        <location filename="../../src/app/pref-window.ui" line="4204"/>
         <source>None</source>
         <translation>無</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1448"/>
-        <location filename="../../src/app/pref-window.ui" line="1531"/>
-        <location filename="../../src/app/pref-window.ui" line="2264"/>
+        <location filename="../../src/app/pref-window.ui" line="2537"/>
+        <location filename="../../src/app/pref-window.ui" line="2648"/>
+        <location filename="../../src/app/pref-window.ui" line="4218"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1540"/>
-        <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
-        <translation>&lt;h4&gt;通用&lt;/h4&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1595"/>
-        <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;預覽休息窗口前，請先保存所有設置。預覽時，會先顯示2秒提示小窗，隨後進入4秒全屏窗口。先顯示小休息窗口，再顯示大休息窗口。&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1605"/>
+        <location filename="../../src/app/pref-window.ui" line="2074"/>
         <source>Preview Break Windows</source>
         <translation>預覽休息窗口</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1690"/>
+        <location filename="../../src/app/pref-window.ui" line="3127"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation>視頻播放器、演示文稿和某些遊戲會阻止屏幕休眠。啟用時，這些情況會被視為活動，因此在它們運行時不會觸發空閒暫停；禁用時，僅將您的實際輸入視為活動。效果因平臺而異：在支持 ext-idle-notify 的 Wayland 上效果完整；在 X11 上盡力而為，僅能檢測基於 XScreenSaverSuspend 的抑制。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1693"/>
-        <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
-        <translation>當應用保持屏幕喚醒時，將其視為活動（例如視頻播放）</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1700"/>
+        <location filename="../../src/app/pref-window.ui" line="3174"/>
         <source>Pause on battery</source>
         <translation>電池供電時暫停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="3342"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;外接顯示器&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1820"/>
+        <location filename="../../src/app/pref-window.ui" line="3383"/>
         <source>Pause when unknown monitor is connected</source>
         <translation>在連接未知顯示器時暫停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1842"/>
+        <location filename="../../src/app/pref-window.ui" line="3421"/>
         <source>Mark currently connected monitors as known</source>
         <translation>將當前連接的顯示器標記為已知</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1801"/>
-        <location filename="../../src/app/pref-window.ui" line="1862"/>
+        <location filename="../../src/app/pref-window.ui" line="3310"/>
+        <location filename="../../src/app/pref-window.ui" line="3441"/>
         <source>Remove selected</source>
         <translation>刪除選中</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <location filename="../../src/app/pref-window.ui" line="3472"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;暫停後重置計時&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
-  &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
-&lt;/ul&gt;</source>
-        <translation>&lt;p&gt;Sane Break 會在暫停後調整計時：&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;短時間暫停後，Sane Break 會重置到下一次休息的時間&lt;/li&gt;
-  &lt;li&gt;長時間暫停後，Sane Break 會重置整個休息循環，下一次休息是循環中的第一個小休息&lt;/li&gt;
-&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1441"/>
-        <location filename="../../src/app/pref-window.ui" line="1524"/>
-        <location filename="../../src/app/pref-window.ui" line="2035"/>
-        <location filename="../../src/app/pref-window.ui" line="2049"/>
-        <location filename="../../src/app/pref-window.ui" line="2111"/>
-        <location filename="../../src/app/pref-window.ui" line="2125"/>
-        <location filename="../../src/app/pref-window.ui" line="2257"/>
+        <location filename="../../src/app/pref-window.ui" line="2530"/>
+        <location filename="../../src/app/pref-window.ui" line="2641"/>
+        <location filename="../../src/app/pref-window.ui" line="3713"/>
+        <location filename="../../src/app/pref-window.ui" line="3769"/>
+        <location filename="../../src/app/pref-window.ui" line="3856"/>
+        <location filename="../../src/app/pref-window.ui" line="3912"/>
+        <location filename="../../src/app/pref-window.ui" line="4211"/>
         <source>Browse</source>
         <translation>瀏覽</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2189"/>
+        <location filename="../../src/app/pref-window.ui" line="4282"/>
         <source>Configuration file</source>
         <translation>配置文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2219"/>
+        <location filename="../../src/app/pref-window.ui" line="4334"/>
         <source>Database file</source>
         <translation>數據庫文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2300"/>
+        <location filename="../../src/app/pref-window.ui" line="4102"/>
         <source>Launch Sane Break at start up</source>
         <translation>開機自動啟動 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="1082"/>
+        <source>Maximum postpone time as a percentage of your work session (up to &lt;b&gt;%1 min&lt;/b&gt;)</source>
+        <translation>最大推遲時長佔工作時長的百分比（最多 &lt;b&gt;%1 分鐘&lt;/b&gt;）</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1233"/>
+        <source>&lt;h3&gt;Focus &amp;amp; Meeting Modes&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;專注與會議模式&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1269"/>
+        <source>Minimum reason length</source>
+        <translation>最小原因長度</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1285"/>
+        <source>Optional</source>
+        <translation>可選</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1288"/>
+        <source> chars</source>
+        <translation> 字符</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1348"/>
+        <source>&lt;h3&gt;Before Break&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;休息前&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1389"/>
+        <source>Show heads-up banner before break</source>
+        <translation>休息前顯示橫幅通知</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1402"/>
+        <source>Shows a small countdown banner at the top of the screen. Click it to start the break early.</source>
+        <translation>在屏幕頂部顯示一個小倒計時橫幅。點擊可提前開始休息。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1420"/>
+        <location filename="../../src/app/pref-window.ui" line="1487"/>
+        <location filename="../../src/app/pref-window.ui" line="1830"/>
+        <source>Disabled</source>
+        <translation>禁用</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1530"/>
+        <source>&lt;h3&gt;Break Prompt &amp;amp; Lock-In&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;休息提示與鎖定&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1543"/>
+        <source>When a break starts, a small prompt flashes at the top of your screen and expands to full screen once you stop working.</source>
+        <translation>休息開始時，屏幕頂部會閃爍一個小提示，一旦您停止工作，它將擴展為全屏。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1649"/>
+        <source>If you keep working past this time, Sane Break forces a locked full-screen break.</source>
+        <translation>如果您繼續工作超過此時間，Sane Break 將強制進入鎖定的全屏休息。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1799"/>
+        <source>Max force break exits (per break)</source>
+        <translation>最大強制休息退出次數（每次休息）</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1864"/>
+        <source>&lt;h3&gt;After Break&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;休息後&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1931"/>
+        <source>When off, the break window stays open until you return.</source>
+        <translation>關閉時，休息窗口將保持打開狀態直到您返回。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1991"/>
+        <source>Locks the screen after this delay if you remain idle, or during the break if the break is longer.</source>
+        <translation>如果在此延遲後仍保持空閒，則鎖定屏幕；或者如果休息時間更長，則在休息期間鎖定。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2101"/>
+        <source>&lt;h3&gt;Break Messages&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;休息消息&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2111"/>
+        <source>Enter one message per line. One is chosen at random for each break.</source>
+        <translation>每行輸入一條消息。每次休息隨機選擇一條。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2150"/>
+        <source>Small break messages</source>
+        <translation>小休息消息</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2160"/>
+        <source>Big break messages</source>
+        <translation>大休息消息</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2230"/>
+        <source>Elements shown in full-screen breaks. The progress bar also appears in the flashing prompt.</source>
+        <translation>在全屏休息中顯示的組件。進度條也會出現在閃爍提示中。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2306"/>
+        <location filename="../../src/app/pref-window.ui" line="2380"/>
+        <source>Lock Screen, Pause Media, and Exit Force Break buttons</source>
+        <translation>鎖屏、暫停媒體播放和退出強制休息按鈕</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2416"/>
+        <source>&lt;h3&gt;Appearance &amp;amp; Colors&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;外觀與顏色&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2426"/>
+        <source>Click a color swatch to pick a color, or enter a &lt;code&gt;#AARRGGBB&lt;/code&gt; hex value.</source>
+        <translation>點擊色塊選取顏色，或輸入 &lt;code&gt;#AARRGGBB&lt;/code&gt; 十六進制值。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2486"/>
+        <location filename="../../src/app/pref-window.ui" line="2597"/>
+        <source>Tint color of the flashing break prompt</source>
+        <translation>閃爍休息提示的色調顏色</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2679"/>
+        <source>&lt;h4&gt;Shared Text&lt;/h4&gt;</source>
+        <translation>&lt;h4&gt;共享文本&lt;/h4&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2708"/>
+        <source>Countdown</source>
+        <translation>倒計時</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2823"/>
+        <source>No flashing</source>
+        <translation>無閃爍</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3002"/>
+        <source>Breaks also pause automatically when your screen locks or your computer sleeps.</source>
+        <translation>當屏幕鎖定或計算機睡眠時，休息也會自動暫停。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3130"/>
+        <source>Count screen-awake apps as activity</source>
+        <translation>將阻止屏幕休眠的應用計為活動</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3140"/>
+        <source>Keeps breaks running while watching videos or giving presentations.</source>
+        <translation>在觀看視頻或進行演示時保持休息計時運行。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3482"/>
+        <source>Pauses shorter than &lt;b&gt;%1 min&lt;/b&gt; resume where you left off. Pauses of &lt;b&gt;%1 min&lt;/b&gt; or more reset the next break, and pauses of &lt;b&gt;%2 min&lt;/b&gt; or more reset the full break cycle.</source>
+        <translation>短於 &lt;b&gt;%1 分鐘&lt;/b&gt; 的暫停將從中斷處恢復。大於等於 &lt;b&gt;%1 分鐘&lt;/b&gt; 的暫停將重置下一次休息，大於等於 &lt;b&gt;%2 分鐘&lt;/b&gt; 的暫停將重置整個休息週期。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3521"/>
+        <source>Reset next break after</source>
+        <translation>重置下次休息的時間閾值</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3566"/>
+        <source>Reset break cycle after</source>
+        <translation>重置休息週期的時間閾值</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3686"/>
+        <location filename="../../src/app/pref-window.ui" line="3829"/>
+        <source>Played when the break prompt appears. Try restarting Sane Break if no sound plays.</source>
+        <translation>休息提示出現時播放。如果沒有聲音，請嘗試重啟 Sane Break。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3689"/>
+        <location filename="../../src/app/pref-window.ui" line="3832"/>
+        <source>Sound when break starts</source>
+        <translation>休息開始時的聲音</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3742"/>
+        <location filename="../../src/app/pref-window.ui" line="3885"/>
+        <source>Played when the break finishes. Try restarting Sane Break if no sound plays.</source>
+        <translation>休息結束時播放。如果沒有聲音，請嘗試重啟 Sane Break。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3745"/>
+        <location filename="../../src/app/pref-window.ui" line="3888"/>
+        <source>Sound when break ends</source>
+        <translation>休息結束時的聲音</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3927"/>
+        <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
+        <translation>&lt;strong&gt;提示&lt;/strong&gt;：使用&lt;i&gt;瀏覽&lt;/i&gt;選擇自定義聲音文件。該文件的副本將被保存以確保始終可以播放。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3974"/>
+        <source>&lt;h3&gt;Application&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;應用&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4062"/>
+        <source>Change of language will take effect after app restart.</source>
+        <translation>語言更改將在應用重啟後生效。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4132"/>
+        <source>&lt;h3&gt;Automation&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;自動化&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4251"/>
+        <source>&lt;h3&gt;Data &amp;amp; Configuration&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;數據與配置&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4331"/>
+        <source>Local SQLite database storing your break and activity statistics.</source>
+        <translation>存儲您的休息和活動統計信息的本地 SQLite 數據庫。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4556"/>
         <source>Website &amp;&amp; User Guide</source>
         <translation>網站和用戶指南</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2545"/>
+        <location filename="../../src/app/pref-window.ui" line="4591"/>
         <source>Get the Source Code</source>
         <translation>獲取源代碼</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2577"/>
+        <location filename="../../src/app/pref-window.ui" line="4626"/>
         <source>Help Us Translate!</source>
         <translation>幫助我們翻譯！</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2668"/>
+        <location filename="../../src/app/pref-window.ui" line="4758"/>
         <source>Revert to Last Saved</source>
         <translation>恢復上次設置</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2167"/>
+        <location filename="../../src/app/pref-window.ui" line="4765"/>
+        <source>Reset settings on the current tab to their default values</source>
+        <translation>將當前選項卡的設置重置為默認值</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4768"/>
+        <source>Reset Tab Defaults</source>
+        <translation>重置選項卡默認值</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4025"/>
         <source>Language</source>
         <translation>語言</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2206"/>
-        <source>Change of language will take effect after app restart.</source>
-        <translation>改變語言將在重啟應用後生效。</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2611"/>
+        <location filename="../../src/app/pref-window.ui" line="4663"/>
         <source>Third-party Libraries Licenses</source>
         <translation>第三方庫許可</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2675"/>
-        <source>Defaults</source>
-        <translation>恢復默認</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="2698"/>
+        <location filename="../../src/app/pref-window.ui" line="4791"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1243,145 +1373,153 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="571"/>
-        <location filename="../../src/app/pref-window.cpp" line="572"/>
-        <location filename="../../src/app/pref-window.cpp" line="573"/>
+        <location filename="../../src/app/pref-window.cpp" line="320"/>
+        <location filename="../../src/app/pref-window.cpp" line="321"/>
+        <location filename="../../src/app/pref-window.cpp" line="322"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n 分鐘</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="143"/>
-        <location filename="../../src/app/pref-window.cpp" line="161"/>
+        <location filename="../../src/app/pref-window.cpp" line="160"/>
+        <location filename="../../src/app/pref-window.cpp" line="168"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>每 %n 分鐘</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="570"/>
+        <location filename="../../src/app/pref-window.cpp" line="319"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n 秒</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="569"/>
+        <location filename="../../src/app/pref-window.cpp" line="318"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="162"/>
+        <location filename="../../src/app/pref-window.cpp" line="170"/>
+        <source>Big break every %n min of work</source>
+        <translation>
+            <numerusform>每工作 %n 分鐘進行一次大休息</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="273"/>
+        <location filename="../../src/app/pref-window.cpp" line="329"/>
         <source>Color</source>
         <translation>彩色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="275"/>
+        <location filename="../../src/app/pref-window.cpp" line="331"/>
         <source>Monochrome</source>
         <translation>單色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="277"/>
+        <location filename="../../src/app/pref-window.cpp" line="333"/>
         <source>Monochrome (Light)</source>
         <translation>單色（淺色）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="278"/>
+        <location filename="../../src/app/pref-window.cpp" line="334"/>
         <source>Monochrome (Dark)</source>
         <translation>單色（深色）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="579"/>
+        <location filename="../../src/app/pref-window.cpp" line="419"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation>在中鍵托盤圖標後，立刻開始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="584"/>
+        <location filename="../../src/app/pref-window.cpp" line="424"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation>在雙擊托盤圖標後，立刻開始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="752"/>
+        <location filename="../../src/app/pref-window.cpp" line="933"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="753"/>
+        <location filename="../../src/app/pref-window.cpp" line="934"/>
         <source>Discard</source>
         <translation>放棄</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="754"/>
+        <location filename="../../src/app/pref-window.cpp" line="935"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="792"/>
+        <location filename="../../src/app/pref-window.cpp" line="973"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation>無法保存所選文件的副本。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="800"/>
+        <location filename="../../src/app/pref-window.cpp" line="981"/>
         <source>Select Sound File</source>
         <translation>選取聲音文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="801"/>
+        <location filename="../../src/app/pref-window.cpp" line="982"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation>聲音文件 (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="822"/>
+        <location filename="../../src/app/pref-window.cpp" line="1003"/>
         <source>Select Hook Script</source>
         <translation>選擇鉤子腳本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="920"/>
+        <location filename="../../src/app/pref-window.cpp" line="1104"/>
         <source>Not currently running</source>
         <translation>當前未運行</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <location filename="../../src/app/pref-window.cpp" line="1109"/>
         <source>… and %n more</source>
         <translation>
             <numerusform>… 以及另外 %n 個</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="928"/>
+        <location filename="../../src/app/pref-window.cpp" line="1112"/>
         <source>Running:
 %1</source>
         <translation>正在運行：
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="791"/>
+        <location filename="../../src/app/pref-window.cpp" line="972"/>
         <source>Error</source>
         <translation>錯誤</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="811"/>
+        <location filename="../../src/app/pref-window.cpp" line="992"/>
         <source>Select Background Image</source>
         <translation>選擇背景圖片</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="812"/>
+        <location filename="../../src/app/pref-window.cpp" line="993"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation>圖片文件 (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="549"/>
+        <location filename="../../src/app/pref-window.cpp" line="634"/>
         <source>Setting autostart failed</source>
         <translation>設置開機自啟失敗</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="749"/>
+        <location filename="../../src/app/pref-window.cpp" line="930"/>
         <source>The preferences have been modified.</source>
         <translation>偏好設置已被修改。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="750"/>
+        <location filename="../../src/app/pref-window.cpp" line="931"/>
         <source>Do you want to save your changes?</source>
         <translation>是否保存修改？</translation>
     </message>

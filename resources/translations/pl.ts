@@ -587,71 +587,67 @@
 <context>
     <name>PrefWindow</name>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="126"/>
+        <location filename="../../src/app/pref-window.ui" line="90"/>
         <source>Pause</source>
         <translation>Pauza</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="161"/>
+        <location filename="../../src/app/pref-window.ui" line="104"/>
         <source>General</source>
         <translation>Ogólne</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="183"/>
+        <location filename="../../src/app/pref-window.ui" line="151"/>
         <source>About</source>
         <translation>O Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2059"/>
-        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Bell before breaks</source>
-        <translation>Dzwonek przed przerwami</translation>
+        <translation type="vanished">Dzwonek przed przerwami</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2014"/>
-        <location filename="../../src/app/pref-window.ui" line="2139"/>
         <source>Bell after breaks</source>
-        <translation>Dzwonek po przerwach</translation>
+        <translation type="vanished">Dzwonek po przerwach</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="954"/>
+        <location filename="../../src/app/pref-window.ui" line="1590"/>
         <source>Time in seconds before forcing break after work reminder appears.</source>
         <extracomment>Tooltip for &quot;Flash break prompt for&quot; config</extracomment>
         <translation type="unfinished">Czas w sekundach przed wymuszeniem przerwy po pojawieniu się przypomnienia o pracy.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="75"/>
+        <location filename="../../src/app/pref-window.ui" line="66"/>
         <source>Schedule</source>
         <translation>Harmonogram</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="94"/>
+        <location filename="../../src/app/pref-window.ui" line="76"/>
         <source>Reminder</source>
         <translation>Przypomnienie</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="142"/>
+        <location filename="../../src/app/pref-window.ui" line="97"/>
         <source>Sound</source>
         <translation>Dźwięk</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="379"/>
-        <location filename="../../src/app/pref-window.ui" line="635"/>
+        <location filename="../../src/app/pref-window.ui" line="361"/>
+        <location filename="../../src/app/pref-window.ui" line="740"/>
         <source>Length of work time between breaks</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (small break)</extracomment>
         <translation>Czas pracy pomiędzy przerwami</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="382"/>
-        <location filename="../../src/app/pref-window.ui" line="429"/>
-        <location filename="../../src/app/pref-window.ui" line="638"/>
-        <location filename="../../src/app/pref-window.ui" line="685"/>
+        <location filename="../../src/app/pref-window.ui" line="364"/>
+        <location filename="../../src/app/pref-window.ui" line="533"/>
+        <location filename="../../src/app/pref-window.ui" line="743"/>
+        <location filename="../../src/app/pref-window.ui" line="912"/>
         <source>Break every</source>
         <translation>Przerywaj co</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="426"/>
-        <location filename="../../src/app/pref-window.ui" line="682"/>
+        <location filename="../../src/app/pref-window.ui" line="530"/>
+        <location filename="../../src/app/pref-window.ui" line="909"/>
         <source>Every so many breaks will be a big break</source>
         <extracomment>Tooltip for &quot;Break every&quot; config (big break)</extracomment>
         <translation type="unfinished">Co %n przerw będzie długą przerwą</translation>
@@ -661,34 +657,34 @@
         <translation type="vanished">Pokaż powiadomienie o przerwie przez</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="964"/>
+        <location filename="../../src/app/pref-window.ui" line="1699"/>
         <source>After idle for that long during break, Sane Break will keep full screen and there&apos;s no way back.</source>
         <extracomment>Tooltip for &quot;Confirm break after&quot; config</extracomment>
         <translation>Po długiej przerwie, Sane Break będzie trzymać pełny ekran i nie ma sposobu na powrót.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="967"/>
+        <location filename="../../src/app/pref-window.ui" line="1702"/>
         <source>Confirm break after</source>
         <translation type="unfinished">Potwierdź przerwę po</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1098"/>
+        <location filename="../../src/app/pref-window.ui" line="1892"/>
         <source>Close windows right after small break ends</source>
         <translation type="unfinished">Zamykaj okna zaraz po zakończeniu krótkiej przerwy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1105"/>
+        <location filename="../../src/app/pref-window.ui" line="1921"/>
         <source>Close windows right after big break ends</source>
         <translation type="unfinished">Zamykaj okna zaraz po zakończeniu długiej przerwy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1158"/>
+        <location filename="../../src/app/pref-window.ui" line="2791"/>
         <source>Flash speed</source>
         <translation type="unfinished">Szybkość migania</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1220"/>
-        <location filename="../../src/app/pref-window.ui" line="1253"/>
+        <location filename="../../src/app/pref-window.ui" line="2176"/>
+        <location filename="../../src/app/pref-window.ui" line="2189"/>
         <source>(One line per message)</source>
         <translation type="unfinished">(Jedna linia na wiadomość)</translation>
     </message>
@@ -701,17 +697,16 @@
         <translation type="obsolete">Wiadomości przypomnienia krótkiej przerwy:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1082"/>
         <source>Max number of force break exits</source>
-        <translation type="unfinished">Maksymalna liczba wyjść z wymuszonej przerwy</translation>
+        <translation type="obsolete">Maksymalna liczba wyjść z wymuszonej przerwy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="110"/>
+        <location filename="../../src/app/pref-window.ui" line="83"/>
         <source>Interface</source>
         <translation type="unfinished">Interfejs</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1089"/>
+        <location filename="../../src/app/pref-window.ui" line="1833"/>
         <source> times</source>
         <translation type="unfinished">razy</translation>
     </message>
@@ -724,51 +719,41 @@
 &lt;p&gt;Składniki interfejsu użytkownika do wyświetlenia w powiadomieniu i oknie na pełnym ekranie.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1290"/>
-        <location filename="../../src/app/pref-window.ui" line="1336"/>
+        <location filename="../../src/app/pref-window.ui" line="2299"/>
+        <location filename="../../src/app/pref-window.ui" line="2373"/>
         <source>Time when break ends</source>
         <translation type="unfinished">Czas zakończenia przerwy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1311"/>
-        <location filename="../../src/app/pref-window.ui" line="1357"/>
+        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="2359"/>
         <source>Countdown timer</source>
         <translation type="unfinished">Licznik czasu</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1283"/>
-        <location filename="../../src/app/pref-window.ui" line="1329"/>
+        <location filename="../../src/app/pref-window.ui" line="2278"/>
+        <location filename="../../src/app/pref-window.ui" line="2352"/>
         <source>Progress bar</source>
         <translation type="unfinished">Pasek postępu</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1297"/>
-        <location filename="../../src/app/pref-window.ui" line="1343"/>
+        <location filename="../../src/app/pref-window.ui" line="2292"/>
+        <location filename="../../src/app/pref-window.ui" line="2366"/>
         <source>Clock</source>
         <translation type="unfinished">Zegar</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1304"/>
-        <location filename="../../src/app/pref-window.ui" line="1350"/>
+        <location filename="../../src/app/pref-window.ui" line="2309"/>
+        <location filename="../../src/app/pref-window.ui" line="2383"/>
         <source>Buttons</source>
         <translation type="unfinished">Przyciski</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>&lt;h3&gt;Color Theme&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Temat kolorów&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1366"/>
-        <source>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
-        <translation type="unfinished">Wszystkie kolory są w formacie &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
     </message>
     <message>
         <source>Big break</source>
         <translation type="obsolete">Długa przerwa</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1552"/>
+        <location filename="../../src/app/pref-window.ui" line="2691"/>
         <source>Message</source>
         <translation type="unfinished">Wiadomość</translation>
     </message>
@@ -781,27 +766,24 @@
         <translation type="obsolete">Tło</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1569"/>
         <source>Count down</source>
-        <translation type="unfinished">Liczenie wstecz</translation>
+        <translation type="obsolete">Liczenie wstecz</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1619"/>
+        <location filename="../../src/app/pref-window.ui" line="2992"/>
         <source>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Warunki pauzy&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1932"/>
         <source>Long pause threshold</source>
-        <translation type="unfinished">Próg długiej pauzy</translation>
+        <translation type="obsolete">Próg długiej pauzy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1986"/>
         <source>Short pause threshold</source>
-        <translation type="unfinished">Próg krótkiej pauzy</translation>
+        <translation type="obsolete">Próg krótkiej pauzy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2280"/>
+        <location filename="../../src/app/pref-window.ui" line="1973"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -809,17 +791,34 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
         <translation type="unfinished">Załóżmy, że ustawiono to na 2 minuty. Jeśli przerwa jest krótsza niż 2 minuty, ekran zostanie zablokowany 2 minuty po rozpoczęciu przerwy, o ile nie będzie aktywności po przerwie. Jeśli przerwa jest dłuższa niż 2 minuty, ekran zostanie zablokowany bez względu na aktywność.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2285"/>
+        <location filename="../../src/app/pref-window.ui" line="1978"/>
         <source>Automatic screen lock after break start</source>
         <translation type="unfinished">Automatyczne blokowanie ekranu po rozpoczęciu przerwy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2196"/>
+        <location filename="../../src/app/pref-window.ui" line="4049"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation type="unfinished">&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Pomóż w tłumaczeniu!&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2404"/>
+        <location filename="../../src/app/pref-window.ui" line="4142"/>
+        <source>Run a script on break and pause events. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;Learn more&lt;/a&gt;</source>
+        <translation type="unfinished">Uruchom skrypt przy zdarzeniach przerw i pauz. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;Dowiedz się więcej&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4299"/>
+        <location filename="../../src/app/pref-window.ui" line="4351"/>
+        <source>Open containing folder</source>
+        <translation type="unfinished">Otwórz folder zawierający</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4302"/>
+        <location filename="../../src/app/pref-window.ui" line="4354"/>
+        <source>Open</source>
+        <translation type="unfinished">Otwórz</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4444"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -836,18 +835,16 @@ v%1
 &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="325"/>
-        <location filename="../../src/app/pref-window.ui" line="581"/>
+        <location filename="../../src/app/pref-window.ui" line="421"/>
+        <location filename="../../src/app/pref-window.ui" line="800"/>
         <source>Duration of small breaks (in seconds)</source>
         <extracomment>Tooltip for &quot;Break length&quot; config (small break)</extracomment>
         <translation type="unfinished">Czas trwania krótkich przerw (w sekundach)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="499"/>
-        <location filename="../../src/app/pref-window.ui" line="755"/>
         <source>Duration of big breaks (in seconds)</source>
         <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
-        <translation type="unfinished">Czas trwania długich przerw (w sekundach)</translation>
+        <translation type="obsolete">Czas trwania długich przerw (w sekundach)</translation>
     </message>
     <message>
         <source>Postpone minutes</source>
@@ -858,70 +855,107 @@ v%1
         <translation type="obsolete">&lt;h3&gt;Wygląd przypomnienia&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2011"/>
-        <location filename="../../src/app/pref-window.ui" line="2056"/>
         <source>Try restart Sane Break if no sound</source>
-        <translation type="unfinished">Spróbuj ponownie uruchomić Sane Break, jeśli nie ma dźwięku</translation>
+        <translation type="obsolete">Spróbuj ponownie uruchomić Sane Break, jeśli nie ma dźwięku</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2028"/>
-        <location filename="../../src/app/pref-window.ui" line="2042"/>
-        <location filename="../../src/app/pref-window.ui" line="2104"/>
-        <location filename="../../src/app/pref-window.ui" line="2118"/>
+        <location filename="../../src/app/pref-window.ui" line="3706"/>
+        <location filename="../../src/app/pref-window.ui" line="3762"/>
+        <location filename="../../src/app/pref-window.ui" line="3849"/>
+        <location filename="../../src/app/pref-window.ui" line="3905"/>
         <source>Play</source>
         <translation type="unfinished">Odtwórz</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="3044"/>
         <source>Sane Break will pause if it detects no activity for this many minutes</source>
         <extracomment>Tooltip for &quot;Pause if idle for&quot; config</extracomment>
         <translation type="unfinished">Sane Break wstrzyma się, jeśli wykryje brak aktywności przez tę liczbę minut</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1631"/>
+        <location filename="../../src/app/pref-window.ui" line="688"/>
+        <source>Start Focus Mode from the tray menu to use this schedule instead.</source>
+        <translation type="unfinished">Aby używać tego harmonogramu, uruchom Tryb skupienia z menu zasobnika.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1156"/>
+        <source>Postponing adds extra time to the delayed break. At 100%, the extra time matches your normal break-to-work ratio.</source>
+        <translation type="unfinished">Opóźnianie dodaje dodatkowy czas do odroczonej przerwy. Przy 100% dodatkowy czas odpowiada Twojemu zwykłemu stosunkowi czasu pracy do przerwy.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1755"/>
+        <source>Locks full screen after this much idle time so mouse or keyboard activity won&apos;t shrink and reset the break.</source>
+        <translation type="unfinished">Blokuj pełny ekran po tym czasie bezczynności, aby aktywność myszy lub klawiatury nie zmniejszyła i nie zresetowała przerwy.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1812"/>
+        <source>How many times you can use &quot;Exit Force Break&quot; during a locked break to return to the prompt.</source>
+        <translation type="unfinished">Ile razy możesz użyć opcji „Zakończ wymuszoną przerwę” podczas zablokowanej przerwy, aby wrócić do powiadomienia.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2064"/>
+        <source>Preview how your small and big break windows look. Save your changes first.</source>
+        <translation type="unfinished">Podgląd wyglądu okien krótkich i długich przerw. Najpierw zapisz zmiany.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3047"/>
         <source>Pause if idle for</source>
         <translation type="unfinished">Wstrzymaj, jeśli bezczynny przez</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="3214"/>
+        <source>Enter a program name (e.g. obs, Zoom.app) or path. Use * as a wildcard.</source>
+        <translation type="unfinished">Wprowadź nazwę programu (np. obs, Zoom.app) lub ścieżkę. Użyj * jako symbolu wieloznacznego.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3352"/>
+        <source>Useful when connecting to a projector or TV. Mark your regular monitors as known first.</source>
+        <translation type="unfinished">Przydatne podczas łączenia z projektorem lub telewizorem. Najpierw oznacz swoje zwykłe monitory jako znane.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3393"/>
+        <source>Mark your current monitors as known to enable detection.</source>
+        <translation type="unfinished">Oznacz obecne monitory jako znane, aby włączyć wykrywanie.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3655"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Krótkie przerwy&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="275"/>
-        <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="2002"/>
+        <location filename="../../src/app/pref-window.ui" line="340"/>
+        <location filename="../../src/app/pref-window.ui" line="719"/>
+        <location filename="../../src/app/pref-window.ui" line="2271"/>
+        <location filename="../../src/app/pref-window.ui" line="2457"/>
         <source>&lt;h4&gt;Small Breaks&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Krótkie przerwy&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="335"/>
-        <location filename="../../src/app/pref-window.ui" line="436"/>
-        <location filename="../../src/app/pref-window.ui" line="591"/>
-        <location filename="../../src/app/pref-window.ui" line="692"/>
-        <location filename="../../src/app/pref-window.ui" line="1672"/>
-        <location filename="../../src/app/pref-window.ui" line="1916"/>
-        <location filename="../../src/app/pref-window.ui" line="1970"/>
+        <location filename="../../src/app/pref-window.ui" line="399"/>
+        <location filename="../../src/app/pref-window.ui" line="625"/>
+        <location filename="../../src/app/pref-window.ui" line="778"/>
+        <location filename="../../src/app/pref-window.ui" line="1004"/>
+        <location filename="../../src/app/pref-window.ui" line="3082"/>
+        <location filename="../../src/app/pref-window.ui" line="3550"/>
+        <location filename="../../src/app/pref-window.ui" line="3595"/>
         <source> min</source>
         <translation type="unfinished">min</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="284"/>
-        <location filename="../../src/app/pref-window.ui" line="540"/>
-        <location filename="../../src/app/pref-window.ui" line="913"/>
-        <location filename="../../src/app/pref-window.ui" line="1002"/>
-        <location filename="../../src/app/pref-window.ui" line="1032"/>
-        <location filename="../../src/app/pref-window.ui" line="1062"/>
+        <location filename="../../src/app/pref-window.ui" line="459"/>
+        <location filename="../../src/app/pref-window.ui" line="838"/>
+        <location filename="../../src/app/pref-window.ui" line="1423"/>
+        <location filename="../../src/app/pref-window.ui" line="1490"/>
+        <location filename="../../src/app/pref-window.ui" line="1628"/>
+        <location filename="../../src/app/pref-window.ui" line="1734"/>
         <source> sec</source>
         <translation type="unfinished">sek</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="328"/>
-        <location filename="../../src/app/pref-window.ui" line="502"/>
-        <location filename="../../src/app/pref-window.ui" line="584"/>
-        <location filename="../../src/app/pref-window.ui" line="758"/>
+        <location filename="../../src/app/pref-window.ui" line="424"/>
+        <location filename="../../src/app/pref-window.ui" line="590"/>
+        <location filename="../../src/app/pref-window.ui" line="803"/>
+        <location filename="../../src/app/pref-window.ui" line="969"/>
         <source>Break length</source>
         <translation type="unfinished">Czas przerwy</translation>
     </message>
@@ -930,33 +964,32 @@ v%1
         <translation type="obsolete">&lt;strong&gt;Wskazówka&lt;/strong&gt;: Możesz używać lokalnych plików dźwiękowych z adresami URL takimi jak &lt;code&gt;file:/D:sound.mp3&lt;/code&gt; (Windows) lub &lt;code&gt;file:/home/name/sound.mp3&lt;/code&gt; (Linux).</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="3798"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Długie przerwy&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="391"/>
-        <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="499"/>
+        <location filename="../../src/app/pref-window.ui" line="878"/>
+        <location filename="../../src/app/pref-window.ui" line="2345"/>
+        <location filename="../../src/app/pref-window.ui" line="2568"/>
         <source>&lt;h4&gt;Big Breaks&lt;/h4&gt;</source>
         <translation type="unfinished">&lt;h4&gt;Długie przerwy&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="268"/>
+        <location filename="../../src/app/pref-window.ui" line="312"/>
         <source>&lt;h3&gt;Normal Schedule&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Normalny harmonogram&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="398"/>
-        <location filename="../../src/app/pref-window.ui" line="654"/>
+        <location filename="../../src/app/pref-window.ui" line="506"/>
+        <location filename="../../src/app/pref-window.ui" line="885"/>
         <source>Enabled</source>
         <translation type="unfinished">Włączone</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="410"/>
-        <location filename="../../src/app/pref-window.ui" line="666"/>
+        <location filename="../../src/app/pref-window.ui" line="565"/>
+        <location filename="../../src/app/pref-window.ui" line="944"/>
         <source> breaks</source>
         <translation type="unfinished">przerw</translation>
     </message>
@@ -965,179 +998,150 @@ v%1
         <translation type="obsolete">&lt;h2&gt;Harmonogram trybu skupienia&lt;/h2&gt; Po włączeniu trybu skupienia z ikony w zasobniku przerwy będą odbywać się zgodnie z tym harmonogramem. Użyj go do krótszych przerw, gdy musisz zachować skupienie.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="767"/>
+        <location filename="../../src/app/pref-window.ui" line="1054"/>
         <source>&lt;h3&gt;Postpone&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Opóźnij&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="774"/>
         <source>Maximum postpone time as a percentage of your work session (&lt;b&gt;%1&lt;/b&gt; min)</source>
-        <translation type="unfinished">Maksymalny czas opóźnienia jako procent Twojej sesji pracy (&lt;b&gt;%1&lt;/b&gt; min)</translation>
+        <translation type="obsolete">Maksymalny czas opóźnienia jako procent Twojej sesji pracy (&lt;b&gt;%1&lt;/b&gt; min)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="811"/>
         <source>Postponing breaks adds extra time to your next long break, proportional to how much time you postponed. You can adjust the multiplier for how much extra time is added.</source>
-        <translation type="unfinished">Opóźnianie przerw dodaje dodatkowy czas do Twojej następnej długiej przerwy w sposób proporcjonalny do czasu opóźnienia. Możesz dostosować mnożnik określający, ile dodatkowego czasu zostanie dodane.</translation>
+        <translation type="obsolete">Opóźnianie przerw dodaje dodatkowy czas do Twojej następnej długiej przerwy w sposób proporcjonalny do czasu opóźnienia. Możesz dostosować mnożnik określający, ile dodatkowego czasu zostanie dodane.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="862"/>
+        <location filename="../../src/app/pref-window.ui" line="1266"/>
         <source>Minimum number of characters required for the reason when entering meeting or focus mode. Set to 0 to make the reason optional.</source>
         <extracomment>Tooltip for minimum reason length</extracomment>
         <translation type="unfinished">Minimalna liczba znaków wymagana dla powodu przy wchodzeniu w tryb spotkania lub skupienia. Ustaw na 0, aby powód był opcjonalny.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="865"/>
         <source>Minimum reason length for meeting and focus mode</source>
-        <translation type="unfinished">Minimalna długość powodu dla trybu spotkania i skupienia</translation>
+        <translation type="obsolete">Minimalna długość powodu dla trybu spotkania i skupienia</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Zachowanie przypomnienia&lt;/h3&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="897"/>
-        <source>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you&apos;re idle again or the timer ends.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Sane Break pokazuje małe powiadomienie przez &lt;b&gt;%1&lt;/b&gt; sekund. Jeśli zatrzymasz aktywność w tym czasie lub wybierzesz kontynuację do upływu timera, przejdzie ono do trybu pełnoekranowego. Podczas przerwy Sane Break blokuje tryb pełnoekranowy po &lt;b&gt;%2&lt;/b&gt; sekundach nieaktywności. Jeśli wznowisz aktywność przed zablokowaniem, powiadomienie zmniejszy się do małego okna na chwilę, ale ponownie rozszerzy się do trybu pełnoekranowego, gdy znów będziesz nieaktywny lub upłynie czas.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="957"/>
+        <location filename="../../src/app/pref-window.ui" line="1593"/>
         <source>Show break prompt for</source>
         <translation type="unfinished">Pokaż powiadomienie o przerwie przez</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1022"/>
+        <location filename="../../src/app/pref-window.ui" line="1468"/>
         <source>Tray icon will start flashing this many seconds before the break. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Flash tray icon before break&quot; config</extracomment>
         <translation type="unfinished">Ikona zasobnika zacznie migać tyle sekund przed przerwą. Ustaw na 0, aby wyłączyć.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1025"/>
+        <location filename="../../src/app/pref-window.ui" line="1471"/>
         <source>Flash tray icon before break</source>
         <translation type="unfinished">Migaj ikoną zasobnika przed przerwą</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1052"/>
+        <location filename="../../src/app/pref-window.ui" line="1386"/>
         <source>Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</source>
         <extracomment>Tooltip for &quot;Show heads-up before break&quot; config</extracomment>
         <translation type="unfinished">Pokaż małe powiadomienie tyle sekund przed rozpoczęciem przerwy. Kliknij je, aby wcześniejsze rozpoczęcie przerwy. Ustaw na 0, aby wyłączyć.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1055"/>
         <source>Show heads-up before break</source>
-        <translation type="unfinished">Pokaż powiadomienie przed przerwą</translation>
+        <translation type="obsolete">Pokaż powiadomienie przed przerwą</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1116"/>
+        <location filename="../../src/app/pref-window.ui" line="2866"/>
         <source>&lt;h3&gt;Tray Icon&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Ikona zasobnika&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1128"/>
+        <location filename="../../src/app/pref-window.ui" line="2899"/>
         <source>Tray icon style</source>
         <translation type="unfinished">Styl ikony zasobnika</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1143"/>
+        <location filename="../../src/app/pref-window.ui" line="2749"/>
         <source>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Migające powiadomienie&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1202"/>
         <source>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</source>
-        <translation type="unfinished">&lt;h3&gt;Pełnoekranowa przerwa&lt;/h3&gt;</translation>
+        <translation type="obsolete">&lt;h3&gt;Pełnoekranowa przerwa&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1227"/>
         <source>Big break messages:</source>
-        <translation type="unfinished">Wiadomości długiej przerwy:</translation>
+        <translation type="obsolete">Wiadomości długiej przerwy:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1237"/>
         <source>Small break messages:</source>
-        <translation type="unfinished">Wiadomości krótkiej przerwy:</translation>
+        <translation type="obsolete">Wiadomości krótkiej przerwy:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
+        <location filename="../../src/app/pref-window.ui" line="2220"/>
         <source>&lt;h3&gt;Components to Show&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Składniki do pokazania&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1262"/>
-        <source>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Składniki interfejsu użytkownika do wyświetlenia w oknie pełnoekranowej przerwy. Pasek postępu pojawia się również w migającym powiadomieniu.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1274"/>
-        <location filename="../../src/app/pref-window.ui" line="1374"/>
         <source>&lt;h4&gt;Small break&lt;/h4&gt;</source>
-        <translation type="unfinished">&lt;h4&gt;Krótkie przerwy&lt;/h4&gt;</translation>
+        <translation type="obsolete">&lt;h4&gt;Krótkie przerwy&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1320"/>
-        <location filename="../../src/app/pref-window.ui" line="1457"/>
         <source>&lt;h4&gt;Big break&lt;/h4&gt;</source>
-        <translation type="unfinished">&lt;h4&gt;Długie przerwy&lt;/h4&gt;</translation>
+        <translation type="obsolete">&lt;h4&gt;Długie przerwy&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1386"/>
-        <location filename="../../src/app/pref-window.ui" line="1469"/>
+        <location filename="../../src/app/pref-window.ui" line="2469"/>
+        <location filename="../../src/app/pref-window.ui" line="2580"/>
         <source>Background color</source>
         <translation type="unfinished">Kolor tła</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1403"/>
-        <location filename="../../src/app/pref-window.ui" line="1486"/>
+        <location filename="../../src/app/pref-window.ui" line="2489"/>
+        <location filename="../../src/app/pref-window.ui" line="2600"/>
         <source>Prompt flash</source>
         <translation type="unfinished">Miganie powiadomienia</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1424"/>
-        <location filename="../../src/app/pref-window.ui" line="1507"/>
+        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="2624"/>
         <source>Background image</source>
         <translation type="unfinished">Obraz tła</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1434"/>
-        <location filename="../../src/app/pref-window.ui" line="1517"/>
-        <location filename="../../src/app/pref-window.ui" line="2250"/>
+        <location filename="../../src/app/pref-window.ui" line="2523"/>
+        <location filename="../../src/app/pref-window.ui" line="2634"/>
+        <location filename="../../src/app/pref-window.ui" line="4204"/>
         <source>None</source>
         <translation type="unfinished">Brak</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1448"/>
-        <location filename="../../src/app/pref-window.ui" line="1531"/>
-        <location filename="../../src/app/pref-window.ui" line="2264"/>
+        <location filename="../../src/app/pref-window.ui" line="2537"/>
+        <location filename="../../src/app/pref-window.ui" line="2648"/>
+        <location filename="../../src/app/pref-window.ui" line="4218"/>
         <source>Clear</source>
         <translation type="unfinished">Wyczyść</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1540"/>
         <source>&lt;h4&gt;Shared&lt;/h4&gt;</source>
-        <translation type="unfinished">&lt;h4&gt;Wspólne&lt;/h4&gt;</translation>
+        <translation type="obsolete">&lt;h4&gt;Wspólne&lt;/h4&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1595"/>
         <source>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Aby podglądnąć okna przerw, najpierw zapisz wszystkie zmiany. Podgląd zaczyna się od 2-sekundowego migającego powiadomienia, a następnie 4-sekundowej przerwy na pełnym ekranie. Najpierw pojawi się okno krótkiej przerwy, a następnie okno długiej przerwy.&lt;/p&gt;</translation>
+        <translation type="obsolete">&lt;p&gt;Aby podglądnąć okna przerw, najpierw zapisz wszystkie zmiany. Podgląd zaczyna się od 2-sekundowego migającego powiadomienia, a następnie 4-sekundowej przerwy na pełnym ekranie. Najpierw pojawi się okno krótkiej przerwy, a następnie okno długiej przerwy.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1605"/>
+        <location filename="../../src/app/pref-window.ui" line="2074"/>
         <source>Preview Break Windows</source>
         <translation type="unfinished">Podgląd okien przerw</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1690"/>
+        <location filename="../../src/app/pref-window.ui" line="3127"/>
         <source>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won&apos;t trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</source>
         <translation type="unfinished">Odtwarzacze wideo, prezentacje i niektóre gry zapobiegają usypianiu ekranu. Gdy ta opcja jest włączona, działanie tych programów liczone jest jako aktywność, więc pauza z powodu bezczynności nie zostanie uruchomiona podczas ich działania; gdy wyłączona, liczy się tylko rzeczywiste wprowadzanie danych przez użytkownika. Skuteczność zależy od platformy: pełna obsługa przy użyciu ext-idle-notify w Wayland; ograniczona w X11, gdzie wykrywana jest tylko blokada oparta na XScreenSaverSuspend.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1693"/>
         <source>When an app keeps the screen awake, count it as activity (e.g. video playback)</source>
-        <translation type="unfinished">Gdy aplikacja utrzymuje ekran w stanie czuwania, traktuj to jako aktywność (np. odtwarzanie wideo)</translation>
+        <translation type="obsolete">Gdy aplikacja utrzymuje ekran w stanie czuwania, traktuj to jako aktywność (np. odtwarzanie wideo)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1700"/>
+        <location filename="../../src/app/pref-window.ui" line="3174"/>
         <source>Pause on battery</source>
         <translation type="unfinished">Wstrzymaj przy baterii</translation>
     </message>
@@ -1150,162 +1154,377 @@ v%1
         <translation type="obsolete">(Pisz nazwę jednego programu na linię)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1813"/>
+        <location filename="../../src/app/pref-window.ui" line="3342"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Zewnętrzne monitory&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1820"/>
+        <location filename="../../src/app/pref-window.ui" line="3383"/>
         <source>Pause when unknown monitor is connected</source>
         <translation type="unfinished">Wstrzymaj po podłączeniu nieznanego monitora</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1842"/>
+        <location filename="../../src/app/pref-window.ui" line="3421"/>
         <source>Mark currently connected monitors as known</source>
         <translation type="unfinished">Oznacz obecnie podłączone monitory jako znane</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1801"/>
-        <location filename="../../src/app/pref-window.ui" line="1862"/>
+        <location filename="../../src/app/pref-window.ui" line="3310"/>
+        <location filename="../../src/app/pref-window.ui" line="3441"/>
         <source>Remove selected</source>
         <translation type="unfinished">Usuń zaznaczone</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
+        <location filename="../../src/app/pref-window.ui" line="3472"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Resetuj harmonogram przerw po pauzie&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1871"/>
-        <source>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
-  &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
-&lt;/ul&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Sane Break dostosuje harmonogram przerw po pauzie:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;Jeśli pauza jest krótka, Sane Break zresetuje czas do następnej przerwy.&lt;/li&gt;
-  &lt;li&gt;Jeśli jest dłuższa, Sane Break zresetuje cały cykl przerw, a następna przerwa będzie pierwszą krótką przerwą w cyklu.&lt;/li&gt;
-&lt;/ul&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1441"/>
-        <location filename="../../src/app/pref-window.ui" line="1524"/>
-        <location filename="../../src/app/pref-window.ui" line="2035"/>
-        <location filename="../../src/app/pref-window.ui" line="2049"/>
-        <location filename="../../src/app/pref-window.ui" line="2111"/>
-        <location filename="../../src/app/pref-window.ui" line="2125"/>
-        <location filename="../../src/app/pref-window.ui" line="2257"/>
+        <location filename="../../src/app/pref-window.ui" line="2530"/>
+        <location filename="../../src/app/pref-window.ui" line="2641"/>
+        <location filename="../../src/app/pref-window.ui" line="3713"/>
+        <location filename="../../src/app/pref-window.ui" line="3769"/>
+        <location filename="../../src/app/pref-window.ui" line="3856"/>
+        <location filename="../../src/app/pref-window.ui" line="3912"/>
+        <location filename="../../src/app/pref-window.ui" line="4211"/>
         <source>Browse</source>
         <translation type="unfinished">Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="511"/>
+        <location filename="../../src/app/pref-window.ui" line="675"/>
         <source>&lt;h3&gt;Focus Schedule&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Harmonogram trybu skupienia&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="521"/>
         <source>When you activate Focus Mode from the tray, breaks will follow this schedule instead. Use it for shorter breaks when you need to stay focused.</source>
-        <translation type="unfinished">Po włączeniu trybu skupienia z ikony w zasobniku przerwy będą odbywać się zgodnie z tym harmonogramem. Użyj go do krótszych przerw, gdy musisz zachować skupienie.</translation>
+        <translation type="obsolete">Po włączeniu trybu skupienia z ikony w zasobniku przerwy będą odbywać się zgodnie z tym harmonogramem. Użyj go do krótszych przerw, gdy musisz zachować skupienie.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1725"/>
+        <location filename="../../src/app/pref-window.ui" line="3204"/>
         <source>&lt;h3&gt;Pause on Running Programs&lt;/h3&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Pauza przy działających programach&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1732"/>
-        <source>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</source>
-        <translation type="unfinished">Wstrzymuj przerwy, gdy którykolwiek z dopasowanych programów jest uruchomiony. Wpisz nazwę programu (np. obs, Zoom.app) lub ścieżkę. Użyj * jako symbolu wieloznacznego.</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1744"/>
+        <location filename="../../src/app/pref-window.ui" line="3250"/>
         <source>Add program or pattern (e.g. obs, obs*.exe)…</source>
         <translation type="unfinished">Dodaj program lub wzorzec (np. obs, obs*.exe)…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1751"/>
+        <location filename="../../src/app/pref-window.ui" line="3257"/>
         <source>Add</source>
         <translation type="unfinished">Dodaj</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1781"/>
+        <location filename="../../src/app/pref-window.ui" line="3290"/>
         <source>Pick Running…</source>
         <translation type="unfinished">Wybierz działające…</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2151"/>
+        <location filename="../../src/app/pref-window.ui" line="3927"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation type="unfinished">&lt;strong&gt;Wskazówka&lt;/strong&gt;: Użyj opcji &lt;i&gt;Przeglądaj&lt;/i&gt;, aby wybrać niestandardowy plik dźwiękowy. Kopia pliku zostanie zapisana, aby można było ją zawsze odtworzyć.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2189"/>
+        <location filename="../../src/app/pref-window.ui" line="4282"/>
         <source>Configuration file</source>
         <translation type="unfinished">Plik konfiguracyjny</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2219"/>
+        <location filename="../../src/app/pref-window.ui" line="4334"/>
         <source>Database file</source>
         <translation type="unfinished">Plik bazy danych</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2238"/>
+        <location filename="../../src/app/pref-window.ui" line="4176"/>
         <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
         <translation type="unfinished">Polecenie lub skrypt wykonywany przy zdarzeniach przerw i pauz (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2241"/>
+        <location filename="../../src/app/pref-window.ui" line="4179"/>
         <source>Lifecycle hook script</source>
         <translation type="unfinished">Skrypt haków cyklu życia</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2300"/>
+        <location filename="../../src/app/pref-window.ui" line="4102"/>
         <source>Launch Sane Break at start up</source>
         <translation type="unfinished">Uruchamiaj Sane Break przy starcie</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2513"/>
+        <location filename="../../src/app/pref-window.ui" line="587"/>
+        <location filename="../../src/app/pref-window.ui" line="966"/>
+        <source>Duration of big breaks (in minutes)</source>
+        <extracomment>Tooltip for &quot;Break length&quot; config (big break)</extracomment>
+        <translation type="unfinished">Czas trwania długich przerw (w minutach)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1082"/>
+        <source>Maximum postpone time as a percentage of your work session (up to &lt;b&gt;%1 min&lt;/b&gt;)</source>
+        <translation type="unfinished">Maksymalny czas opóźnienia jako procent Twojej sesji pracy (do &lt;b&gt;%1 min&lt;/b&gt;)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1233"/>
+        <source>&lt;h3&gt;Focus &amp;amp; Meeting Modes&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Tryby skupienia i spotkania&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1269"/>
+        <source>Minimum reason length</source>
+        <translation type="unfinished">Minimalna długość powodu</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1285"/>
+        <source>Optional</source>
+        <translation type="unfinished">Opcjonalnie</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1288"/>
+        <source> chars</source>
+        <translation type="unfinished">znaki</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1348"/>
+        <source>&lt;h3&gt;Before Break&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Przed przerwą&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1389"/>
+        <source>Show heads-up banner before break</source>
+        <translation type="unfinished">Pokaż baner ostrzegawczy przed przerwą</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1402"/>
+        <source>Shows a small countdown banner at the top of the screen. Click it to start the break early.</source>
+        <translation type="unfinished">Wyświetla mały baner z licznikiem na górze ekranu. Kliknij go, aby wcześniejsze rozpoczęcie przerwy.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1420"/>
+        <location filename="../../src/app/pref-window.ui" line="1487"/>
+        <location filename="../../src/app/pref-window.ui" line="1830"/>
+        <source>Disabled</source>
+        <translation type="unfinished">Wyłączone</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1530"/>
+        <source>&lt;h3&gt;Break Prompt &amp;amp; Lock-In&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Powiadomienie o przerwie i blokada&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1543"/>
+        <source>When a break starts, a small prompt flashes at the top of your screen and expands to full screen once you stop working.</source>
+        <translation type="unfinished">Gdy rozpoczyna się przerwa, małe powiadomienie miga u góry ekranu i rozszerza się na pełny ekran, gdy przestaniesz pracować.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1649"/>
+        <source>If you keep working past this time, Sane Break forces a locked full-screen break.</source>
+        <translation type="unfinished">Jeśli nadal będziesz pracować po upływie tego czasu, Sane Break wymusi zablokowaną przerwę na pełnym ekranie.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1799"/>
+        <source>Max force break exits (per break)</source>
+        <translation type="unfinished">Maks. wyjść z wymuszonej przerwy (na jedną przerwę)</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1864"/>
+        <source>&lt;h3&gt;After Break&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Po przerwie&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1931"/>
+        <source>When off, the break window stays open until you return.</source>
+        <translation type="unfinished">Gdy wyłączone, okno przerwy pozostaje otwarte do momentu powrotu.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1991"/>
+        <source>Locks the screen after this delay if you remain idle, or during the break if the break is longer.</source>
+        <translation type="unfinished">Blokuje ekran po tym opóźnieniu, jeśli nadal jesteś bezczynny, lub podczas przerwy, jeśli jest ona dłuższa.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2101"/>
+        <source>&lt;h3&gt;Break Messages&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Wiadomości o przerwach&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2111"/>
+        <source>Enter one message per line. One is chosen at random for each break.</source>
+        <translation type="unfinished">Wpisz jedną wiadomość w każdej linii. Jedna jest wybierana losowo dla każdej przerwy.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2150"/>
+        <source>Small break messages</source>
+        <translation type="unfinished">Wiadomości krótkiej przerwy</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2160"/>
+        <source>Big break messages</source>
+        <translation type="unfinished">Wiadomości długiej przerwy</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2230"/>
+        <source>Elements shown in full-screen breaks. The progress bar also appears in the flashing prompt.</source>
+        <translation type="unfinished">Elementy wyświetlane podczas przerw na pełnym ekranie. Pasek postępu pojawia się również w migającym powiadomieniu.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2306"/>
+        <location filename="../../src/app/pref-window.ui" line="2380"/>
+        <source>Lock Screen, Pause Media, and Exit Force Break buttons</source>
+        <translation type="unfinished">Przyciski Zablokuj ekran, Wstrzymaj multimedia i Zakończ wymuszoną przerwę</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2416"/>
+        <source>&lt;h3&gt;Appearance &amp;amp; Colors&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Wygląd i kolory&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2426"/>
+        <source>Click a color swatch to pick a color, or enter a &lt;code&gt;#AARRGGBB&lt;/code&gt; hex value.</source>
+        <translation type="unfinished">Kliknij próbkę koloru, aby wybrać kolor, lub wprowadź wartość szesnastkową &lt;code&gt;#AARRGGBB&lt;/code&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2486"/>
+        <location filename="../../src/app/pref-window.ui" line="2597"/>
+        <source>Tint color of the flashing break prompt</source>
+        <translation type="unfinished">Kolor zabarwienia migającego powiadomienia o przerwie</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2679"/>
+        <source>&lt;h4&gt;Shared Text&lt;/h4&gt;</source>
+        <translation type="unfinished">&lt;h4&gt;Wspólny tekst&lt;/h4&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2708"/>
+        <source>Countdown</source>
+        <translation type="unfinished">Licznik czasu</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="2823"/>
+        <source>No flashing</source>
+        <translation type="unfinished">Bez migania</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3002"/>
+        <source>Breaks also pause automatically when your screen locks or your computer sleeps.</source>
+        <translation type="unfinished">Przerwy są automatycznie wstrzymywane również, gdy ekran zostanie zablokowany lub komputer przejdzie w stan uśpienia.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3130"/>
+        <source>Count screen-awake apps as activity</source>
+        <translation type="unfinished">Traktuj aplikacje utrzymujące ekran w stanie czuwania jako aktywność</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3140"/>
+        <source>Keeps breaks running while watching videos or giving presentations.</source>
+        <translation type="unfinished">Utrzymuje przerwy aktywne podczas oglądania filmów lub prowadzenia prezentacji.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3482"/>
+        <source>Pauses shorter than &lt;b&gt;%1 min&lt;/b&gt; resume where you left off. Pauses of &lt;b&gt;%1 min&lt;/b&gt; or more reset the next break, and pauses of &lt;b&gt;%2 min&lt;/b&gt; or more reset the full break cycle.</source>
+        <translation type="unfinished">Pauzy krótsze niż &lt;b&gt;%1 min&lt;/b&gt; wznawiają się w miejscu przerwania. Pauzy wynoszące &lt;b&gt;%1 min&lt;/b&gt; lub więcej resetują następną przerwę, a pauzy wynoszące &lt;b&gt;%2 min&lt;/b&gt; lub więcej resetują cały cykl przerw.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3521"/>
+        <source>Reset next break after</source>
+        <translation type="unfinished">Resetuj następną przerwę po</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3566"/>
+        <source>Reset break cycle after</source>
+        <translation type="unfinished">Resetuj cykl przerw po</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3686"/>
+        <location filename="../../src/app/pref-window.ui" line="3829"/>
+        <source>Played when the break prompt appears. Try restarting Sane Break if no sound plays.</source>
+        <translation type="unfinished">Odtwarzane, gdy pojawi się powiadomienie o przerwie. Spróbuj ponownie uruchomić Sane Break, jeśli dźwięk nie odtwarza się.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3689"/>
+        <location filename="../../src/app/pref-window.ui" line="3832"/>
+        <source>Sound when break starts</source>
+        <translation type="unfinished">Dźwięk przy rozpoczęciu przerwy</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3742"/>
+        <location filename="../../src/app/pref-window.ui" line="3885"/>
+        <source>Played when the break finishes. Try restarting Sane Break if no sound plays.</source>
+        <translation type="unfinished">Odtwarzane, gdy przerwa się kończy. Spróbuj ponownie uruchomić Sane Break, jeśli dźwięk nie odtwarza się.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3745"/>
+        <location filename="../../src/app/pref-window.ui" line="3888"/>
+        <source>Sound when break ends</source>
+        <translation type="unfinished">Dźwięk przy zakończeniu przerwy</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="3974"/>
+        <source>&lt;h3&gt;Application&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Aplikacja&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4132"/>
+        <source>&lt;h3&gt;Automation&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Automatyzacja&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4251"/>
+        <source>&lt;h3&gt;Data &amp;amp; Configuration&lt;/h3&gt;</source>
+        <translation type="unfinished">&lt;h3&gt;Dane i konfiguracja&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4331"/>
+        <source>Local SQLite database storing your break and activity statistics.</source>
+        <translation type="unfinished">Lokalna baza danych SQLite przechowująca statystyki Twoich przerw i aktywności.</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4556"/>
         <source>Website &amp;&amp; User Guide</source>
         <translation type="unfinished">Strona internetowa i Przewodnik użytkownika</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2545"/>
+        <location filename="../../src/app/pref-window.ui" line="4591"/>
         <source>Get the Source Code</source>
         <translation type="unfinished">Pobierz kod źródłowy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2577"/>
+        <location filename="../../src/app/pref-window.ui" line="4626"/>
         <source>Help Us Translate!</source>
         <translation type="unfinished">Pomóż nam przetłumaczyć!</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2668"/>
+        <location filename="../../src/app/pref-window.ui" line="4758"/>
         <source>Revert to Last Saved</source>
         <translation type="unfinished">Cofnij do ostatnio zapisanego</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2167"/>
+        <location filename="../../src/app/pref-window.ui" line="4765"/>
+        <source>Reset settings on the current tab to their default values</source>
+        <translation type="unfinished">Zresetuj ustawienia na bieżącej karcie do wartości domyślnych</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4768"/>
+        <source>Reset Tab Defaults</source>
+        <translation type="unfinished">Zresetuj domyślne ustawienia karty</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="4025"/>
         <source>Language</source>
         <translation type="unfinished">Język</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2206"/>
+        <location filename="../../src/app/pref-window.ui" line="4062"/>
         <source>Change of language will take effect after app restart.</source>
         <translation type="unfinished">Zmiana języka wstępuje w życie po ponownym uruchomieniu aplikacji.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2611"/>
+        <location filename="../../src/app/pref-window.ui" line="4663"/>
         <source>Third-party Libraries Licenses</source>
         <translation type="unfinished">Licencje bibliotek第三方</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2675"/>
         <source>Defaults</source>
-        <translation type="unfinished">Domyślnie</translation>
+        <translation type="obsolete">Domyślnie</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2698"/>
+        <location filename="../../src/app/pref-window.ui" line="4791"/>
         <source>Save</source>
         <translation type="unfinished">Zapisz</translation>
     </message>
@@ -1313,9 +1532,9 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="571"/>
-        <location filename="../../src/app/pref-window.cpp" line="572"/>
-        <location filename="../../src/app/pref-window.cpp" line="573"/>
+        <location filename="../../src/app/pref-window.cpp" line="320"/>
+        <location filename="../../src/app/pref-window.cpp" line="321"/>
+        <location filename="../../src/app/pref-window.cpp" line="322"/>
         <source>%n min</source>
         <translation type="unfinished">
             <numerusform>%n minuta</numerusform>
@@ -1324,8 +1543,8 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="143"/>
-        <location filename="../../src/app/pref-window.cpp" line="161"/>
+        <location filename="../../src/app/pref-window.cpp" line="160"/>
+        <location filename="../../src/app/pref-window.cpp" line="168"/>
         <source>Every %n min</source>
         <translation type="unfinished">
             <numerusform>Co %n minuta</numerusform>
@@ -1334,7 +1553,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="570"/>
+        <location filename="../../src/app/pref-window.cpp" line="319"/>
         <source>%n sec</source>
         <translation type="unfinished">
             <numerusform>%n sekunda</numerusform>
@@ -1343,82 +1562,92 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="569"/>
+        <location filename="../../src/app/pref-window.cpp" line="318"/>
         <source>Disabled</source>
         <translation type="unfinished">Wyłączone</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="162"/>
+        <location filename="../../src/app/pref-window.cpp" line="170"/>
+        <source>Big break every %n min of work</source>
+        <translation type="unfinished">
+            <numerusform>Długa przerwa co %n minutę pracy</numerusform>
+            <numerusform>Długa przerwa co %n minuty pracy</numerusform>
+            <numerusform>Długa przerwa co %n minut pracy</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="273"/>
+        <location filename="../../src/app/pref-window.cpp" line="329"/>
         <source>Color</source>
         <translation type="unfinished">Kolorowy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="275"/>
+        <location filename="../../src/app/pref-window.cpp" line="331"/>
         <source>Monochrome</source>
         <translation type="unfinished">Monochromatyczny</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="277"/>
+        <location filename="../../src/app/pref-window.cpp" line="333"/>
         <source>Monochrome (Light)</source>
         <translation type="unfinished">Monochromatyczny (Jasny)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="278"/>
+        <location filename="../../src/app/pref-window.cpp" line="334"/>
         <source>Monochrome (Dark)</source>
         <translation type="unfinished">Monochromatyczny (Ciemny)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="579"/>
+        <location filename="../../src/app/pref-window.cpp" line="419"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation type="unfinished">Rozpocznij następną przerwę po kliknięciu środkowym przyciskiem na ikonie zasobnika</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="584"/>
+        <location filename="../../src/app/pref-window.cpp" line="424"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation type="unfinished">Rozpocznij następną przerwę po podwójnym kliknięciu na ikonie zasobnika</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="752"/>
+        <location filename="../../src/app/pref-window.cpp" line="933"/>
         <source>Save</source>
         <translation type="unfinished">Zapisz</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="753"/>
+        <location filename="../../src/app/pref-window.cpp" line="934"/>
         <source>Discard</source>
         <translation type="unfinished">Odrzuć</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="754"/>
+        <location filename="../../src/app/pref-window.cpp" line="935"/>
         <source>Cancel</source>
         <translation type="unfinished">Anuluj</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="792"/>
+        <location filename="../../src/app/pref-window.cpp" line="973"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation type="unfinished">Nie udało się zapisać kopii wybranego pliku.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="800"/>
+        <location filename="../../src/app/pref-window.cpp" line="981"/>
         <source>Select Sound File</source>
         <translation type="unfinished">Wybierz plik dźwiękowy</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="801"/>
+        <location filename="../../src/app/pref-window.cpp" line="982"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation type="unfinished">Pliki dźwiękowe (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="822"/>
+        <location filename="../../src/app/pref-window.cpp" line="1003"/>
         <source>Select Hook Script</source>
         <translation type="unfinished">Wybierz skrypt haka</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="920"/>
+        <location filename="../../src/app/pref-window.cpp" line="1104"/>
         <source>Not currently running</source>
         <translation type="unfinished">Obecnie nie działa</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <location filename="../../src/app/pref-window.cpp" line="1109"/>
         <source>… and %n more</source>
         <translation type="unfinished">
             <numerusform>… i %n więcej</numerusform>
@@ -1427,14 +1656,14 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="928"/>
+        <location filename="../../src/app/pref-window.cpp" line="1112"/>
         <source>Running:
 %1</source>
         <translation type="unfinished">Uruchomione:
 %1</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="791"/>
+        <location filename="../../src/app/pref-window.cpp" line="972"/>
         <source>Error</source>
         <translation type="unfinished">Błąd</translation>
     </message>
@@ -1443,12 +1672,12 @@ v%1
         <translation type="obsolete">Nie udało się zapisać kopii wybranego pliku dźwiękowego.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="811"/>
+        <location filename="../../src/app/pref-window.cpp" line="992"/>
         <source>Select Background Image</source>
         <translation type="unfinished">Wybierz obraz tła</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="812"/>
+        <location filename="../../src/app/pref-window.cpp" line="993"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation type="unfinished">Pliki obrazów (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
@@ -1457,17 +1686,17 @@ v%1
         <translation type="obsolete">Nie udało się zapisać kopii wybranego pliku obrazu.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="549"/>
+        <location filename="../../src/app/pref-window.cpp" line="634"/>
         <source>Setting autostart failed</source>
         <translation type="unfinished">Ustawienie autostartu nie powiodło się</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="749"/>
+        <location filename="../../src/app/pref-window.cpp" line="930"/>
         <source>The preferences have been modified.</source>
         <translation type="unfinished">Preferencje zostały zmodyfikowane.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="750"/>
+        <location filename="../../src/app/pref-window.cpp" line="931"/>
         <source>Do you want to save your changes?</source>
         <translation type="unfinished">Czy chcesz zapisać zmiany?</translation>
     </message>

@@ -149,14 +149,36 @@ void PreferenceWindow::setupTabs() {
 }
 
 void PreferenceWindow::setupScheduleTab() {
+  auto updatePostponeLabel = [this]() {
+    const int smallEveryMin = ui->smallBreakEveryBox->value();
+    const int maxMin = smallEveryMin * ui->postponeMaxMinuteBox->value() / 100;
+    ui->postponeSessionRatioLabel->setArgs({maxMin});
+  };
+  auto updateNormalSummary = [this]() {
+    const int totalMin =
+        ui->smallBreakEveryBox->value() * ui->bigBreakAfterBox->value();
+    ui->bigBreakAfterBox->setToolTip(tr("Every %n min", "", totalMin));
+    ui->normalScheduleSummary->setText(
+        tr("Big break every %n min of work", "", totalMin));
+    ui->normalScheduleSummary->setVisible(ui->bigBreakEnabled->isChecked());
+  };
+  auto updateFocusSummary = [this]() {
+    const int totalMin =
+        ui->focusSmallBreakEveryBox->value() * ui->focusBigBreakAfterBox->value();
+    ui->focusBigBreakAfterBox->setToolTip(tr("Every %n min", "", totalMin));
+    ui->focusScheduleSummary->setText(
+        tr("Big break every %n min of work", "", totalMin));
+    ui->focusScheduleSummary->setVisible(ui->focusBigBreakEnabled->isChecked());
+  };
+
   connect(controllers->add(PrefGroup::Schedule,
                            new PrefController<QSpinBox, int>(
                                ui->smallBreakEveryBox, preferences->smallEvery, 60)),
-          &PrefControllerBase::explicitSync, this, [this]() {
-            int value = ui->smallBreakEveryBox->value();
-            ui->bigBreakAfterBox->setToolTip(
-                tr("Every %n min", "", value * ui->bigBreakAfterBox->value()));
-            ui->postponeSessionRatioLabel->setArgs({value});
+          &PrefControllerBase::explicitSync, this,
+          [this, updatePostponeLabel, updateNormalSummary]() {
+            const int value = ui->smallBreakEveryBox->value();
+            updateNormalSummary();
+            updatePostponeLabel();
             ui->flashTrayForBox->setMaximum(value * 60);
           });
   controllers->add(
@@ -165,22 +187,22 @@ void PreferenceWindow::setupScheduleTab() {
   connect(controllers->add(PrefGroup::Schedule,
                            new PrefController<QCheckBox, bool>(
                                ui->bigBreakEnabled, preferences->bigBreakEnabled)),
-          &PrefControllerBase::explicitSync, this,
-          &PreferenceWindow::syncBigBreakEnabled);
+          &PrefControllerBase::explicitSync, this, [this, updateNormalSummary]() {
+            updateNormalSummary();
+            syncBigBreakEnabled();
+          });
   connect(controllers->add(PrefGroup::Schedule,
                            new PrefController<QSpinBox, int>(ui->bigBreakAfterBox,
                                                              preferences->bigAfter)),
-          &PrefControllerBase::explicitSync, this, [this]() {
-            int value = ui->bigBreakAfterBox->value();
-            ui->bigBreakAfterBox->setToolTip(
-                tr("Every %n min", "", value * ui->smallBreakEveryBox->value()));
-          });
+          &PrefControllerBase::explicitSync, this, updateNormalSummary);
   controllers->add(
       PrefGroup::Schedule,
       new PrefController<QSpinBox, int>(ui->bigBreakForBox, preferences->bigFor, 60));
-  controllers->add(PrefGroup::Schedule, new PrefController<QSpinBox, int>(
-                                            ui->postponeMaxMinuteBox,
-                                            preferences->postponeMaxMinutePercent));
+  connect(
+      controllers->add(PrefGroup::Schedule, new PrefController<QSpinBox, int>(
+                                                ui->postponeMaxMinuteBox,
+                                                preferences->postponeMaxMinutePercent)),
+      &PrefControllerBase::explicitSync, this, updatePostponeLabel);
   controllers->add(PrefGroup::Schedule, new PrefController<QSpinBox, int>(
                                             ui->postponeExtendBreakBox,
                                             preferences->postponeExtendBreakPercent));
@@ -189,39 +211,55 @@ void PreferenceWindow::setupScheduleTab() {
                                                      preferences->minReasonLength));
 
   // Focus schedule
-  controllers->add(PrefGroup::Schedule,
-                   new PrefController<QSpinBox, int>(ui->focusSmallBreakEveryBox,
-                                                     preferences->focusSmallEvery, 60));
+  connect(controllers->add(PrefGroup::Schedule, new PrefController<QSpinBox, int>(
+                                                    ui->focusSmallBreakEveryBox,
+                                                    preferences->focusSmallEvery, 60)),
+          &PrefControllerBase::explicitSync, this, updateFocusSummary);
   controllers->add(PrefGroup::Schedule,
                    new PrefController<QSpinBox, int>(ui->focusSmallBreakForBox,
                                                      preferences->focusSmallFor));
-  auto syncFocusBigBreakEnabled = [this]() {
-    bool enabled = ui->focusBigBreakEnabled->isChecked();
-    ui->focusBigBreakAfterBox->setEnabled(enabled);
-    ui->focusBigBreakAfterSlider->setEnabled(enabled);
-    ui->focusBigBreakForBox->setEnabled(enabled);
-    ui->focusBigBreakForSlider->setEnabled(enabled);
-  };
   connect(controllers->add(PrefGroup::Schedule, new PrefController<QCheckBox, bool>(
                                                     ui->focusBigBreakEnabled,
                                                     preferences->focusBigBreakEnabled)),
-          &PrefControllerBase::explicitSync, this, syncFocusBigBreakEnabled);
-  controllers->add(PrefGroup::Schedule,
-                   new PrefController<QSpinBox, int>(ui->focusBigBreakAfterBox,
-                                                     preferences->focusBigAfter));
+          &PrefControllerBase::explicitSync, this, [this, updateFocusSummary]() {
+            updateFocusSummary();
+            syncBigBreakEnabled();
+          });
+  connect(controllers->add(PrefGroup::Schedule,
+                           new PrefController<QSpinBox, int>(
+                               ui->focusBigBreakAfterBox, preferences->focusBigAfter)),
+          &PrefControllerBase::explicitSync, this, updateFocusSummary);
   controllers->add(PrefGroup::Schedule,
                    new PrefController<QSpinBox, int>(ui->focusBigBreakForBox,
                                                      preferences->focusBigFor, 60));
 }
 
 void PreferenceWindow::syncBigBreakEnabled() {
-  bool enabled = ui->bigBreakEnabled->isChecked();
-  QWidget* const bigBreakWidgets[] = {
-      // Schedule tab
+  const bool normalBig = ui->bigBreakEnabled->isChecked();
+  const bool focusBig = ui->focusBigBreakEnabled->isChecked();
+  const bool anyBig = normalBig || focusBig;
+
+  QWidget* const normalBigWidgets[] = {
       ui->bigBreakAfterBox,
       ui->bigBreakAfterSlider,
       ui->bigBreakForBox,
       ui->bigBreakForSlider,
+  };
+  for (QWidget* widget : normalBigWidgets) {
+    widget->setEnabled(normalBig);
+  }
+
+  QWidget* const focusBigWidgets[] = {
+      ui->focusBigBreakAfterBox,
+      ui->focusBigBreakAfterSlider,
+      ui->focusBigBreakForBox,
+      ui->focusBigBreakForSlider,
+  };
+  for (QWidget* widget : focusBigWidgets) {
+    widget->setEnabled(focusBig);
+  }
+
+  QWidget* const sharedBigBreakWidgets[] = {
       // Reminder tab
       ui->autoCloseWindowAfterBigBreak,
       // Interface tab
@@ -244,8 +282,8 @@ void PreferenceWindow::syncBigBreakEnabled() {
       ui->browseBigStart,
       ui->browseBigEnd,
   };
-  for (QWidget* widget : bigBreakWidgets) {
-    widget->setEnabled(enabled);
+  for (QWidget* widget : sharedBigBreakWidgets) {
+    widget->setEnabled(anyBig);
   }
 }
 
@@ -256,16 +294,10 @@ void PreferenceWindow::setupReminderTab() {
           &PrefControllerBase::explicitSync, this, [this]() {
             ui->confirmAfterBox->setMaximum(ui->flashForBox->value());
             ui->confirmAfterSlider->setMaximum(ui->flashForBox->value());
-            ui->reminderBehaviorLabel->setArgs(
-                {ui->flashForBox->value(), ui->confirmAfterBox->value()});
           });
-  connect(controllers->add(PrefGroup::Reminder,
-                           new PrefController<QSpinBox, int>(
-                               ui->confirmAfterBox, preferences->confirmAfter)),
-          &PrefControllerBase::explicitSync, this, [this]() {
-            ui->reminderBehaviorLabel->setArgs(
-                {ui->flashForBox->value(), ui->confirmAfterBox->value()});
-          });
+  controllers->add(PrefGroup::Reminder,
+                   new PrefController<QSpinBox, int>(ui->confirmAfterBox,
+                                                     preferences->confirmAfter));
   controllers->add(PrefGroup::Reminder,
                    new PrefController<QSpinBox, int>(ui->flashTrayForBox,
                                                      preferences->flashTrayFor));
@@ -282,6 +314,15 @@ void PreferenceWindow::setupReminderTab() {
   controllers->add(PrefGroup::Reminder, new PrefController<QCheckBox, bool>(
                                             ui->autoCloseWindowAfterBigBreak,
                                             preferences->autoCloseWindowAfterBigBreak));
+
+  ui->autoScreenLock->addItem(tr("Disabled"), 0);
+  ui->autoScreenLock->addItem(tr("%n sec", "", 30), 30);
+  ui->autoScreenLock->addItem(tr("%n min", "", 1), 60);
+  ui->autoScreenLock->addItem(tr("%n min", "", 2), 120);
+  ui->autoScreenLock->addItem(tr("%n min", "", 5), 300);
+  controllers->add(PrefGroup::Reminder,
+                   new PrefController<QComboBox, int>(ui->autoScreenLock,
+                                                      preferences->autoScreenLock));
 }
 
 void PreferenceWindow::setupInterfaceTab() {
@@ -373,6 +414,21 @@ void PreferenceWindow::setupInterfaceTab() {
   });
   connect(ui->clearBigBackgroundImage, &QPushButton::pressed, this,
           [this]() { ui->bigBackgroundImagePath->setText(""); });
+
+#ifdef Q_OS_LINUX
+  ui->quickBreak->setText(tr("Start next break after middle clicking on tray icon"));
+  controllers->add(PrefGroup::Interface, new PrefController<QCheckBox, bool>(
+                                             ui->quickBreak, preferences->quickBreak));
+#endif
+#ifdef Q_OS_WIN
+  ui->quickBreak->setText(tr("Start next break after double clicking on tray icon"));
+  controllers->add(PrefGroup::Interface, new PrefController<QCheckBox, bool>(
+                                             ui->quickBreak, preferences->quickBreak));
+#endif
+#ifdef Q_OS_MAC
+  ui->quickBreak->setHidden(true);
+  ui->quickBreakDivider->setHidden(true);
+#endif
 }
 
 void PreferenceWindow::setupPauseTab() {
@@ -382,20 +438,25 @@ void PreferenceWindow::setupPauseTab() {
   controllers->add(PrefGroup::Pause, new PrefController<QCheckBox, bool>(
                                          ui->treatInhibitorAsActivityCheck,
                                          preferences->treatInhibitorAsActivity));
+  auto updateResetLabels = [this]() {
+    ui->label_24->setArgs({ui->resetBreakBox->value(), ui->resetCycleBox->value()});
+  };
   connect(controllers->add(PrefGroup::Pause,
                            new PrefController<QSpinBox, int>(
                                ui->resetBreakBox, preferences->resetAfterPause, 60)),
-          &PrefControllerBase::explicitSync, this, [this]() {
+          &PrefControllerBase::explicitSync, this, [this, updateResetLabels]() {
             ui->resetCycleBox->setMinimum(ui->resetBreakBox->value());
             ui->resetCycleSlider->setMinimum(ui->resetBreakBox->value());
+            updateResetLabels();
           });
   connect(
       controllers->add(PrefGroup::Pause,
                        new PrefController<QSpinBox, int>(
                            ui->resetCycleBox, preferences->resetCycleAfterPause, 60)),
-      &PrefControllerBase::explicitSync, this, [this]() {
+      &PrefControllerBase::explicitSync, this, [this, updateResetLabels]() {
         ui->resetBreakBox->setMaximum(ui->resetCycleBox->value());
         ui->resetBreakSlider->setMaximum(ui->resetCycleBox->value());
+        updateResetLabels();
       });
   controllers->add(PrefGroup::Pause,
                    new PrefController<QCheckBox, bool>(ui->pauseOnBatteryCheck,
@@ -483,30 +544,39 @@ void PreferenceWindow::setupPauseTab() {
       PrefGroup::Pause,
       new PrefController<QCheckBox, bool>(ui->pauseOnUnknownMonitorCheck,
                                           preferences->pauseOnUnknownMonitor));
-  controllers->add(PrefGroup::Pause,
-                   new PrefController<QListWidget, QStringList>(
-                       ui->knownMonitorsList, preferences->knownMonitors));
+  auto knownMonitorsController = controllers->add(
+      PrefGroup::Pause, new PrefController<QListWidget, QStringList>(
+                            ui->knownMonitorsList, preferences->knownMonitors));
   auto syncMonitorWidgets = [this]() {
     bool enabled = ui->pauseOnUnknownMonitorCheck->isChecked();
     ui->knownMonitorsList->setEnabled(enabled);
     ui->markKnownMonitorsButton->setEnabled(enabled);
     ui->removeKnownMonitorButton->setEnabled(
         enabled && !ui->knownMonitorsList->selectedItems().isEmpty());
+    ui->unknownMonitorEmptyHint->setVisible(enabled &&
+                                            ui->knownMonitorsList->count() == 0);
   };
   connect(pauseOnUnknownMonitorController, &PrefControllerBase::explicitSync, this,
           syncMonitorWidgets);
+  connect(knownMonitorsController, &PrefControllerBase::explicitSync, this,
+          syncMonitorWidgets);
   connect(ui->knownMonitorsList, &QListWidget::itemSelectionChanged, this,
           syncMonitorWidgets);
-  connect(ui->markKnownMonitorsButton, &QPushButton::pressed, this, [this]() {
-    QStringList existing;
-    for (int i = 0; i < ui->knownMonitorsList->count(); ++i)
-      existing.append(ui->knownMonitorsList->item(i)->text());
-    for (const QString& id : ScreenMonitor::connectedScreenIds()) {
-      if (!existing.contains(id)) ui->knownMonitorsList->addItem(id);
-    }
-  });
+  connect(ui->markKnownMonitorsButton, &QPushButton::pressed, this,
+          [this, syncMonitorWidgets]() {
+            QStringList existing;
+            for (int i = 0; i < ui->knownMonitorsList->count(); ++i)
+              existing.append(ui->knownMonitorsList->item(i)->text());
+            for (const QString& id : ScreenMonitor::connectedScreenIds()) {
+              if (!existing.contains(id)) ui->knownMonitorsList->addItem(id);
+            }
+            syncMonitorWidgets();
+          });
   connect(ui->removeKnownMonitorButton, &QPushButton::pressed, this,
-          [this]() { qDeleteAll(ui->knownMonitorsList->selectedItems()); });
+          [this, syncMonitorWidgets]() {
+            qDeleteAll(ui->knownMonitorsList->selectedItems());
+            syncMonitorWidgets();
+          });
 }
 
 void PreferenceWindow::setupSoundTab() {
@@ -579,34 +649,17 @@ void PreferenceWindow::setupGeneralTab() {
   ui->languageDivider->setHidden(true);
 #endif
 
-  ui->autoScreenLock->addItem(tr("Disabled"), 0);
-  ui->autoScreenLock->addItem(tr("%n sec", "", 30), 30);
-  ui->autoScreenLock->addItem(tr("%n min", "", 1), 60);
-  ui->autoScreenLock->addItem(tr("%n min", "", 2), 120);
-  ui->autoScreenLock->addItem(tr("%n min", "", 5), 300);
-  controllers->add(PrefGroup::General,
-                   new PrefController<QComboBox, int>(ui->autoScreenLock,
-                                                      preferences->autoScreenLock));
-
-#ifdef Q_OS_LINUX
-  ui->quickBreak->setText(tr("Start next break after middle clicking on tray icon"));
-  controllers->add(PrefGroup::General, new PrefController<QCheckBox, bool>(
-                                           ui->quickBreak, preferences->quickBreak));
-#endif
-#ifdef Q_OS_WIN
-  ui->quickBreak->setText(tr("Start next break after double clicking on tray icon"));
-  controllers->add(PrefGroup::General, new PrefController<QCheckBox, bool>(
-                                           ui->quickBreak, preferences->quickBreak));
-#endif
-#ifdef Q_OS_MAC
-  ui->quickBreak->setHidden(true);
-  ui->quickBreakDivider->setHidden(true);
-#endif
+  connect(ui->openConfigDirButton, &QPushButton::clicked, this, [this]() {
+    QDesktopServices::openUrl(QUrl::fromLocalFile(
+        QFileInfo(preferences->settings->fileName()).absolutePath()));
+  });
+  connect(ui->openDbDirButton, &QPushButton::clicked, this, []() {
+    QDesktopServices::openUrl(
+        QUrl::fromLocalFile(QFileInfo(BreakDatabase::dbPath()).absolutePath()));
+  });
 
 #if defined(LINUX_DIST_FLATPAK) || defined(SANE_APP_STORE)
-  ui->hookScriptDivider->setHidden(true);
-  ui->hookScriptLabel->setHidden(true);
-  ui->hookScriptInputContainer->setHidden(true);
+  ui->hookScriptSection->setHidden(true);
 #else
   controllers->add(PrefGroup::General,
                    new PrefController<QLineEdit, QString>(ui->hookScriptPath,
@@ -970,8 +1023,10 @@ void PreferenceWindow::advanceBreakWindowPreview() {
     case PreviewStep::SmallFullScreen:
       breakWindows->showFullScreen();
       breakWindows->showButtons(previewButtons);
-      previewStep = preferences->bigBreakEnabled->get() ? PreviewStep::BigPrompt
-                                                        : PreviewStep::Finish;
+      previewStep = (preferences->bigBreakEnabled->get() ||
+                     preferences->focusBigBreakEnabled->get())
+                        ? PreviewStep::BigPrompt
+                        : PreviewStep::Finish;
       previewTimer->start(4000);
       break;
     case PreviewStep::BigPrompt:

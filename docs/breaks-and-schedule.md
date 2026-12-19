@@ -22,7 +22,7 @@ Big breaks can be turned off if you prefer uniform intervals.
 Before a break starts, Sane Break can give you an early heads-up under **Preferences -> Reminder** so you can wrap up your current line of thought.
 
 - **Flash tray icon before break** (default **30 seconds**) blinks the system tray icon during the final seconds of a work session. Setting it to `0` disables tray flashing.
-- **Show heads-up before break** (default **30 seconds**) displays a small floating pill at the top center of the screen showing the remaining time before the break. Clicking the pill starts the break immediately. Setting it to `0` disables the heads-up pill.
+- **Show heads-up banner before break** (default **30 seconds**) displays a small floating pill at the top center of the screen showing the remaining time before the break. Clicking the pill starts the break immediately. Setting it to `0` disables the heads-up pill.
 
 ![Heads-up pill notification](/screenshots/heads-up-window.png)
 
@@ -52,7 +52,7 @@ When the full-screen break locks in place, action buttons appear at the bottom o
 
 - **Lock Screen** immediately locks your OS session.
 - **Pause Media** pauses active audio or video playback across the system.
-- **Exit Force Break** shrinks the locked full-screen overlay back to the flashing prompt and restarts the prompt timer. To prevent endless bypassing, this button is limited by **Max number of force break exits** (default **2 times** per break).
+- **Exit Force Break** shrinks the locked full-screen overlay back to the flashing prompt and restarts the prompt timer. To prevent endless bypassing, this button is limited by **Max force break exits (per break)** (default **2 times** per break).
 
 ![Full-screen break window](/screenshots/break-window.png)
 
@@ -68,7 +68,7 @@ When the break countdown reaches zero, Sane Break checks whether you are back at
   - When unchecked, the full-screen overlay stays on screen at `0` with action buttons hidden (and displays `Break has ended` if **Time when break ends** is enabled) until you move the mouse or press a key.
   - If you remain away after a small break for at least the extra length of a big break, Sane Break counts the extended absence as a full recovery rest and resets the big-break cycle counter.
 
-**Automatic screen lock after break start** under **Preferences -> General** (Disabled, 30 sec, 1 min, 2 min, or 5 min) starts a timer when the break enters full-screen mode and locks your session if no input is detected before the timer expires.
+**Automatic screen lock after break start** under **Preferences -> Reminder -> After Break** (Disabled, 30 sec, 1 min, 2 min, or 5 min) starts a timer when the break enters full-screen mode and locks your session if no input is detected before the timer expires.
 
 ## Tray Icon and Quick Actions
 
@@ -80,4 +80,4 @@ The system tray icon displays your current mode and progress at a glance.
 - **Blue progress ring** indicates that [Meeting Mode](/modes-and-postponing#meeting-and-presentation-mode) is active.
 - **Pause icon** appears while breaks are paused, during an active break, or while a postponed countdown exceeds a normal work interval.
 
-The tray menu provides **Next break after...** and **Next big break after...** to start a break early. Enabling **Start next break after middle clicking on tray icon** (Linux) or **double clicking on tray icon** (Windows) under **Preferences -> General** triggers the next break directly from the tray icon.
+The tray menu provides **Next break after...** and **Next big break after...** to start a break early. Enabling **Start next break after middle clicking on tray icon** (Linux) or **double clicking on tray icon** (Windows) under **Preferences -> Interface -> Tray Icon** triggers the next break directly from the tray icon.

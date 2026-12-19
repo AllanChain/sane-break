@@ -584,7 +584,7 @@
                          </size>
                         </property>
                         <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Break length&quot; config (big break)">Duration of big breaks (in seconds)</string>
+                         <string extracomment="Tooltip for &quot;Break length&quot; config (big break)">Duration of big breaks (in minutes)</string>
                         </property>
                         <property name="text">
                          <string>Break length</string>
@@ -634,6 +634,19 @@
                       </item>
                      </layout>
                     </item>
+                    <item>
+                     <widget class="QLabel" name="normalScheduleSummary">
+                      <property name="prefMuted" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
                    </layout>
                   </widget>
                  </item>
@@ -672,7 +685,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="text">
-                    <string>When you activate Focus Mode from the tray, breaks will follow this schedule instead. Use it for shorter breaks when you need to stay focused.</string>
+                    <string>Start Focus Mode from the tray menu to use this schedule instead.</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>
@@ -950,7 +963,7 @@
                          </size>
                         </property>
                         <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Break length&quot; config (big break)">Duration of big breaks (in seconds)</string>
+                         <string extracomment="Tooltip for &quot;Break length&quot; config (big break)">Duration of big breaks (in minutes)</string>
                         </property>
                         <property name="text">
                          <string>Break length</string>
@@ -999,6 +1012,19 @@
                        </widget>
                       </item>
                      </layout>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="focusScheduleSummary">
+                      <property name="prefMuted" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
                     </item>
                    </layout>
                   </widget>
@@ -1053,7 +1079,7 @@
                     <item>
                      <widget class="DynamicLabel" name="postponeSessionRatioLabel">
                       <property name="text">
-                       <string>Maximum postpone time as a percentage of your work session (&lt;b&gt;%1&lt;/b&gt; min)</string>
+                       <string>Maximum postpone time as a percentage of your work session (up to &lt;b&gt;%1 min&lt;/b&gt;)</string>
                       </property>
                       <property name="wordWrap">
                        <bool>true</bool>
@@ -1070,6 +1096,9 @@
                         <property name="minimum">
                          <number>1</number>
                         </property>
+                        <property name="maximum">
+                         <number>100</number>
+                        </property>
                         <property name="orientation">
                          <enum>Qt::Orientation::Horizontal</enum>
                         </property>
@@ -1085,6 +1114,12 @@
                         </property>
                         <property name="suffix">
                          <string notr="true">%</string>
+                        </property>
+                        <property name="minimum">
+                         <number>1</number>
+                        </property>
+                        <property name="maximum">
+                         <number>100</number>
                         </property>
                         <property name="value">
                          <number>1</number>
@@ -1118,7 +1153,7 @@
                     <item>
                      <widget class="QLabel" name="label_81">
                       <property name="text">
-                       <string>Postponing breaks adds extra time to your next long break, proportional to how much time you postponed. You can adjust the multiplier for how much extra time is added.</string>
+                       <string>Postponing adds extra time to the delayed break. At 100%, the extra time matches your normal break-to-work ratio.</string>
                       </property>
                       <property name="wordWrap">
                        <bool>true</bool>
@@ -1170,28 +1205,56 @@
                       </item>
                      </layout>
                     </item>
-                    <item>
-                     <widget class="QFrame" name="postponeDivider2">
-                      <property name="prefDivider" stdset="0">
-                       <bool>true</bool>
-                      </property>
-                      <property name="minimumSize">
-                       <size>
-                        <width>0</width>
-                        <height>1</height>
-                       </size>
-                      </property>
-                      <property name="maximumSize">
-                       <size>
-                        <width>16777215</width>
-                        <height>1</height>
-                       </size>
-                      </property>
-                      <property name="frameShape">
-                       <enum>QFrame::Shape::HLine</enum>
-                      </property>
-                     </widget>
-                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QVBoxLayout" name="focusMeetingSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="focusMeetingTitle">
+                   <property name="text">
+                    <string>&lt;h3&gt;Focus &amp;amp; Meeting Modes&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="focusMeetingCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QVBoxLayout" name="focusMeetingCardLayout">
+                    <property name="spacing">
+                     <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>14</number>
+                    </property>
                     <item>
                      <layout class="QHBoxLayout" name="minReasonLengthLayout" stretch="1,0">
                       <property name="spacing">
@@ -1203,7 +1266,7 @@
                          <string extracomment="Tooltip for minimum reason length">Minimum number of characters required for the reason when entering meeting or focus mode. Set to 0 to make the reason optional.</string>
                         </property>
                         <property name="text">
-                         <string>Minimum reason length for meeting and focus mode</string>
+                         <string>Minimum reason length</string>
                         </property>
                         <property name="wordWrap">
                          <bool>true</bool>
@@ -1214,9 +1277,15 @@
                        <widget class="QSpinBox" name="minReasonLengthBox">
                         <property name="minimumSize">
                          <size>
-                          <width>108</width>
+                          <width>124</width>
                           <height>0</height>
                          </size>
+                        </property>
+                        <property name="specialValueText">
+                         <string>Optional</string>
+                        </property>
+                        <property name="suffix">
+                         <string> chars</string>
                         </property>
                         <property name="minimum">
                          <number>0</number>
@@ -1257,199 +1326,6 @@
                 <number>0</number>
                </property>
                <item>
-                <layout class="QVBoxLayout" name="reminderBehaviorSectionLayout">
-                 <property name="spacing">
-                  <number>6</number>
-                 </property>
-                 <property name="leftMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="topMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="rightMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="bottomMargin">
-                  <number>0</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="reminderBehaviorTitle">
-                   <property name="text">
-                    <string>&lt;h3&gt;Reminder Behavior&lt;/h3&gt;</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="DynamicLabel" name="reminderBehaviorLabel">
-                   <property name="prefMuted" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="toolTip">
-                    <string/>
-                   </property>
-                   <property name="text">
-                    <string>&lt;p&gt;Sane Break shows a small prompt for &lt;b&gt;%1&lt;/b&gt; seconds. If you stop your activity during that time, or choose to continue until the timer runs out, it transitions to full-screen. During the break, Sane Break locks into full-screen mode after &lt;b&gt;%2&lt;/b&gt; seconds of inactivity. If you resume activity before the lock, the prompt shrinks to a small window temporarily but re-expands to full-screen when you're idle again or the timer ends.&lt;/p&gt;</string>
-                   </property>
-                   <property name="wordWrap">
-                    <bool>true</bool>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QFrame" name="reminderTimingCard">
-                   <property name="prefCard" stdset="0">
-                    <bool>true</bool>
-                   </property>
-                   <layout class="QVBoxLayout" name="reminderTimingCardLayout">
-                    <property name="spacing">
-                     <number>10</number>
-                    </property>
-                    <property name="leftMargin">
-                     <number>16</number>
-                    </property>
-                    <property name="topMargin">
-                     <number>14</number>
-                    </property>
-                    <property name="rightMargin">
-                     <number>16</number>
-                    </property>
-                    <property name="bottomMargin">
-                     <number>14</number>
-                    </property>
-                    <item>
-                     <layout class="QGridLayout" name="gridLayout_7" columnstretch="0,1,0">
-                      <property name="horizontalSpacing">
-                       <number>12</number>
-                      </property>
-                      <property name="verticalSpacing">
-                       <number>10</number>
-                      </property>
-                      <item row="0" column="0">
-                       <widget class="QLabel" name="label_13">
-                        <property name="minimumSize">
-                         <size>
-                          <width>148</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Flash break prompt for&quot; config">Time in seconds before forcing break after work reminder appears.</string>
-                        </property>
-                        <property name="text">
-                         <string>Show break prompt for</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="1">
-                       <widget class="SteppedSlider" name="flashForSlider">
-                        <property name="minimum">
-                         <number>10</number>
-                        </property>
-                        <property name="maximum">
-                         <number>300</number>
-                        </property>
-                        <property name="singleStep">
-                         <number>10</number>
-                        </property>
-                        <property name="pageStep">
-                         <number>30</number>
-                        </property>
-                        <property name="value">
-                         <number>30</number>
-                        </property>
-                        <property name="orientation">
-                         <enum>Qt::Orientation::Horizontal</enum>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="2">
-                       <widget class="QSpinBox" name="flashForBox">
-                        <property name="minimumSize">
-                         <size>
-                          <width>108</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="suffix">
-                         <string> sec</string>
-                        </property>
-                        <property name="minimum">
-                         <number>10</number>
-                        </property>
-                        <property name="maximum">
-                         <number>65535</number>
-                        </property>
-                        <property name="value">
-                         <number>30</number>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="1" column="0">
-                       <widget class="QLabel" name="label_14">
-                        <property name="minimumSize">
-                         <size>
-                          <width>148</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Confirm break after&quot; config">After idle for that long during break, Sane Break will keep full screen and there's no way back.</string>
-                        </property>
-                        <property name="text">
-                         <string>Confirm break after</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="1" column="1">
-                       <widget class="SteppedSlider" name="confirmAfterSlider">
-                        <property name="minimum">
-                         <number>5</number>
-                        </property>
-                        <property name="maximum">
-                         <number>30</number>
-                        </property>
-                        <property name="singleStep">
-                         <number>5</number>
-                        </property>
-                        <property name="value">
-                         <number>30</number>
-                        </property>
-                        <property name="orientation">
-                         <enum>Qt::Orientation::Horizontal</enum>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="1" column="2">
-                       <widget class="QSpinBox" name="confirmAfterBox">
-                        <property name="minimumSize">
-                         <size>
-                          <width>108</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="suffix">
-                         <string> sec</string>
-                        </property>
-                        <property name="minimum">
-                         <number>5</number>
-                        </property>
-                        <property name="maximum">
-                         <number>65535</number>
-                        </property>
-                        <property name="value">
-                         <number>30</number>
-                        </property>
-                       </widget>
-                      </item>
-                     </layout>
-                    </item>
-                   </layout>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
                 <layout class="QVBoxLayout" name="reminderAlertsSectionLayout">
                  <property name="spacing">
                   <number>6</number>
@@ -1469,16 +1345,16 @@
                  <item>
                   <widget class="QLabel" name="reminderAlertsTitle">
                    <property name="text">
-                    <string>&lt;h3&gt;Before &amp; During Break&lt;/h3&gt;</string>
+                    <string>&lt;h3&gt;Before Break&lt;/h3&gt;</string>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QFrame" name="reminderExitsCard">
+                  <widget class="QFrame" name="beforeBreakCard">
                    <property name="prefCard" stdset="0">
                     <bool>true</bool>
                    </property>
-                   <layout class="QVBoxLayout" name="reminderExitsCardLayout">
+                   <layout class="QVBoxLayout" name="beforeBreakCardLayout">
                     <property name="spacing">
                      <number>10</number>
                     </property>
@@ -1495,30 +1371,53 @@
                      <number>14</number>
                     </property>
                     <item>
-                     <layout class="QHBoxLayout" name="flashTrayLayout" stretch="1,0">
+                     <layout class="QHBoxLayout" name="headsUpLayout" stretch="1,0">
                       <property name="spacing">
                        <number>12</number>
                       </property>
                       <item>
-                       <widget class="QLabel" name="flashTrayLabel">
-                        <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Flash tray icon before break&quot; config">Tray icon will start flashing this many seconds before the break. Set to 0 to disable.</string>
+                       <layout class="QVBoxLayout" name="headsUpTextLayout">
+                        <property name="spacing">
+                         <number>2</number>
                         </property>
-                        <property name="text">
-                         <string>Flash tray icon before break</string>
-                        </property>
-                        <property name="wordWrap">
-                         <bool>true</bool>
-                        </property>
-                       </widget>
+                        <item>
+                         <widget class="QLabel" name="headsUpLabel">
+                          <property name="toolTip">
+                           <string extracomment="Tooltip for &quot;Show heads-up before break&quot; config">Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</string>
+                          </property>
+                          <property name="text">
+                           <string>Show heads-up banner before break</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLabel" name="headsUpSubHint">
+                          <property name="prefMuted" stdset="0">
+                           <bool>true</bool>
+                          </property>
+                          <property name="text">
+                           <string>Shows a small countdown banner at the top of the screen. Click it to start the break early.</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
                       </item>
-                      <item>
-                       <widget class="QSpinBox" name="flashTrayForBox">
+                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                       <widget class="QSpinBox" name="headsUpForBox">
                         <property name="minimumSize">
                          <size>
-                          <width>108</width>
+                          <width>120</width>
                           <height>0</height>
                          </size>
+                        </property>
+                        <property name="specialValueText">
+                         <string>Disabled</string>
                         </property>
                         <property name="suffix">
                          <string> sec</string>
@@ -1527,10 +1426,10 @@
                          <number>0</number>
                         </property>
                         <property name="maximum">
-                         <number>60</number>
+                         <number>120</number>
                         </property>
                         <property name="value">
-                         <number>10</number>
+                         <number>30</number>
                         </property>
                        </widget>
                       </item>
@@ -1559,17 +1458,17 @@
                      </widget>
                     </item>
                     <item>
-                     <layout class="QHBoxLayout" name="headsUpLayout" stretch="1,0">
+                     <layout class="QHBoxLayout" name="flashTrayLayout" stretch="1,0">
                       <property name="spacing">
                        <number>12</number>
                       </property>
                       <item>
-                       <widget class="QLabel" name="headsUpLabel">
+                       <widget class="QLabel" name="flashTrayLabel">
                         <property name="toolTip">
-                         <string extracomment="Tooltip for &quot;Show heads-up before break&quot; config">Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</string>
+                         <string extracomment="Tooltip for &quot;Flash tray icon before break&quot; config">Tray icon will start flashing this many seconds before the break. Set to 0 to disable.</string>
                         </property>
                         <property name="text">
-                         <string>Show heads-up before break</string>
+                         <string>Flash tray icon before break</string>
                         </property>
                         <property name="wordWrap">
                          <bool>true</bool>
@@ -1577,12 +1476,15 @@
                        </widget>
                       </item>
                       <item>
-                       <widget class="QSpinBox" name="headsUpForBox">
+                       <widget class="QSpinBox" name="flashTrayForBox">
                         <property name="minimumSize">
                          <size>
-                          <width>108</width>
+                          <width>120</width>
                           <height>0</height>
                          </size>
+                        </property>
+                        <property name="specialValueText">
+                         <string>Disabled</string>
                         </property>
                         <property name="suffix">
                          <string> sec</string>
@@ -1591,10 +1493,269 @@
                          <number>0</number>
                         </property>
                         <property name="maximum">
-                         <number>120</number>
+                         <number>60</number>
                         </property>
                         <property name="value">
-                         <number>30</number>
+                         <number>10</number>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QVBoxLayout" name="reminderBehaviorSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="reminderBehaviorTitle">
+                   <property name="text">
+                    <string>&lt;h3&gt;Break Prompt &amp;amp; Lock-In&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="reminderBehaviorLabel">
+                   <property name="prefMuted" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="toolTip">
+                    <string/>
+                   </property>
+                   <property name="text">
+                    <string>When a break starts, a small prompt flashes at the top of your screen and expands to full screen once you stop working.</string>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="reminderTimingCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QVBoxLayout" name="reminderTimingCardLayout">
+                    <property name="spacing">
+                     <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>14</number>
+                    </property>
+                    <item>
+                     <layout class="QVBoxLayout" name="flashForSectionLayout">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <layout class="QHBoxLayout" name="flashForRowLayout" stretch="0,1,0">
+                        <property name="spacing">
+                         <number>12</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="label_13">
+                          <property name="minimumSize">
+                           <size>
+                            <width>148</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                          <property name="toolTip">
+                           <string extracomment="Tooltip for &quot;Flash break prompt for&quot; config">Time in seconds before forcing break after work reminder appears.</string>
+                          </property>
+                          <property name="text">
+                           <string>Show break prompt for</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="SteppedSlider" name="flashForSlider">
+                          <property name="minimum">
+                           <number>10</number>
+                          </property>
+                          <property name="maximum">
+                           <number>300</number>
+                          </property>
+                          <property name="singleStep">
+                           <number>10</number>
+                          </property>
+                          <property name="pageStep">
+                           <number>30</number>
+                          </property>
+                          <property name="value">
+                           <number>30</number>
+                          </property>
+                          <property name="orientation">
+                           <enum>Qt::Orientation::Horizontal</enum>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QSpinBox" name="flashForBox">
+                          <property name="minimumSize">
+                           <size>
+                            <width>120</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                          <property name="suffix">
+                           <string> sec</string>
+                          </property>
+                          <property name="minimum">
+                           <number>10</number>
+                          </property>
+                          <property name="maximum">
+                           <number>65535</number>
+                          </property>
+                          <property name="value">
+                           <number>30</number>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="flashForHint">
+                        <property name="prefMuted" stdset="0">
+                         <bool>true</bool>
+                        </property>
+                        <property name="text">
+                         <string>If you keep working past this time, Sane Break forces a locked full-screen break.</string>
+                        </property>
+                        <property name="wordWrap">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="reminderDivider1">
+                      <property name="prefDivider" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::HLine</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <layout class="QVBoxLayout" name="confirmAfterSectionLayout">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <layout class="QHBoxLayout" name="confirmAfterRowLayout" stretch="0,1,0">
+                        <property name="spacing">
+                         <number>12</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="label_14">
+                          <property name="minimumSize">
+                           <size>
+                            <width>148</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                          <property name="toolTip">
+                           <string extracomment="Tooltip for &quot;Confirm break after&quot; config">After idle for that long during break, Sane Break will keep full screen and there's no way back.</string>
+                          </property>
+                          <property name="text">
+                           <string>Confirm break after</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="SteppedSlider" name="confirmAfterSlider">
+                          <property name="minimum">
+                           <number>5</number>
+                          </property>
+                          <property name="maximum">
+                           <number>30</number>
+                          </property>
+                          <property name="singleStep">
+                           <number>5</number>
+                          </property>
+                          <property name="value">
+                           <number>30</number>
+                          </property>
+                          <property name="orientation">
+                           <enum>Qt::Orientation::Horizontal</enum>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QSpinBox" name="confirmAfterBox">
+                          <property name="minimumSize">
+                           <size>
+                            <width>120</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                          <property name="suffix">
+                           <string> sec</string>
+                          </property>
+                          <property name="minimum">
+                           <number>5</number>
+                          </property>
+                          <property name="maximum">
+                           <number>65535</number>
+                          </property>
+                          <property name="value">
+                           <number>30</number>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="confirmAfterHint">
+                        <property name="prefMuted" stdset="0">
+                         <bool>true</bool>
+                        </property>
+                        <property name="text">
+                         <string>Locks full screen after this much idle time so mouse or keyboard activity won't shrink and reset the break.</string>
+                        </property>
+                        <property name="wordWrap">
+                         <bool>true</bool>
                         </property>
                        </widget>
                       </item>
@@ -1628,22 +1789,45 @@
                        <number>12</number>
                       </property>
                       <item>
-                       <widget class="QLabel" name="label_12">
-                        <property name="text">
-                         <string>Max number of force break exits</string>
+                       <layout class="QVBoxLayout" name="forceBreakExitsTextLayout">
+                        <property name="spacing">
+                         <number>2</number>
                         </property>
-                        <property name="wordWrap">
-                         <bool>true</bool>
-                        </property>
-                       </widget>
+                        <item>
+                         <widget class="QLabel" name="label_12">
+                          <property name="text">
+                           <string>Max force break exits (per break)</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLabel" name="forceBreakExitsHint">
+                          <property name="prefMuted" stdset="0">
+                           <bool>true</bool>
+                          </property>
+                          <property name="text">
+                           <string>How many times you can use &quot;Exit Force Break&quot; during a locked break to return to the prompt.</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
                       </item>
-                      <item>
+                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
                        <widget class="QSpinBox" name="maxForceBreakExits">
                         <property name="minimumSize">
                          <size>
-                          <width>108</width>
+                          <width>120</width>
                           <height>0</height>
                          </size>
+                        </property>
+                        <property name="specialValueText">
+                         <string>Disabled</string>
                         </property>
                         <property name="suffix">
                          <string> times</string>
@@ -1738,6 +1922,93 @@
                       </property>
                      </widget>
                     </item>
+                    <item>
+                     <widget class="QLabel" name="autoCloseHint">
+                      <property name="prefMuted" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="text">
+                       <string>When off, the break window stays open until you return.</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="reminderDivider5">
+                      <property name="prefDivider" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::HLine</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="1,0">
+                      <property name="spacing">
+                       <number>12</number>
+                      </property>
+                      <item>
+                       <layout class="QVBoxLayout" name="autoScreenLockTextLayout">
+                        <property name="spacing">
+                         <number>2</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="autoScreenLockLabel">
+                          <property name="toolTip">
+                           <string extracomment="Tooltip for &quot;Auto screen lock&quot; config">Let's say you've configured it to 2 minutes. If the break is shorter than 2 minutes, the
+screen will lock 2 minutes after the break starts, provided there is no activity after the
+break. If the break is longer than 2 minutes, the screen will be locked regardless.</string>
+                          </property>
+                          <property name="text">
+                           <string>Automatic screen lock after break start</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLabel" name="autoScreenLockHint">
+                          <property name="prefMuted" stdset="0">
+                           <bool>true</bool>
+                          </property>
+                          <property name="text">
+                           <string>Locks the screen after this delay if you remain idle, or during the break if the break is longer.</string>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </item>
+                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                       <widget class="QComboBox" name="autoScreenLock">
+                        <property name="minimumSize">
+                         <size>
+                          <width>140</width>
+                          <height>0</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
                    </layout>
                   </widget>
                  </item>
@@ -1764,189 +2035,48 @@
                 <number>0</number>
                </property>
                <item>
-                <layout class="QVBoxLayout" name="trayIconSectionLayout">
-                 <property name="spacing">
-                  <number>6</number>
+                <widget class="QFrame" name="previewCalloutCard">
+                 <property name="prefCallout" stdset="0">
+                  <bool>true</bool>
                  </property>
-                 <property name="leftMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="topMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="rightMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="bottomMargin">
-                  <number>0</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="trayIconHeaderLabel">
-                   <property name="text">
-                    <string>&lt;h3&gt;Tray Icon&lt;/h3&gt;</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QFrame" name="interfaceTrayCard">
-                   <property name="prefCard" stdset="0">
-                    <bool>true</bool>
-                   </property>
-                   <layout class="QVBoxLayout" name="interfaceTrayCardLayout">
-                    <property name="spacing">
-                     <number>10</number>
+                 <layout class="QHBoxLayout" name="previewCalloutLayout" stretch="1,0">
+                  <property name="spacing">
+                   <number>16</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>12</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_19">
+                    <property name="prefMuted" stdset="0">
+                     <bool>true</bool>
                     </property>
-                    <property name="leftMargin">
-                     <number>16</number>
+                    <property name="text">
+                     <string>Preview how your small and big break windows look. Save your changes first.</string>
                     </property>
-                    <property name="topMargin">
-                     <number>14</number>
+                    <property name="wordWrap">
+                     <bool>true</bool>
                     </property>
-                    <property name="rightMargin">
-                     <number>16</number>
+                   </widget>
+                  </item>
+                  <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                   <widget class="QPushButton" name="previewButton">
+                    <property name="text">
+                     <string>Preview Break Windows</string>
                     </property>
-                    <property name="bottomMargin">
-                     <number>14</number>
-                    </property>
-                    <item>
-                     <layout class="QHBoxLayout" name="trayIconStyleLayout" stretch="1,0">
-                      <property name="spacing">
-                       <number>12</number>
-                      </property>
-                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
-                       <widget class="QLabel" name="trayIconStyleLabel">
-                        <property name="text">
-                         <string>Tray icon style</string>
-                        </property>
-                        <property name="wordWrap">
-                         <bool>true</bool>
-                        </property>
-                       </widget>
-                      </item>
-                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
-                       <widget class="QComboBox" name="trayIconStyle">
-                        <property name="minimumSize">
-                         <size>
-                          <width>180</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                       </widget>
-                      </item>
-                     </layout>
-                    </item>
-                   </layout>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <layout class="QVBoxLayout" name="flashPromptSectionLayout">
-                 <property name="spacing">
-                  <number>6</number>
-                 </property>
-                 <property name="leftMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="topMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="rightMargin">
-                  <number>0</number>
-                 </property>
-                 <property name="bottomMargin">
-                  <number>0</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="label_27">
-                   <property name="text">
-                    <string>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QFrame" name="interfaceFlashPromptCard">
-                   <property name="prefCard" stdset="0">
-                    <bool>true</bool>
-                   </property>
-                   <layout class="QVBoxLayout" name="interfaceFlashPromptLayout">
-                    <property name="spacing">
-                     <number>10</number>
-                    </property>
-                    <property name="leftMargin">
-                     <number>16</number>
-                    </property>
-                    <property name="topMargin">
-                     <number>14</number>
-                    </property>
-                    <property name="rightMargin">
-                     <number>16</number>
-                    </property>
-                    <property name="bottomMargin">
-                     <number>14</number>
-                    </property>
-                    <item>
-                     <layout class="QGridLayout" name="gridLayout_10" columnstretch="0,1,0">
-                      <property name="horizontalSpacing">
-                       <number>12</number>
-                      </property>
-                      <property name="verticalSpacing">
-                       <number>0</number>
-                      </property>
-                      <item row="0" column="0">
-                       <widget class="QLabel" name="label_8">
-                        <property name="minimumSize">
-                         <size>
-                          <width>120</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="text">
-                         <string>Flash speed</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="1">
-                       <widget class="SteppedSlider" name="flashSpeedSlider">
-                        <property name="maximum">
-                         <number>200</number>
-                        </property>
-                        <property name="pageStep">
-                         <number>25</number>
-                        </property>
-                        <property name="value">
-                         <number>100</number>
-                        </property>
-                        <property name="orientation">
-                         <enum>Qt::Orientation::Horizontal</enum>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="2">
-                       <widget class="QSpinBox" name="flashSpeedBox">
-                        <property name="minimumSize">
-                         <size>
-                          <width>108</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                        <property name="suffix">
-                         <string notr="true"> BPM</string>
-                        </property>
-                        <property name="maximum">
-                         <number>65535</number>
-                        </property>
-                        <property name="value">
-                         <number>100</number>
-                        </property>
-                       </widget>
-                      </item>
-                     </layout>
-                    </item>
-                   </layout>
-                  </widget>
-                 </item>
-                </layout>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
                </item>
                <item>
                 <layout class="QVBoxLayout" name="fullScreenSectionLayout">
@@ -1968,7 +2098,20 @@
                  <item>
                   <widget class="QLabel" name="fullScreenHeaderLabel">
                    <property name="text">
-                    <string>&lt;h3&gt;Full-Screen Break&lt;/h3&gt;</string>
+                    <string>&lt;h3&gt;Break Messages&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="messagesHint">
+                   <property name="prefMuted" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Enter one message per line. One is chosen at random for each break.</string>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
                    </property>
                   </widget>
                  </item>
@@ -2004,7 +2147,7 @@
                       <item row="0" column="0">
                        <widget class="QLabel" name="label">
                         <property name="text">
-                         <string>Small break messages:</string>
+                         <string>Small break messages</string>
                         </property>
                         <property name="wordWrap">
                          <bool>true</bool>
@@ -2014,7 +2157,7 @@
                       <item row="0" column="1">
                        <widget class="QLabel" name="label_34">
                         <property name="text">
-                         <string>Big break messages:</string>
+                         <string>Big break messages</string>
                         </property>
                         <property name="wordWrap">
                          <bool>true</bool>
@@ -2081,10 +2224,10 @@
                  <item>
                   <widget class="QLabel" name="label_16">
                    <property name="prefMuted" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="text">
-                    <string>&lt;p&gt;User interface components to show in the full-screen break window. The progress bar also appears in the flashing prompt.&lt;/p&gt;</string>
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Elements shown in full-screen breaks. The progress bar also appears in the flashing prompt.</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>
@@ -2125,7 +2268,7 @@
                         <item>
                          <widget class="QLabel" name="label_9">
                           <property name="text">
-                           <string>&lt;h4&gt;Small break&lt;/h4&gt;</string>
+                           <string>&lt;h4&gt;Small Breaks&lt;/h4&gt;</string>
                           </property>
                          </widget>
                         </item>
@@ -2159,6 +2302,9 @@
                         </item>
                         <item>
                          <widget class="QCheckBox" name="smallBreakShowButtons">
+                          <property name="toolTip">
+                           <string>Lock Screen, Pause Media, and Exit Force Break buttons</string>
+                          </property>
                           <property name="text">
                            <string>Buttons</string>
                           </property>
@@ -2179,7 +2325,7 @@
                         </property>
                         <property name="maximumSize">
                          <size>
-                          <width>1</width>
+                          <width>16777215</width>
                           <height>16777215</height>
                          </size>
                         </property>
@@ -2196,7 +2342,7 @@
                         <item>
                          <widget class="QLabel" name="label_29">
                           <property name="text">
-                           <string>&lt;h4&gt;Big break&lt;/h4&gt;</string>
+                           <string>&lt;h4&gt;Big Breaks&lt;/h4&gt;</string>
                           </property>
                          </widget>
                         </item>
@@ -2230,6 +2376,9 @@
                         </item>
                         <item>
                          <widget class="QCheckBox" name="bigBreakShowButtons">
+                          <property name="toolTip">
+                           <string>Lock Screen, Pause Media, and Exit Force Break buttons</string>
+                          </property>
                           <property name="text">
                            <string>Buttons</string>
                           </property>
@@ -2264,17 +2413,17 @@
                  <item>
                   <widget class="QLabel" name="colorThemeHeaderLabel">
                    <property name="text">
-                    <string>&lt;h3&gt;Color Theme&lt;/h3&gt;</string>
+                    <string>&lt;h3&gt;Appearance &amp;amp; Colors&lt;/h3&gt;</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QLabel" name="label_2">
                    <property name="prefMuted" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="text">
-                    <string>All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</string>
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Click a color swatch to pick a color, or enter a &lt;code&gt;#AARRGGBB&lt;/code&gt; hex value.</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>
@@ -2305,7 +2454,7 @@
                     <item>
                      <widget class="QLabel" name="label_smallTheme">
                       <property name="text">
-                       <string>&lt;h4&gt;Small break&lt;/h4&gt;</string>
+                       <string>&lt;h4&gt;Small Breaks&lt;/h4&gt;</string>
                       </property>
                      </widget>
                     </item>
@@ -2333,6 +2482,9 @@
                       </item>
                       <item row="0" column="2">
                        <widget class="QLabel" name="label_smallFlash">
+                        <property name="toolTip">
+                         <string>Tint color of the flashing break prompt</string>
+                        </property>
                         <property name="text">
                          <string>Prompt flash</string>
                         </property>
@@ -2413,7 +2565,7 @@
                     <item>
                      <widget class="QLabel" name="label_bigTheme">
                       <property name="text">
-                       <string>&lt;h4&gt;Big break&lt;/h4&gt;</string>
+                       <string>&lt;h4&gt;Big Breaks&lt;/h4&gt;</string>
                       </property>
                      </widget>
                     </item>
@@ -2441,6 +2593,9 @@
                       </item>
                       <item row="0" column="2">
                        <widget class="QLabel" name="label_bigFlash">
+                        <property name="toolTip">
+                         <string>Tint color of the flashing break prompt</string>
+                        </property>
                         <property name="text">
                          <string>Prompt flash</string>
                         </property>
@@ -2521,7 +2676,7 @@
                     <item>
                      <widget class="QLabel" name="label_sharedTheme">
                       <property name="text">
-                       <string>&lt;h4&gt;Shared&lt;/h4&gt;</string>
+                       <string>&lt;h4&gt;Shared Text&lt;/h4&gt;</string>
                       </property>
                      </widget>
                     </item>
@@ -2550,7 +2705,7 @@
                       <item row="0" column="2">
                        <widget class="QLabel" name="label_countDownColor">
                         <property name="text">
-                         <string>Count down</string>
+                         <string>Countdown</string>
                         </property>
                        </widget>
                       </item>
@@ -2572,48 +2727,227 @@
                 </layout>
                </item>
                <item>
-                <widget class="QFrame" name="previewCalloutCard">
-                 <property name="prefCallout" stdset="0">
-                  <bool>true</bool>
+                <layout class="QVBoxLayout" name="flashPromptSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
                  </property>
-                 <layout class="QHBoxLayout" name="previewCalloutLayout" stretch="1,0">
-                  <property name="spacing">
-                   <number>16</number>
-                  </property>
-                  <property name="leftMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="topMargin">
-                   <number>12</number>
-                  </property>
-                  <property name="rightMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="bottomMargin">
-                   <number>12</number>
-                  </property>
-                  <item>
-                   <widget class="QLabel" name="label_19">
-                    <property name="prefMuted" stdset="0">
-                     <bool>true</bool>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="label_27">
+                   <property name="text">
+                    <string>&lt;h3&gt;Flashing Prompt&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="interfaceFlashPromptCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QVBoxLayout" name="interfaceFlashPromptLayout">
+                    <property name="spacing">
+                     <number>10</number>
                     </property>
-                    <property name="text">
-                     <string>&lt;p&gt;To preview break windows, save all changes first. The preview begins with a 2-second flashing prompt, followed by a 4-second full-screen break. A small break window will appear first, then a big break window.&lt;/p&gt;</string>
+                    <property name="leftMargin">
+                     <number>16</number>
                     </property>
-                    <property name="wordWrap">
-                     <bool>true</bool>
+                    <property name="topMargin">
+                     <number>14</number>
                     </property>
-                   </widget>
-                  </item>
-                  <item alignment="Qt::AlignmentFlag::AlignVCenter">
-                   <widget class="QPushButton" name="previewButton">
-                    <property name="text">
-                     <string>Preview Break Windows</string>
+                    <property name="rightMargin">
+                     <number>16</number>
                     </property>
-                   </widget>
-                  </item>
-                 </layout>
-                </widget>
+                    <property name="bottomMargin">
+                     <number>14</number>
+                    </property>
+                    <item>
+                     <layout class="QGridLayout" name="gridLayout_10" columnstretch="0,1,0">
+                      <property name="horizontalSpacing">
+                       <number>12</number>
+                      </property>
+                      <property name="verticalSpacing">
+                       <number>0</number>
+                      </property>
+                      <item row="0" column="0">
+                       <widget class="QLabel" name="label_8">
+                        <property name="minimumSize">
+                         <size>
+                          <width>120</width>
+                          <height>0</height>
+                         </size>
+                        </property>
+                        <property name="text">
+                         <string>Flash speed</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item row="0" column="1">
+                       <widget class="SteppedSlider" name="flashSpeedSlider">
+                        <property name="minimum">
+                         <number>0</number>
+                        </property>
+                        <property name="maximum">
+                         <number>200</number>
+                        </property>
+                        <property name="pageStep">
+                         <number>25</number>
+                        </property>
+                        <property name="value">
+                         <number>100</number>
+                        </property>
+                        <property name="orientation">
+                         <enum>Qt::Orientation::Horizontal</enum>
+                        </property>
+                       </widget>
+                      </item>
+                      <item row="0" column="2">
+                       <widget class="QSpinBox" name="flashSpeedBox">
+                        <property name="minimumSize">
+                         <size>
+                          <width>120</width>
+                          <height>0</height>
+                         </size>
+                        </property>
+                        <property name="specialValueText">
+                         <string>No flashing</string>
+                        </property>
+                        <property name="suffix">
+                         <string notr="true"> BPM</string>
+                        </property>
+                        <property name="minimum">
+                         <number>0</number>
+                        </property>
+                        <property name="maximum">
+                         <number>65535</number>
+                        </property>
+                        <property name="value">
+                         <number>100</number>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QVBoxLayout" name="trayIconSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="trayIconHeaderLabel">
+                   <property name="text">
+                    <string>&lt;h3&gt;Tray Icon&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="interfaceTrayCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QVBoxLayout" name="interfaceTrayCardLayout">
+                    <property name="spacing">
+                     <number>10</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>14</number>
+                    </property>
+                    <item>
+                     <layout class="QHBoxLayout" name="trayIconStyleLayout" stretch="1,0">
+                      <property name="spacing">
+                       <number>12</number>
+                      </property>
+                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                       <widget class="QLabel" name="trayIconStyleLabel">
+                        <property name="text">
+                         <string>Tray icon style</string>
+                        </property>
+                        <property name="wordWrap">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                      <item alignment="Qt::AlignmentFlag::AlignVCenter">
+                       <widget class="QComboBox" name="trayIconStyle">
+                        <property name="minimumSize">
+                         <size>
+                          <width>180</width>
+                          <height>0</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="quickBreakDivider">
+                      <property name="prefDivider" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::HLine</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="ToggleSwitch" name="quickBreak">
+                      <property name="text">
+                       <string notr="true">Start next break after %1 on tray icon</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
                </item>
               </layout>
              </widget>
@@ -2656,6 +2990,19 @@
                   <widget class="QLabel" name="label_11">
                    <property name="text">
                     <string>&lt;h3&gt;Pause Conditions&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="pauseConditionsHint">
+                   <property name="prefMuted" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Breaks also pause automatically when your screen locks or your computer sleeps.</string>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
                    </property>
                   </widget>
                  </item>
@@ -2770,14 +3117,34 @@
                      </widget>
                     </item>
                     <item>
-                     <widget class="ToggleSwitch" name="treatInhibitorAsActivityCheck">
-                      <property name="toolTip">
-                       <string>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won't trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</string>
+                     <layout class="QVBoxLayout" name="treatInhibitorLayout">
+                      <property name="spacing">
+                       <number>2</number>
                       </property>
-                      <property name="text">
-                       <string>When an app keeps the screen awake, count it as activity (e.g. video playback)</string>
-                      </property>
-                     </widget>
+                      <item>
+                       <widget class="ToggleSwitch" name="treatInhibitorAsActivityCheck">
+                        <property name="toolTip">
+                         <string>Video players, presentations, and some games prevent the screen from sleeping. When on, that counts as activity so the idle pause won't trigger while they run; when off, only your actual input counts. Effectiveness varies by platform: full on ext-idle-notify Wayland; best-effort on X11 where only XScreenSaverSuspend-based inhibition is detected.</string>
+                        </property>
+                        <property name="text">
+                         <string>Count screen-awake apps as activity</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="treatInhibitorHint">
+                        <property name="prefMuted" stdset="0">
+                         <bool>true</bool>
+                        </property>
+                        <property name="text">
+                         <string>Keeps breaks running while watching videos or giving presentations.</string>
+                        </property>
+                        <property name="wordWrap">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
                     </item>
                     <item>
                      <widget class="QFrame" name="pauseDivider2">
@@ -2844,7 +3211,7 @@
                      <bool>true</bool>
                     </property>
                     <property name="text">
-                     <string>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</string>
+                     <string>Enter a program name (e.g. obs, Zoom.app) or path. Use * as a wildcard.</string>
                     </property>
                     <property name="wordWrap">
                      <bool>true</bool>
@@ -2977,6 +3344,19 @@
                   </widget>
                  </item>
                  <item>
+                  <widget class="QLabel" name="externalMonitorsHint">
+                   <property name="prefMuted" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Useful when connecting to a projector or TV. Mark your regular monitors as known first.</string>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
                   <widget class="QFrame" name="externalMonitorsCard">
                    <property name="prefCard" stdset="0">
                     <bool>true</bool>
@@ -3001,6 +3381,19 @@
                      <widget class="ToggleSwitch" name="pauseOnUnknownMonitorCheck">
                       <property name="text">
                        <string>Pause when unknown monitor is connected</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="unknownMonitorEmptyHint">
+                      <property name="prefMuted" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="text">
+                       <string>Mark your current monitors as known to enable detection.</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
                       </property>
                      </widget>
                     </item>
@@ -3081,16 +3474,12 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QLabel" name="label_24">
+                  <widget class="DynamicLabel" name="label_24">
                    <property name="prefMuted" stdset="0">
-                   <bool>true</bool>
-                  </property>
-                  <property name="text">
-                    <string>&lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;If the pause is short, Sane Break will reset the time to the next break.&lt;/li&gt;
-  &lt;li&gt;If it is longer, Sane Break will reset the entire break cycle, and the next break will be the first small break in the cycle.&lt;/li&gt;
-&lt;/ul&gt;</string>
+                    <bool>true</bool>
+                   </property>
+                   <property name="text">
+                    <string>Pauses shorter than &lt;b&gt;%1 min&lt;/b&gt; resume where you left off. Pauses of &lt;b&gt;%1 min&lt;/b&gt; or more reset the next break, and pauses of &lt;b&gt;%2 min&lt;/b&gt; or more reset the full break cycle.</string>
                    </property>
                    <property name="wordWrap">
                     <bool>true</bool>
@@ -3129,7 +3518,7 @@
                       <item row="0" column="0">
                        <widget class="QLabel" name="label_10">
                         <property name="text">
-                         <string>Short pause threshold</string>
+                         <string>Reset next break after</string>
                         </property>
                        </widget>
                       </item>
@@ -3174,7 +3563,7 @@
                       <item row="1" column="0">
                        <widget class="QLabel" name="label_15">
                         <property name="text">
-                         <string>Long pause threshold</string>
+                         <string>Reset break cycle after</string>
                         </property>
                        </widget>
                       </item>
@@ -3272,7 +3661,7 @@
                    <property name="prefCard" stdset="0">
                     <bool>true</bool>
                    </property>
-                   <layout class="QGridLayout" name="soundSmallCardLayout" columnstretch="0,1,0,0">
+                   <layout class="QGridLayout" name="soundSmallCardLayout" columnstretch="1,0,0">
                     <property name="leftMargin">
                      <number>16</number>
                     </property>
@@ -3289,40 +3678,43 @@
                      <number>8</number>
                     </property>
                     <property name="verticalSpacing">
-                     <number>10</number>
+                     <number>8</number>
                     </property>
-                    <item row="0" column="0">
+                    <item row="0" column="0" colspan="3">
                      <widget class="QLabel" name="label_26">
                       <property name="toolTip">
-                       <string>Try restart Sane Break if no sound</string>
+                       <string>Played when the break prompt appears. Try restarting Sane Break if no sound plays.</string>
                       </property>
                       <property name="text">
-                       <string>Bell before breaks</string>
+                       <string>Sound when break starts</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="1">
+                    <item row="1" column="0">
                      <widget class="QComboBox" name="smallStartBellSelect">
                       <property name="editable">
                        <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="2">
+                    <item row="1" column="1">
                      <widget class="QPushButton" name="playSmallStart">
                       <property name="text">
                        <string>Play</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="3">
+                    <item row="1" column="2">
                      <widget class="QPushButton" name="browseSmallStart">
                       <property name="text">
                        <string>Browse</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="1" column="0" colspan="4">
+                    <item row="2" column="0" colspan="3">
                      <widget class="QFrame" name="soundDivider1">
                       <property name="prefDivider" stdset="0">
                        <bool>true</bool>
@@ -3344,31 +3736,34 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="0">
+                    <item row="3" column="0" colspan="3">
                      <widget class="QLabel" name="label_28">
                       <property name="toolTip">
-                       <string>Try restart Sane Break if no sound</string>
+                       <string>Played when the break finishes. Try restarting Sane Break if no sound plays.</string>
                       </property>
                       <property name="text">
-                       <string>Bell after breaks</string>
+                       <string>Sound when break ends</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="1">
+                    <item row="4" column="0">
                      <widget class="QComboBox" name="smallEndBellSelect">
                       <property name="editable">
                        <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="2">
+                    <item row="4" column="1">
                      <widget class="QPushButton" name="playSmallEnd">
                       <property name="text">
                        <string>Play</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="3">
+                    <item row="4" column="2">
                      <widget class="QPushButton" name="browseSmallEnd">
                       <property name="text">
                        <string>Browse</string>
@@ -3409,7 +3804,7 @@
                    <property name="prefCard" stdset="0">
                     <bool>true</bool>
                    </property>
-                   <layout class="QGridLayout" name="soundBigCardLayout" columnstretch="0,1,0,0">
+                   <layout class="QGridLayout" name="soundBigCardLayout" columnstretch="1,0,0">
                     <property name="leftMargin">
                      <number>16</number>
                     </property>
@@ -3426,37 +3821,43 @@
                      <number>8</number>
                     </property>
                     <property name="verticalSpacing">
-                     <number>10</number>
+                     <number>8</number>
                     </property>
-                    <item row="0" column="0">
+                    <item row="0" column="0" colspan="3">
                      <widget class="QLabel" name="label_33">
+                      <property name="toolTip">
+                       <string>Played when the break prompt appears. Try restarting Sane Break if no sound plays.</string>
+                      </property>
                       <property name="text">
-                       <string>Bell before breaks</string>
+                       <string>Sound when break starts</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="1">
+                    <item row="1" column="0">
                      <widget class="QComboBox" name="bigStartBellSelect">
                       <property name="editable">
                        <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="2">
+                    <item row="1" column="1">
                      <widget class="QPushButton" name="playBigStart">
                       <property name="text">
                        <string>Play</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="0" column="3">
+                    <item row="1" column="2">
                      <widget class="QPushButton" name="browseBigStart">
                       <property name="text">
                        <string>Browse</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="1" column="0" colspan="4">
+                    <item row="2" column="0" colspan="3">
                      <widget class="QFrame" name="soundDivider2">
                       <property name="prefDivider" stdset="0">
                        <bool>true</bool>
@@ -3478,28 +3879,34 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="0">
+                    <item row="3" column="0" colspan="3">
                      <widget class="QLabel" name="label_35">
+                      <property name="toolTip">
+                       <string>Played when the break finishes. Try restarting Sane Break if no sound plays.</string>
+                      </property>
                       <property name="text">
-                       <string>Bell after breaks</string>
+                       <string>Sound when break ends</string>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="1">
+                    <item row="4" column="0">
                      <widget class="QComboBox" name="bigEndBellSelect">
                       <property name="editable">
                        <bool>true</bool>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="2">
+                    <item row="4" column="1">
                      <widget class="QPushButton" name="playBigEnd">
                       <property name="text">
                        <string>Play</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="3">
+                    <item row="4" column="2">
                      <widget class="QPushButton" name="browseBigEnd">
                       <property name="text">
                        <string>Browse</string>
@@ -3530,7 +3937,7 @@
              <widget class="QWidget" name="generalPage">
               <layout class="QVBoxLayout" name="verticalLayout_7">
                <property name="spacing">
-                <number>14</number>
+                <number>18</number>
                </property>
                <property name="leftMargin">
                 <number>0</number>
@@ -3545,375 +3952,413 @@
                 <number>0</number>
                </property>
                <item>
-                <widget class="QFrame" name="generalBehaviorCard">
-                 <property name="prefCard" stdset="0">
-                  <bool>true</bool>
+                <layout class="QVBoxLayout" name="generalAppSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
                  </property>
-                 <layout class="QVBoxLayout" name="generalBehaviorCardLayout">
-                  <property name="spacing">
-                   <number>10</number>
-                  </property>
-                  <property name="leftMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="topMargin">
-                   <number>14</number>
-                  </property>
-                  <property name="rightMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="bottomMargin">
-                   <number>14</number>
-                  </property>
-                  <item>
-                   <widget class="QWidget" name="languageSection" native="true">
-                    <layout class="QVBoxLayout" name="languageSectionLayout">
-                     <property name="spacing">
-                      <number>6</number>
-                     </property>
-                     <property name="leftMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="topMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="rightMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="bottomMargin">
-                      <number>0</number>
-                     </property>
-                     <item>
-                      <layout class="QHBoxLayout" name="languageRowLayout" stretch="1,0">
-                       <property name="spacing">
-                        <number>12</number>
-                       </property>
-                       <item>
-                        <widget class="QLabel" name="languageLabel">
-                         <property name="text">
-                          <string>Language</string>
-                         </property>
-                        </widget>
-                       </item>
-                       <item>
-                        <widget class="LanguageSelect" name="languageSelect">
-                         <property name="minimumSize">
-                          <size>
-                           <width>180</width>
-                           <height>0</height>
-                          </size>
-                         </property>
-                        </widget>
-                       </item>
-                      </layout>
-                     </item>
-                     <item>
-                      <layout class="QHBoxLayout" name="languageMetaLayout" stretch="0,1">
-                       <property name="spacing">
-                        <number>12</number>
-                       </property>
-                       <item>
-                        <widget class="QLabel" name="languageLink">
-                         <property name="text">
-                          <string>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</string>
-                         </property>
-                         <property name="openExternalLinks">
-                          <bool>true</bool>
-                         </property>
-                        </widget>
-                       </item>
-                       <item>
-                        <widget class="QLabel" name="languageHint">
-                         <property name="prefMuted" stdset="0">
-                          <bool>true</bool>
-                         </property>
-                         <property name="text">
-                          <string>Change of language will take effect after app restart.</string>
-                         </property>
-                         <property name="alignment">
-                          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-                         </property>
-                         <property name="wordWrap">
-                          <bool>true</bool>
-                         </property>
-                        </widget>
-                       </item>
-                      </layout>
-                     </item>
-                    </layout>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QFrame" name="languageDivider">
-                    <property name="prefDivider" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="frameShape">
-                     <enum>QFrame::Shape::HLine</enum>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="1,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="generalAppHeaderLabel">
+                   <property name="text">
+                    <string>&lt;h3&gt;Application&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="generalBehaviorCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QVBoxLayout" name="generalBehaviorCardLayout">
                     <property name="spacing">
-                     <number>12</number>
+                     <number>10</number>
                     </property>
-                    <item alignment="Qt::AlignmentFlag::AlignVCenter">
-                     <widget class="QLabel" name="autoScreenLockLabel">
-                      <property name="toolTip">
-                       <string extracomment="Tooltip for &quot;Auto screen lock&quot; config">Let's say you've configured it to 2 minutes. If the break is shorter than 2 minutes, the
-screen will lock 2 minutes after the break starts, provided there is no activity after the
-break. If the break is longer than 2 minutes, the screen will be locked regardless.</string>
-                      </property>
-                      <property name="text">
-                       <string>Automatic screen lock after break start</string>
-                      </property>
-                      <property name="wordWrap">
+                    <property name="leftMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>14</number>
+                    </property>
+                    <item>
+                     <widget class="QWidget" name="languageSection" native="true">
+                      <layout class="QVBoxLayout" name="languageSectionLayout">
+                       <property name="spacing">
+                        <number>6</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>0</number>
+                       </property>
+                       <item>
+                        <layout class="QHBoxLayout" name="languageRowLayout" stretch="1,0">
+                         <property name="spacing">
+                          <number>12</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="languageLabel">
+                           <property name="text">
+                            <string>Language</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="LanguageSelect" name="languageSelect">
+                           <property name="minimumSize">
+                            <size>
+                             <width>180</width>
+                             <height>0</height>
+                            </size>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </item>
+                       <item>
+                        <layout class="QHBoxLayout" name="languageMetaLayout" stretch="0,1">
+                         <property name="spacing">
+                          <number>12</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="languageLink">
+                           <property name="text">
+                            <string>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</string>
+                           </property>
+                           <property name="openExternalLinks">
+                            <bool>true</bool>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="languageHint">
+                           <property name="prefMuted" stdset="0">
+                            <bool>true</bool>
+                           </property>
+                           <property name="text">
+                            <string>Change of language will take effect after app restart.</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                           </property>
+                           <property name="wordWrap">
+                            <bool>true</bool>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="languageDivider">
+                      <property name="prefDivider" stdset="0">
                        <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::HLine</enum>
                       </property>
                      </widget>
                     </item>
-                    <item alignment="Qt::AlignmentFlag::AlignVCenter">
-                     <widget class="QComboBox" name="autoScreenLock">
-                      <property name="minimumSize">
-                       <size>
-                        <width>160</width>
-                        <height>0</height>
-                       </size>
+                    <item>
+                     <widget class="ToggleSwitch" name="autoStart">
+                      <property name="text">
+                       <string>Launch Sane Break at start up</string>
                       </property>
                      </widget>
                     </item>
                    </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QWidget" name="hookScriptSection" native="true">
+                 <layout class="QVBoxLayout" name="hookScriptSectionLayout">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="hookScriptHeaderLabel">
+                    <property name="text">
+                     <string>&lt;h3&gt;Automation&lt;/h3&gt;</string>
+                    </property>
+                   </widget>
                   </item>
                   <item>
-                   <widget class="QFrame" name="generalDivider1">
-                    <property name="prefDivider" stdset="0">
+                   <widget class="QLabel" name="hookScriptHint">
+                    <property name="prefMuted" stdset="0">
                      <bool>true</bool>
                     </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="frameShape">
-                     <enum>QFrame::Shape::HLine</enum>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="ToggleSwitch" name="autoStart">
                     <property name="text">
-                     <string>Launch Sane Break at start up</string>
+                     <string>Run a script on break and pause events. &lt;a href=&quot;https://allanchain.github.io/sane-break/hooks&quot;&gt;Learn more&lt;/a&gt;</string>
                     </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QFrame" name="quickBreakDivider">
-                    <property name="prefDivider" stdset="0">
+                    <property name="wordWrap">
                      <bool>true</bool>
                     </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="frameShape">
-                     <enum>QFrame::Shape::HLine</enum>
+                    <property name="openExternalLinks">
+                     <bool>true</bool>
                     </property>
                    </widget>
                   </item>
                   <item>
-                   <widget class="ToggleSwitch" name="quickBreak">
-                    <property name="text">
-                     <string notr="true">Start next break after %1 on tray icon</string>
+                   <widget class="QFrame" name="hookScriptCard">
+                    <property name="prefCard" stdset="0">
+                     <bool>true</bool>
                     </property>
+                    <layout class="QHBoxLayout" name="hookScriptCardLayout" stretch="0,1">
+                     <property name="spacing">
+                      <number>12</number>
+                     </property>
+                     <property name="leftMargin">
+                      <number>16</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>14</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>16</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>14</number>
+                     </property>
+                     <item>
+                      <widget class="QLabel" name="hookScriptLabel">
+                       <property name="toolTip">
+                        <string>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</string>
+                       </property>
+                       <property name="text">
+                        <string>Lifecycle hook script</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QWidget" name="hookScriptInputContainer" native="true">
+                       <layout class="QHBoxLayout" name="hookScriptLayout">
+                        <property name="spacing">
+                         <number>8</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QLineEdit" name="hookScriptPath">
+                          <property name="placeholderText">
+                           <string>None</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="browseHookScript">
+                          <property name="text">
+                           <string>Browse</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="clearHookScript">
+                          <property name="text">
+                           <string>Clear</string>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </widget>
+                     </item>
+                    </layout>
                    </widget>
                   </item>
                  </layout>
                 </widget>
                </item>
                <item>
-                <widget class="QFrame" name="generalFilesCard">
-                 <property name="prefCard" stdset="0">
-                  <bool>true</bool>
+                <layout class="QVBoxLayout" name="dataFilesSectionLayout">
+                 <property name="spacing">
+                  <number>6</number>
                  </property>
-                 <layout class="QGridLayout" name="generalFilesCardLayout" columnstretch="0,1">
-                  <property name="leftMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="topMargin">
-                   <number>14</number>
-                  </property>
-                  <property name="rightMargin">
-                   <number>16</number>
-                  </property>
-                  <property name="bottomMargin">
-                   <number>14</number>
-                  </property>
-                  <property name="horizontalSpacing">
-                   <number>12</number>
-                  </property>
-                  <property name="verticalSpacing">
-                   <number>10</number>
-                  </property>
-                  <item row="0" column="0">
-                   <widget class="QLabel" name="label_18">
-                    <property name="text">
-                     <string>Configuration file</string>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="dataFilesHeaderLabel">
+                   <property name="text">
+                    <string>&lt;h3&gt;Data &amp;amp; Configuration&lt;/h3&gt;</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="generalFilesCard">
+                   <property name="prefCard" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <layout class="QGridLayout" name="generalFilesCardLayout" columnstretch="0,1,0">
+                    <property name="leftMargin">
+                     <number>16</number>
                     </property>
-                   </widget>
-                  </item>
-                  <item row="0" column="1">
-                   <widget class="QLineEdit" name="configFile">
-                    <property name="prefReadOnlyPath" stdset="0">
-                     <bool>true</bool>
+                    <property name="topMargin">
+                     <number>14</number>
                     </property>
-                    <property name="readOnly">
-                     <bool>true</bool>
+                    <property name="rightMargin">
+                     <number>16</number>
                     </property>
-                   </widget>
-                  </item>
-                  <item row="1" column="0" colspan="2">
-                   <widget class="QFrame" name="generalDivider2">
-                    <property name="prefDivider" stdset="0">
-                     <bool>true</bool>
+                    <property name="bottomMargin">
+                     <number>14</number>
                     </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>1</height>
-                     </size>
+                    <property name="horizontalSpacing">
+                     <number>10</number>
                     </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>1</height>
-                     </size>
+                    <property name="verticalSpacing">
+                     <number>10</number>
                     </property>
-                    <property name="frameShape">
-                     <enum>QFrame::Shape::HLine</enum>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="2" column="0">
-                   <widget class="QLabel" name="label_31">
-                    <property name="text">
-                     <string>Database file</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="2" column="1">
-                   <widget class="QLineEdit" name="dbFile">
-                    <property name="prefReadOnlyPath" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                    <property name="readOnly">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="3" column="0" colspan="2">
-                   <widget class="QFrame" name="hookScriptDivider">
-                    <property name="prefDivider" stdset="0">
-                     <bool>true</bool>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>1</height>
-                     </size>
-                    </property>
-                    <property name="frameShape">
-                     <enum>QFrame::Shape::HLine</enum>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="4" column="0">
-                   <widget class="QLabel" name="hookScriptLabel">
-                    <property name="toolTip">
-                     <string>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</string>
-                    </property>
-                    <property name="text">
-                     <string>Lifecycle hook script</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="4" column="1">
-                   <widget class="QWidget" name="hookScriptInputContainer" native="true">
-                    <layout class="QHBoxLayout" name="hookScriptLayout">
-                     <property name="spacing">
-                      <number>8</number>
-                     </property>
-                     <property name="leftMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="topMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="rightMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="bottomMargin">
-                      <number>0</number>
-                     </property>
-                     <item>
-                      <widget class="QLineEdit" name="hookScriptPath">
-                       <property name="placeholderText">
-                        <string>None</string>
-                       </property>
-                      </widget>
-                     </item>
-                     <item>
-                      <widget class="QPushButton" name="browseHookScript">
-                       <property name="text">
-                        <string>Browse</string>
-                       </property>
-                      </widget>
-                     </item>
-                     <item>
-                      <widget class="QPushButton" name="clearHookScript">
-                       <property name="text">
-                        <string>Clear</string>
-                       </property>
-                      </widget>
-                     </item>
-                    </layout>
-                   </widget>
-                  </item>
-                 </layout>
-                </widget>
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_18">
+                      <property name="text">
+                       <string>Configuration file</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLineEdit" name="configFile">
+                      <property name="prefReadOnlyPath" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="readOnly">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="2">
+                     <widget class="QPushButton" name="openConfigDirButton">
+                      <property name="toolTip">
+                       <string>Open containing folder</string>
+                      </property>
+                      <property name="text">
+                       <string>Open</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0" colspan="3">
+                     <widget class="QFrame" name="generalDivider2">
+                      <property name="prefDivider" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::HLine</enum>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="0">
+                     <widget class="QLabel" name="label_31">
+                      <property name="toolTip">
+                       <string>Local SQLite database storing your break and activity statistics.</string>
+                      </property>
+                      <property name="text">
+                       <string>Database file</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLineEdit" name="dbFile">
+                      <property name="prefReadOnlyPath" stdset="0">
+                       <bool>true</bool>
+                      </property>
+                      <property name="readOnly">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="2">
+                     <widget class="QPushButton" name="openDbDirButton">
+                      <property name="toolTip">
+                       <string>Open containing folder</string>
+                      </property>
+                      <property name="text">
+                       <string>Open</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
                </item>
               </layout>
              </widget>
@@ -4316,8 +4761,11 @@ v%1
           </item>
           <item>
            <widget class="QPushButton" name="defaultsButton">
+            <property name="toolTip">
+             <string>Reset settings on the current tab to their default values</string>
+            </property>
             <property name="text">
-             <string>Defaults</string>
+             <string>Reset Tab Defaults</string>
             </property>
            </widget>
           </item>

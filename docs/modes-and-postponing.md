@@ -53,16 +53,16 @@ To prevent postponing from turning into a habit that erases your rest, Sane Brea
 2. **Maximum postpone limit** caps the postpone slider at a percentage of your normal work session (default **50%**, which is 10 minutes on a 20-minute work interval).
 3. **Proportional time trade-offs** balance out the delayed break.
    - **Next work session is shortened** by the amount of time you postponed, keeping your overall break rhythm aligned.
-   - **Upcoming break is extended** in proportion to how long you postponed. A slider under **Preferences -> Schedule -> Postpone** adjusts the multiplier for how much extra break time is added (default **100%**).
+   - **Postponed break is extended** in proportion to how long you postponed. A slider under **Preferences -> Schedule -> Postpone** adjusts the multiplier for how much extra break time is added (default **100%**).
 
 ![Postpone dialog](/screenshots/postpone-window.png)
 
 If you finish your task sooner than expected and start the break early from the tray menu, Sane Break recalculates both adjustments based on the actual time postponed rather than the full planned amount.
 
-While a break is postponed, stepping away briefly does not pause or cancel the postponed countdown. If your computer enters an explicit pause (such as locking the screen or sleeping) that lasts past the end of the postponed break window, Sane Break counts the rest as taken and clears both time trade-offs. Staying away after a postponed break finishes for longer than the **Long pause threshold** (default 5 minutes) also restores the next work session to its full length.
+While a break is postponed, stepping away briefly does not pause or cancel the postponed countdown. If your computer enters an explicit pause (such as locking the screen or sleeping) that lasts past the end of the postponed break window, Sane Break counts the rest as taken and clears both time trade-offs. Staying away after a postponed break finishes for longer than the **Reset break cycle after** threshold (default 5 minutes) also restores the next work session to its full length.
 
 ## Reason Prompts
 
 Both Focus Mode and Meeting Mode include a text field to note what you are working on. The reason is saved in your local database and displayed on the [Statistics timeline](/customization#activity-and-break-statistics).
 
-To add intentional friction before entering Focus or Meeting Mode, **Minimum reason length for meeting and focus mode** (default **0**) under **Preferences -> Schedule** enforces a minimum character count. When set to `0`, the reason field is optional.
+To add intentional friction before entering Focus or Meeting Mode, **Minimum reason length** (default **0**, shown as **Optional**) under **Preferences -> Schedule -> Focus & Meeting Modes** enforces a minimum character count. When set to `0`, the reason field is optional.

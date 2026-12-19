@@ -151,27 +151,152 @@ class TestPrefWindow : public QObject {
     QCoreApplication::processEvents();
 
     auto* bigBreakEnabled = window.findChild<QCheckBox*>("bigBreakEnabled");
+    auto* focusBigBreakEnabled = window.findChild<QCheckBox*>("focusBigBreakEnabled");
     auto* bigBreakAfterBox = window.findChild<QSpinBox*>("bigBreakAfterBox");
+    auto* focusBigBreakAfterBox = window.findChild<QSpinBox*>("focusBigBreakAfterBox");
     auto* autoCloseBig = window.findChild<QCheckBox*>("autoCloseWindowAfterBigBreak");
     auto* bigBgColor = window.findChild<QLineEdit*>("bigBackgroundColor");
     auto* bigShowClock = window.findChild<QCheckBox*>("bigBreakShowClock");
     auto* bigStartBell = window.findChild<QComboBox*>("bigStartBellSelect");
-    QVERIFY(bigBreakEnabled && bigBreakAfterBox && autoCloseBig && bigBgColor &&
-            bigShowClock && bigStartBell);
+    QVERIFY(bigBreakEnabled && focusBigBreakEnabled && bigBreakAfterBox &&
+            focusBigBreakAfterBox && autoCloseBig && bigBgColor && bigShowClock &&
+            bigStartBell);
 
     bigBreakEnabled->setChecked(false);
+    focusBigBreakEnabled->setChecked(false);
     QVERIFY(!bigBreakAfterBox->isEnabled());
+    QVERIFY(!focusBigBreakAfterBox->isEnabled());
     QVERIFY(!autoCloseBig->isEnabled());
     QVERIFY(!bigBgColor->isEnabled());
     QVERIFY(!bigShowClock->isEnabled());
     QVERIFY(!bigStartBell->isEnabled());
 
-    bigBreakEnabled->setChecked(true);
-    QVERIFY(bigBreakAfterBox->isEnabled());
+    // Enabling Focus Big Breaks keeps shared big-break controls enabled while
+    // leaving Normal Big Break schedule inputs disabled.
+    focusBigBreakEnabled->setChecked(true);
+    QVERIFY(!bigBreakAfterBox->isEnabled());
+    QVERIFY(focusBigBreakAfterBox->isEnabled());
     QVERIFY(autoCloseBig->isEnabled());
     QVERIFY(bigBgColor->isEnabled());
     QVERIFY(bigShowClock->isEnabled());
     QVERIFY(bigStartBell->isEnabled());
+
+    bigBreakEnabled->setChecked(true);
+    focusBigBreakEnabled->setChecked(false);
+    QVERIFY(bigBreakAfterBox->isEnabled());
+    QVERIFY(!focusBigBreakAfterBox->isEnabled());
+    QVERIFY(autoCloseBig->isEnabled());
+    QVERIFY(bigBgColor->isEnabled());
+    QVERIFY(bigShowClock->isEnabled());
+    QVERIFY(bigStartBell->isEnabled());
+  }
+
+  void schedule_and_pause_dynamic_labels_and_monitor_hint() {
+    QTemporaryFile tempFile;
+    QObject root;
+    SanePreferences* prefs = makePreferences(tempFile, &root);
+
+    PreferenceWindow window(prefs);
+    window.show();
+    QCoreApplication::processEvents();
+
+    auto* smallEveryBox = window.findChild<QSpinBox*>("smallBreakEveryBox");
+    auto* bigAfterBox = window.findChild<QSpinBox*>("bigBreakAfterBox");
+    auto* bigEnabled = window.findChild<QCheckBox*>("bigBreakEnabled");
+    auto* focusEveryBox = window.findChild<QSpinBox*>("focusSmallBreakEveryBox");
+    auto* focusBigAfterBox = window.findChild<QSpinBox*>("focusBigBreakAfterBox");
+    auto* focusBigEnabled = window.findChild<QCheckBox*>("focusBigBreakEnabled");
+    auto* normalSummary = window.findChild<QLabel*>("normalScheduleSummary");
+    auto* focusSummary = window.findChild<QLabel*>("focusScheduleSummary");
+    auto* postponeMaxBox = window.findChild<QSpinBox*>("postponeMaxMinuteBox");
+    auto* postponeLabel = window.findChild<QLabel*>("postponeSessionRatioLabel");
+    auto* resetBreakBox = window.findChild<QSpinBox*>("resetBreakBox");
+    auto* resetCycleBox = window.findChild<QSpinBox*>("resetCycleBox");
+    auto* resetLabel = window.findChild<QLabel*>("label_24");
+    auto* pauseUnknownCheck =
+        window.findChild<QCheckBox*>("pauseOnUnknownMonitorCheck");
+    auto* knownMonitorsList = window.findChild<QListWidget*>("knownMonitorsList");
+    auto* unknownMonitorHint = window.findChild<QLabel*>("unknownMonitorEmptyHint");
+    auto* tabPauseButton = window.findChild<QPushButton*>("tabPauseButton");
+    auto* resetButton = window.findChild<QPushButton*>("resetButton");
+    QVERIFY(smallEveryBox && bigAfterBox && bigEnabled && focusEveryBox &&
+            focusBigAfterBox && focusBigEnabled && normalSummary && focusSummary &&
+            postponeMaxBox && postponeLabel && resetBreakBox && resetCycleBox &&
+            resetLabel && pauseUnknownCheck && knownMonitorsList &&
+            unknownMonitorHint && tabPauseButton && resetButton);
+
+    smallEveryBox->setValue(30);
+    bigAfterBox->setValue(2);
+    postponeMaxBox->setValue(50);
+    QVERIFY(postponeLabel->text().contains("15 min"));
+    postponeMaxBox->setValue(20);
+    QVERIFY(postponeLabel->text().contains("6 min"));
+    QVERIFY(normalSummary->text().contains("60 min"));
+    QVERIFY(!normalSummary->isHidden());
+
+    bigEnabled->setChecked(false);
+    QVERIFY(normalSummary->isHidden());
+
+    QVERIFY(focusSummary->isHidden());
+    focusBigEnabled->setChecked(true);
+    focusEveryBox->setValue(25);
+    focusBigAfterBox->setValue(4);
+    QVERIFY(!focusSummary->isHidden());
+    QVERIFY(focusSummary->text().contains("100 min"));
+
+    emit resetButton->pressed();
+    QCoreApplication::processEvents();
+    emit tabPauseButton->released();
+    QCoreApplication::processEvents();
+    resetCycleBox->setValue(10);
+    resetBreakBox->setValue(4);
+    QVERIFY(resetLabel->text().contains("4 min"));
+    QVERIFY(resetLabel->text().contains("10 min"));
+
+    QVERIFY(unknownMonitorHint->isHidden());
+    pauseUnknownCheck->setChecked(true);
+    QVERIFY(!unknownMonitorHint->isHidden());
+    knownMonitorsList->addItem("Display-1");
+    QVERIFY(unknownMonitorHint->isHidden());
+    delete knownMonitorsList->takeItem(0);
+    QVERIFY(!unknownMonitorHint->isHidden());
+  }
+
+  void moved_settings_belong_to_new_tab_groups() {
+    QTemporaryFile tempFile;
+    QObject root;
+    SanePreferences* prefs = makePreferences(tempFile, &root);
+
+    PreferenceWindow window(prefs);
+    window.show();
+    QCoreApplication::processEvents();
+
+    auto* reminderButton = window.findChild<QPushButton*>("tabReminderButton");
+    auto* interfaceButton = window.findChild<QPushButton*>("tabInterfaceButton");
+    auto* defaultsButton = window.findChild<QPushButton*>("defaultsButton");
+    auto* resetButton = window.findChild<QPushButton*>("resetButton");
+    auto* autoScreenLock = window.findChild<QComboBox*>("autoScreenLock");
+    QVERIFY(reminderButton && interfaceButton && defaultsButton && resetButton &&
+            autoScreenLock);
+
+    emit reminderButton->released();
+    QCoreApplication::processEvents();
+    autoScreenLock->setCurrentIndex(2);
+    QVERIFY(autoScreenLock->currentData().toInt() != 0);
+    emit defaultsButton->pressed();
+    QCOMPARE(autoScreenLock->currentData().toInt(), 0);
+
+#ifndef Q_OS_MAC
+    auto* quickBreak = window.findChild<QCheckBox*>("quickBreak");
+    QVERIFY(quickBreak);
+    emit resetButton->pressed();
+    QCoreApplication::processEvents();
+    emit interfaceButton->released();
+    QCoreApplication::processEvents();
+    quickBreak->setChecked(true);
+    emit defaultsButton->pressed();
+    QVERIFY(!quickBreak->isChecked());
+#endif
   }
 
   void preview_cancels_on_reclick_close_and_destroy() {
@@ -879,8 +1004,10 @@ class TestPrefWindow : public QObject {
     }
 
     // All section descriptions are muted and live outside prefCard frames.
-    for (const char* name : {"reminderBehaviorLabel", "label_16", "label_2", "label_24",
-                             "label_48", "programListHint"}) {
+    for (const char* name :
+         {"label_48", "reminderBehaviorLabel", "messagesHint", "label_16", "label_2",
+          "pauseConditionsHint", "programListHint", "externalMonitorsHint", "label_24",
+          "hookScriptHint"}) {
       auto* label = window.findChild<QLabel*>(name);
       QVERIFY2(label != nullptr, name);
       QVERIFY2(label->property("prefMuted").toBool(), name);
@@ -893,6 +1020,12 @@ class TestPrefWindow : public QObject {
     QVERIFY(programPauseSection->findChild<QLabel*>("programListLabel") != nullptr);
     QVERIFY(programPauseSection->findChild<QLabel*>("programListHint") != nullptr);
     QVERIFY(programPauseSection->findChild<QFrame*>("programPauseCard") != nullptr);
+
+    // Sandboxed builds hide hookScriptSection as a single unit.
+    auto* hookScriptSection = window.findChild<QWidget*>("hookScriptSection");
+    QVERIFY(hookScriptSection != nullptr);
+    QVERIFY(hookScriptSection->findChild<QLabel*>("hookScriptHint") != nullptr);
+    QVERIFY(hookScriptSection->findChild<QFrame*>("hookScriptCard") != nullptr);
   }
 };
 

@@ -35,7 +35,7 @@ Install the Flatpak package from Flathub.
 flatpak install flathub io.github.AllanChain.sane-break
 ```
 
-Because Flatpak runs inside a sandbox, process monitoring (`Pause breaks when any of the following program is running`) and lifecycle hook scripts are unavailable in the Flatpak build. A native distro package or source build supports those features.
+Because Flatpak runs inside a sandbox, process monitoring (**Pause on Running Programs**) and lifecycle hook scripts are unavailable in the Flatpak build. A native distro package or source build supports those features.
 
 ### Arch Linux (AUR)
 
