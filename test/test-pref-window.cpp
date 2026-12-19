@@ -4,11 +4,14 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QComboBox>
 #include <QImage>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QPointer>
 #include <QPushButton>
 #include <QSettings>
@@ -24,12 +27,14 @@
 #include "app/break-window.h"
 #include "app/pref-controller.h"
 #include "app/pref-window.h"
+#include "app/program-picker-dialog.h"
 #include "app/tray.h"
 #include "config.h"
 #include "core/app.h"
 #include "core/flags.h"
 #include "core/preferences.h"
 #include "lib/hook-runner.h"
+#include "lib/program-monitor.h"
 
 class TestPrefWindow : public QObject {
   Q_OBJECT
@@ -458,6 +463,239 @@ class TestPrefWindow : public QObject {
     QImage monoPaused = sysTray->icon().pixmap(64, 64).toImage();
 
     QVERIFY(colorPaused != monoPaused);
+  }
+
+  void program_monitor_matching() {
+    // Program-name patterns match only the exact process name.
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"kitty", "/usr/bin/kitty --single-instance"}, "kitty"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram({"kitty", "kitty"}, "kitty"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram(
+        {"vim", "/usr/bin/vim ~/.config/kitty/kitty.conf"}, "kitty"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram(
+        {"kitty-kitten", "/usr/bin/kitty-kitten"}, "kitty"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram(
+        {"gobject-query", "/usr/bin/gobject-query"}, "go"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"obs", "/usr/bin/obs --startrecording"}, "OBS"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram({"obs", "/usr/bin/obs"}, ""));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram({"obs", "/usr/bin/obs"}, "   "));
+
+    // Wildcards (*), optional .exe stripping, and literal regex metacharacters.
+    QVERIFY(RunningProgramsMonitor::matchesProgram({"obs64.exe", "obs64.exe"}, "obs*"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"obs-studio", "/usr/bin/obs-studio"}, "obs*"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"obs64.exe", R"("C:\Program Files\OBS\obs64.exe" --minimize-to-tray)"},
+        "obs*.exe"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"obs64.exe", R"(C:\Program Files\OBS\obs64.exe)"}, "obs64"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"notepad++.exe", R"(C:\Program Files\Notepad++\notepad++.exe)"},
+        "notepad++.exe"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"bar.exe", R"("C:\Program Files (x86)\Foo\bar.exe" --flag)"},
+        R"(C:\Program Files (x86)\Foo\bar.exe)"));
+
+    // Path/command-line patterns match with normalized slashes.
+    QVERIFY(RunningProgramsMonitor::matchesProgram({"kitty", "/usr/bin/kitty"},
+                                                   "/usr/bin/kitty"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram({"kitty", "/usr/local/bin/kitty"},
+                                                    "/usr/bin/kitty"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"python3", "/usr/bin/python3 /home/user/scripts/my-meeting.py --verbose"},
+        "python3 *my-meeting.py"));
+    QVERIFY(!RunningProgramsMonitor::matchesProgram(
+        {"vim", "/usr/bin/vim /home/user/scripts/my-meeting.py"},
+        "python3 *my-meeting.py"));
+
+    // macOS .app bundles with spaces, inner binary name, symmetric .app stripping,
+    // and legacy file:// URLs.
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"Zoom.app", "/Applications/Zoom.app/Contents/MacOS/zoom.us"}, "Zoom.app"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"Zoom.app", "/Applications/Zoom.app/Contents/MacOS/zoom.us"}, "Zoom"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"iTerm.app", "/Applications/iTerm.app/Contents/MacOS/iTerm2"}, "iTerm"));
+    QVERIFY(
+        !RunningProgramsMonitor::matchesProgram({"zoom", "/usr/bin/zoom"}, "Zoom.app"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"Zoom.app", "/Applications/Zoom.app/Contents/MacOS/zoom.us"}, "zoom.us"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"Visual Studio Code.app",
+         "/Applications/Visual Studio Code.app/Contents/MacOS/Electron"},
+        "Visual Studio Code.app"));
+    QVERIFY(RunningProgramsMonitor::matchesProgram(
+        {"Visual Studio Code.app",
+         "/Applications/Visual Studio Code.app/Contents/MacOS/Electron"},
+        "file:///Applications/Visual%20Studio%20Code.app/Contents/MacOS/Electron"));
+
+    const QList<RunningProcess> running = {
+        {"zoom", "/usr/bin/zoom"},
+        {"obs", "/usr/bin/obs --minimize-to-tray"},
+        {"obs-ffmpeg-mux", "/usr/bin/obs-ffmpeg-mux"},
+    };
+    QCOMPARE(
+        RunningProgramsMonitor::matchingPrograms("obs*", running),
+        QStringList({"/usr/bin/obs --minimize-to-tray", "/usr/bin/obs-ffmpeg-mux"}));
+    QCOMPARE(RunningProgramsMonitor::matchingPrograms("obs", running),
+             QStringList({"/usr/bin/obs --minimize-to-tray"}));
+    QCOMPARE(RunningProgramsMonitor::matchingPrograms("   ", running), QStringList());
+  }
+
+  void program_picker_dialog_filtering_and_selection() {
+    auto provider = []() -> QList<RunningProcess> {
+      return {
+          {"zoom", "/opt/zoom/zoom --url=foo"},
+          {"obs", "/usr/bin/obs --start"},
+          {"obs", "/usr/bin/obs --helper"},
+          {"firefox", "/usr/bin/firefox --profile work"},
+      };
+    };
+
+    ProgramPickerDialog dialog(QStringList{"zoom"}, nullptr, provider);
+    auto* searchEdit = dialog.findChild<QLineEdit*>("searchEdit");
+    auto* processList = dialog.findChild<QListWidget*>("processList");
+    QVERIFY(searchEdit && processList);
+
+    // Grouped by name and sorted alphabetically with all unique command lines kept.
+    QCOMPARE(processList->count(), 3);
+    QCOMPARE(processList->item(0)->data(Qt::UserRole).toString(), QString("firefox"));
+    QCOMPARE(processList->item(1)->data(Qt::UserRole).toString(), QString("obs"));
+    QCOMPARE(processList->item(2)->data(Qt::UserRole).toString(), QString("zoom"));
+    QVERIFY(processList->item(1)->toolTip().contains("/usr/bin/obs --start"));
+    QVERIFY(processList->item(1)->toolTip().contains("/usr/bin/obs --helper"));
+    QVERIFY(processList->item(0)->flags() & Qt::ItemIsEnabled);
+    QVERIFY(processList->item(1)->flags() & Qt::ItemIsEnabled);
+    QVERIFY(!(processList->item(2)->flags() & Qt::ItemIsEnabled));
+
+    // Search filters across name and all grouped command lines.
+    searchEdit->setText("profile work");
+    QCOMPARE(processList->count(), 1);
+    QCOMPARE(processList->item(0)->data(Qt::UserRole).toString(), QString("firefox"));
+    searchEdit->setText("helper");
+    QCOMPARE(processList->count(), 1);
+    QCOMPARE(processList->item(0)->data(Qt::UserRole).toString(), QString("obs"));
+
+    // Multi-select returns all selected patterns.
+    searchEdit->clear();
+    processList->item(0)->setSelected(true);
+    processList->item(1)->setSelected(true);
+    QCOMPARE(dialog.selectedPatterns(), QStringList({"firefox", "obs"}));
+
+    // Double-clicking a disabled (already added) item does not accept the dialog.
+    QSignalSpy acceptedSpy(&dialog, &QDialog::accepted);
+    emit processList->itemDoubleClicked(processList->item(2));
+    QCOMPARE(acceptedSpy.count(), 0);
+
+    // Double-clicking an enabled item accepts the dialog with that pattern.
+    emit processList->itemDoubleClicked(processList->item(0));
+    QCOMPARE(acceptedSpy.count(), 1);
+    QCOMPARE(dialog.selectedPatterns(), QStringList{"firefox"});
+  }
+
+  void program_list_ui_workflow() {
+    QTemporaryFile tempFile;
+    QObject root;
+    SanePreferences* prefs = makePreferences(tempFile, &root);
+    prefs->programsToMonitor->set(QStringList{"obs", "vlc"});
+
+    PreferenceWindow window(prefs);
+    window.setRunningProcessesProvider([]() {
+      return QList<RunningProcess>{
+          {"obs", "/usr/bin/obs --minimize-to-tray"},
+          {"obs-ffmpeg-mux", "/usr/bin/obs-ffmpeg-mux"},
+          {"vim", "/usr/bin/vim obs.log"},
+          {"zoom", "/opt/zoom/zoom"},
+      };
+    });
+    window.show();
+    QCoreApplication::processEvents();
+
+    auto* tabPauseButton = window.findChild<QPushButton*>("tabPauseButton");
+    auto* programList = window.findChild<QListWidget*>("programList");
+    auto* programPatternInput = window.findChild<QLineEdit*>("programPatternInput");
+    auto* addProgramButton = window.findChild<QPushButton*>("addProgramButton");
+    auto* removeProgramButton = window.findChild<QPushButton*>("removeProgramButton");
+    auto* saveButton = window.findChild<QPushButton*>("saveButton");
+    auto* resetButton = window.findChild<QPushButton*>("resetButton");
+    auto* defaultsButton = window.findChild<QPushButton*>("defaultsButton");
+    QVERIFY(tabPauseButton && programList && programPatternInput && addProgramButton &&
+            removeProgramButton && saveButton && resetButton && defaultsButton);
+
+    emit tabPauseButton->released();
+    QCoreApplication::processEvents();
+
+#ifdef LINUX_DIST_FLATPAK
+    QVERIFY(!programList->isVisible());
+#else
+    // Initial load populates match count + tooltip without marking dirty.
+    // "obs" matches only /usr/bin/obs (1), not obs-ffmpeg-mux or vim obs.log.
+    QCOMPARE(programList->count(), 2);
+    QVERIFY(!saveButton->isEnabled());
+    QVERIFY(!(programList->item(0)->flags() & Qt::ItemIsEditable));
+    QCOMPARE(programList->item(0)->data(Qt::UserRole).toInt(), 1);
+    QVERIFY(programList->item(0)->toolTip().startsWith("Running:\n"));
+    QVERIFY(programList->item(0)->toolTip().contains("/usr/bin/obs"));
+    QCOMPARE(programList->item(1)->data(Qt::UserRole).toInt(), 0);
+    QCOMPARE(programList->item(1)->toolTip(), QString("Not currently running"));
+
+    // Ctrl+C copies the selected row text to the clipboard.
+    QApplication::clipboard()->clear();
+    programList->setCurrentRow(0);
+    programList->item(0)->setSelected(true);
+    QTest::keyClick(programList, Qt::Key_C, Qt::ControlModifier);
+    QCOMPARE(QApplication::clipboard()->text(), QString("obs"));
+
+    // Adding a duplicate pattern (case-insensitive) skips it and stays clean.
+    programPatternInput->setText("OBS");
+    addProgramButton->click();
+    QCOMPARE(programList->count(), 2);
+    QVERIFY(programPatternInput->text().isEmpty());
+    QVERIFY(!saveButton->isEnabled());
+
+    // Adding a new pattern appends it, clears input, refreshes match, and marks dirty.
+    QVERIFY(!addProgramButton->isEnabled());
+    programPatternInput->setText("zoom");
+    QVERIFY(addProgramButton->isEnabled());
+    addProgramButton->click();
+    QCOMPARE(programList->count(), 3);
+    QVERIFY(programPatternInput->text().isEmpty());
+    QVERIFY(saveButton->isEnabled());
+    QCOMPARE(programList->item(2)->data(Qt::UserRole).toInt(), 1);
+    QVERIFY(programList->item(2)->toolTip().contains("/opt/zoom/zoom"));
+
+    // Reset restores saved list along with match counts and tooltips.
+    emit resetButton->pressed();
+    QCOMPARE(programList->count(), 2);
+    QVERIFY(!saveButton->isEnabled());
+    QCOMPARE(programList->item(0)->data(Qt::UserRole).toInt(), 1);
+    QVERIFY(programList->item(0)->toolTip().contains("/usr/bin/obs"));
+    QCOMPARE(programList->item(1)->data(Qt::UserRole).toInt(), 0);
+    QCOMPARE(programList->item(1)->toolTip(), QString("Not currently running"));
+
+    // Re-add and save persists list to preferences.
+    programPatternInput->setText("zoom");
+    addProgramButton->click();
+    emit saveButton->pressed();
+    QCOMPARE(prefs->programsToMonitor->get(), QStringList({"obs", "vlc", "zoom"}));
+    QVERIFY(!saveButton->isEnabled());
+
+    // Removing selected item and saving updates preferences.
+    programList->clearSelection();
+    programList->item(0)->setSelected(true);
+    QVERIFY(removeProgramButton->isEnabled());
+    removeProgramButton->click();
+    QCOMPARE(programList->count(), 2);
+    emit saveButton->pressed();
+    QCOMPARE(prefs->programsToMonitor->get(), QStringList({"vlc", "zoom"}));
+
+    // Restoring defaults clears the list.
+    emit defaultsButton->pressed();
+    QCOMPARE(programList->count(), 0);
+    emit saveButton->pressed();
+    QCOMPARE(prefs->programsToMonitor->get(), QStringList());
+#endif
   }
 };
 

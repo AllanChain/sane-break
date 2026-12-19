@@ -586,14 +586,14 @@
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1967"/>
-        <location filename="../../src/app/pref-window.ui" line="2005"/>
+        <location filename="../../src/app/pref-window.ui" line="2059"/>
+        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Bell before breaks</source>
         <translation>休息前提示音</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1922"/>
-        <location filename="../../src/app/pref-window.ui" line="2047"/>
+        <location filename="../../src/app/pref-window.ui" line="2014"/>
+        <location filename="../../src/app/pref-window.ui" line="2139"/>
         <source>Bell after breaks</source>
         <translation>休息后提示音</translation>
     </message>
@@ -750,32 +750,57 @@ All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
         <translation>&lt;h3&gt;暂停条件&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1840"/>
+        <location filename="../../src/app/pref-window.ui" line="1725"/>
+        <source>&lt;h3&gt;Pause on Running Programs&lt;/h3&gt;</source>
+        <translation>&lt;h3&gt;运行程序时暂停&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1732"/>
+        <source>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</source>
+        <translation>当任何匹配的程序运行时暂停休息。输入程序名称（例如 obs、Zoom.app）或路径。使用 * 作为通配符。</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1744"/>
+        <source>Add program or pattern (e.g. obs, obs*.exe)…</source>
+        <translation>添加程序或模式（例如 obs、obs*.exe）…</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1751"/>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1781"/>
+        <source>Pick Running…</source>
+        <translation>选择运行中的程序…</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1932"/>
         <source>Long pause threshold</source>
         <translation>长时间暂停阈值</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1894"/>
+        <location filename="../../src/app/pref-window.ui" line="1986"/>
         <source>Short pause threshold</source>
         <translation>短时间暂停阈值</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2059"/>
+        <location filename="../../src/app/pref-window.ui" line="2151"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation>&lt;strong&gt;提示&lt;/strong&gt;: 使用 &lt;i&gt;浏览&lt;/i&gt; 来选取自定义的声音文件。文件会被复制一份以保证可以被播放。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <location filename="../../src/app/pref-window.ui" line="2238"/>
         <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
         <translation>在休息和暂停事件（break-customize、break-start、break-prompt、break-fullscreen、break-end、pause-start、pause-end）时执行的命令或脚本。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2149"/>
+        <location filename="../../src/app/pref-window.ui" line="2241"/>
         <source>Lifecycle hook script</source>
         <translation>生命周期钩子脚本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2188"/>
+        <location filename="../../src/app/pref-window.ui" line="2280"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -785,17 +810,17 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
 定。如果休息持续超过 2 分钟，则屏幕必然会自动锁定。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2193"/>
+        <location filename="../../src/app/pref-window.ui" line="2285"/>
         <source>Automatic screen lock after break start</source>
         <translation>休息开始一段时间后自动锁屏</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2104"/>
+        <location filename="../../src/app/pref-window.ui" line="2196"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;帮我们翻译！&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2312"/>
+        <location filename="../../src/app/pref-window.ui" line="2404"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -826,16 +851,16 @@ v%1
         <translation>大休息持续多少秒</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1919"/>
-        <location filename="../../src/app/pref-window.ui" line="1964"/>
+        <location filename="../../src/app/pref-window.ui" line="2011"/>
+        <location filename="../../src/app/pref-window.ui" line="2056"/>
         <source>Try restart Sane Break if no sound</source>
         <translation>如果没有声音，请尝试重启 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1936"/>
-        <location filename="../../src/app/pref-window.ui" line="1950"/>
-        <location filename="../../src/app/pref-window.ui" line="2012"/>
-        <location filename="../../src/app/pref-window.ui" line="2026"/>
+        <location filename="../../src/app/pref-window.ui" line="2028"/>
+        <location filename="../../src/app/pref-window.ui" line="2042"/>
+        <location filename="../../src/app/pref-window.ui" line="2104"/>
+        <location filename="../../src/app/pref-window.ui" line="2118"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
@@ -853,7 +878,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="1910"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;小休息&lt;/h3&gt;</translation>
     </message>
@@ -863,8 +888,8 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="591"/>
         <location filename="../../src/app/pref-window.ui" line="692"/>
         <location filename="../../src/app/pref-window.ui" line="1672"/>
-        <location filename="../../src/app/pref-window.ui" line="1824"/>
-        <location filename="../../src/app/pref-window.ui" line="1878"/>
+        <location filename="../../src/app/pref-window.ui" line="1916"/>
+        <location filename="../../src/app/pref-window.ui" line="1970"/>
         <source> min</source>
         <translation> 分钟</translation>
     </message>
@@ -889,7 +914,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="391"/>
         <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="1983"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;大休息&lt;/h3&gt;</translation>
     </message>
@@ -1042,14 +1067,14 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1434"/>
         <location filename="../../src/app/pref-window.ui" line="1517"/>
-        <location filename="../../src/app/pref-window.ui" line="2158"/>
+        <location filename="../../src/app/pref-window.ui" line="2250"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1448"/>
         <location filename="../../src/app/pref-window.ui" line="1531"/>
-        <location filename="../../src/app/pref-window.ui" line="2172"/>
+        <location filename="../../src/app/pref-window.ui" line="2264"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -1084,37 +1109,28 @@ v%1
         <translation>电池供电时暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1707"/>
-        <source>Pause breaks when any of the following program is running:</source>
-        <translation>当以下程序运行时暂停休息提示：</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1714"/>
-        <source>(Write one program name per line)</source>
-        <translation>（每一行写一个程序名）</translation>
-    </message>
-    <message>
-        <location filename="../../src/app/pref-window.ui" line="1721"/>
+        <location filename="../../src/app/pref-window.ui" line="1813"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;外接显示器&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1728"/>
+        <location filename="../../src/app/pref-window.ui" line="1820"/>
         <source>Pause when unknown monitor is connected</source>
         <translation>在连接未知显示器时暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1750"/>
+        <location filename="../../src/app/pref-window.ui" line="1842"/>
         <source>Mark currently connected monitors as known</source>
         <translation>将当前连接的显示器标记为已知</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1770"/>
+        <location filename="../../src/app/pref-window.ui" line="1801"/>
+        <location filename="../../src/app/pref-window.ui" line="1862"/>
         <source>Remove selected</source>
         <translation>删除选中</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1779"/>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
 &lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
@@ -1131,71 +1147,71 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1441"/>
         <location filename="../../src/app/pref-window.ui" line="1524"/>
-        <location filename="../../src/app/pref-window.ui" line="1943"/>
-        <location filename="../../src/app/pref-window.ui" line="1957"/>
-        <location filename="../../src/app/pref-window.ui" line="2019"/>
-        <location filename="../../src/app/pref-window.ui" line="2033"/>
-        <location filename="../../src/app/pref-window.ui" line="2165"/>
+        <location filename="../../src/app/pref-window.ui" line="2035"/>
+        <location filename="../../src/app/pref-window.ui" line="2049"/>
+        <location filename="../../src/app/pref-window.ui" line="2111"/>
+        <location filename="../../src/app/pref-window.ui" line="2125"/>
+        <location filename="../../src/app/pref-window.ui" line="2257"/>
         <source>Browse</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2097"/>
+        <location filename="../../src/app/pref-window.ui" line="2189"/>
         <source>Configuration file</source>
         <translation>配置文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2127"/>
+        <location filename="../../src/app/pref-window.ui" line="2219"/>
         <source>Database file</source>
         <translation>数据库文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2208"/>
+        <location filename="../../src/app/pref-window.ui" line="2300"/>
         <source>Launch Sane Break at start up</source>
         <translation>开机自动启动 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2421"/>
+        <location filename="../../src/app/pref-window.ui" line="2513"/>
         <source>Website &amp;&amp; User Guide</source>
         <translation>网站和用户指南</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2453"/>
+        <location filename="../../src/app/pref-window.ui" line="2545"/>
         <source>Get the Source Code</source>
         <translation>获取源代码</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2485"/>
+        <location filename="../../src/app/pref-window.ui" line="2577"/>
         <source>Help Us Translate!</source>
         <translation>帮助我们翻译！</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2576"/>
+        <location filename="../../src/app/pref-window.ui" line="2668"/>
         <source>Revert to Last Saved</source>
         <translation>恢复上次设置</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="2167"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2114"/>
+        <location filename="../../src/app/pref-window.ui" line="2206"/>
         <source>Change of language will take effect after app restart.</source>
         <translation>改变语言将在重启应用后生效。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2519"/>
+        <location filename="../../src/app/pref-window.ui" line="2611"/>
         <source>Third-party Libraries Licenses</source>
         <translation>第三方库许可</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2583"/>
+        <location filename="../../src/app/pref-window.ui" line="2675"/>
         <source>Defaults</source>
         <translation>恢复默认</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2606"/>
+        <location filename="../../src/app/pref-window.ui" line="2698"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1203,128 +1219,177 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="471"/>
-        <location filename="../../src/app/pref-window.cpp" line="472"/>
-        <location filename="../../src/app/pref-window.cpp" line="473"/>
+        <location filename="../../src/app/pref-window.cpp" line="571"/>
+        <location filename="../../src/app/pref-window.cpp" line="572"/>
+        <location filename="../../src/app/pref-window.cpp" line="573"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n 分钟</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="113"/>
-        <location filename="../../src/app/pref-window.cpp" line="131"/>
+        <location filename="../../src/app/pref-window.cpp" line="143"/>
+        <location filename="../../src/app/pref-window.cpp" line="161"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>每 %n 分钟</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="470"/>
+        <location filename="../../src/app/pref-window.cpp" line="570"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n 秒</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="469"/>
+        <location filename="../../src/app/pref-window.cpp" line="569"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="243"/>
+        <location filename="../../src/app/pref-window.cpp" line="273"/>
         <source>Color</source>
         <translation>彩色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="245"/>
+        <location filename="../../src/app/pref-window.cpp" line="275"/>
         <source>Monochrome</source>
         <translation>单色</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="247"/>
+        <location filename="../../src/app/pref-window.cpp" line="277"/>
         <source>Monochrome (Light)</source>
         <translation>单色（浅色）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="248"/>
+        <location filename="../../src/app/pref-window.cpp" line="278"/>
         <source>Monochrome (Dark)</source>
         <translation>单色（深色）</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="479"/>
+        <location filename="../../src/app/pref-window.cpp" line="579"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation>在中键托盘图标后，立刻开始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="484"/>
+        <location filename="../../src/app/pref-window.cpp" line="584"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation>在双击托盘图标后，立刻开始下一次休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="644"/>
+        <location filename="../../src/app/pref-window.cpp" line="752"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="645"/>
+        <location filename="../../src/app/pref-window.cpp" line="753"/>
         <source>Discard</source>
         <translation>放弃</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="646"/>
+        <location filename="../../src/app/pref-window.cpp" line="754"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="684"/>
+        <location filename="../../src/app/pref-window.cpp" line="792"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation>无法保存所选文件的副本。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="692"/>
+        <location filename="../../src/app/pref-window.cpp" line="800"/>
         <source>Select Sound File</source>
         <translation>选取声音文件</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="693"/>
+        <location filename="../../src/app/pref-window.cpp" line="801"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation>声音文件 (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="714"/>
+        <location filename="../../src/app/pref-window.cpp" line="822"/>
         <source>Select Hook Script</source>
         <translation>选择钩子脚本</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="683"/>
+        <location filename="../../src/app/pref-window.cpp" line="920"/>
+        <source>Not currently running</source>
+        <translation>当前未运行</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <source>… and %n more</source>
+        <translation>
+            <numerusform>… 以及另外 %n 个</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="928"/>
+        <source>Running:
+%1</source>
+        <translation>正在运行：
+%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="791"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="703"/>
+        <location filename="../../src/app/pref-window.cpp" line="811"/>
         <source>Select Background Image</source>
         <translation>选择背景图片</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="704"/>
+        <location filename="../../src/app/pref-window.cpp" line="812"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation>图片文件 (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="449"/>
+        <location filename="../../src/app/pref-window.cpp" line="549"/>
         <source>Setting autostart failed</source>
         <translation>设置开机自启失败</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="641"/>
+        <location filename="../../src/app/pref-window.cpp" line="749"/>
         <source>The preferences have been modified.</source>
         <translation>偏好设置已被修改。</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="642"/>
+        <location filename="../../src/app/pref-window.cpp" line="750"/>
         <source>Do you want to save your changes?</source>
         <translation>是否保存修改？</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramPickerDialog</name>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="59"/>
+        <source>Pick Running Programs</source>
+        <translation>选择运行中的程序</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="67"/>
+        <source>Search running programs…</source>
+        <translation>搜索运行中的程序…</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="79"/>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="128"/>
+        <source>%1 (already added)</source>
+        <translation>%1（已添加）</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/app/program-picker-dialog.cpp" line="138"/>
+        <source>… and %n more</source>
+        <translation>
+            <numerusform>… 以及另外 %n 个</numerusform>
+        </translation>
     </message>
 </context>
 <context>

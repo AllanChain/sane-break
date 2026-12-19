@@ -25,6 +25,8 @@ add_library(
   pref-window.cpp
   pref-window.h
   pref-window.ui
+  program-picker-dialog.cpp
+  program-picker-dialog.h
   postpone-window.cpp
   postpone-window.h
   postpone-window.ui

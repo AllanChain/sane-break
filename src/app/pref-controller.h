@@ -14,6 +14,7 @@
 #include <QMap>
 #include <QObject>
 #include <QPlainTextEdit>
+#include <QScopedValueRollback>
 #include <QSpinBox>
 #include <QString>
 #include <QStringList>
@@ -113,16 +114,34 @@ class PrefController<QListWidget, QStringList>
                  QObject* parent = nullptr)
       : PrefControllerTemplate(widget, setting, parent) {
     auto* model = widget->model();
-    connect(model, &QAbstractItemModel::rowsInserted, this,
-            &PrefControllerBase::onChange);
-    connect(model, &QAbstractItemModel::rowsRemoved, this,
-            &PrefControllerBase::onChange);
+    connect(model, &QAbstractItemModel::rowsInserted, this, [this]() {
+      if (!m_updating) onChange();
+    });
+    connect(model, &QAbstractItemModel::rowsRemoved, this, [this]() {
+      if (!m_updating) onChange();
+    });
     connect(model, &QAbstractItemModel::dataChanged, this,
-            &PrefControllerBase::onChange);
+            [this](const QModelIndex&, const QModelIndex&, const QList<int>& roles) {
+              if (m_updating) return;
+              if (roles.isEmpty() || roles.contains(Qt::DisplayRole) ||
+                  roles.contains(Qt::EditRole)) {
+                onChange();
+              }
+            });
   }
   void setValue(QStringList value) override {
-    widget->clear();
-    widget->addItems(value);
+    QStringList current;
+    current.reserve(widget->count());
+    for (int i = 0; i < widget->count(); ++i) {
+      current.append(widget->item(i)->text());
+    }
+    if (current == value) return;
+    {
+      const QScopedValueRollback<bool> guard(m_updating, true);
+      widget->clear();
+      widget->addItems(value);
+    }
+    onChange();
   }
   void saveValue() override {
     QStringList items;
@@ -131,6 +150,9 @@ class PrefController<QListWidget, QStringList>
     }
     setting->set(items);
   }
+
+ private:
+  bool m_updating = false;
 };
 
 template <>

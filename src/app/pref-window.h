@@ -4,12 +4,15 @@
 
 #pragma once
 
+#include <QIcon>
 #include <QList>
 #include <QMainWindow>
 #include <QPointer>
 #include <QString>
+#include <functional>
 
 #include "core/flags.h"
+#include "lib/program-monitor.h"
 
 class AutoStart;
 class BreakWindows;
@@ -18,6 +21,7 @@ class QCloseEvent;
 class QComboBox;
 class QEvent;
 class QLineEdit;
+class QListWidgetItem;
 class QPushButton;
 class QShowEvent;
 class QTimer;
@@ -36,6 +40,8 @@ class PreferenceWindow : public QMainWindow {
  public:
   explicit PreferenceWindow(SanePreferences* preferences, QWidget* parent = nullptr);
   ~PreferenceWindow() override;
+
+  void setRunningProcessesProvider(std::function<QList<RunningProcess>()> provider);
 
  private:
   enum class PreviewStep {
@@ -56,6 +62,12 @@ class PreferenceWindow : public QMainWindow {
   BreakWindows* breakWindows;
   QTimer* previewTimer;
   PreviewStep previewStep = PreviewStep::Idle;
+  std::function<QList<RunningProcess>()> runningProcessesProvider =
+      RunningProgramsMonitor::runningProcesses;
+  QList<RunningProcess> cachedRunningProcesses;
+  bool hasCachedRunningProcesses = false;
+  QIcon runningDotIcon;
+  QIcon emptyDotIcon;
 
   void setupTabs();
   void setupScheduleTab();
@@ -67,6 +79,9 @@ class PreferenceWindow : public QMainWindow {
   void setupAboutTab();
   void setupControlBar();
   void syncBigBreakEnabled();
+  void refreshProgramMatches();
+  void updateAllProgramItemMatches();
+  void updateProgramItemMatch(QListWidgetItem* item);
 
   bool confirmLeave();
   void setTab(int tabNum, int totalTabCount);

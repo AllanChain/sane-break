@@ -12,6 +12,7 @@
 #include <QColor>
 #include <QComboBox>
 #include <QDesktopServices>
+#include <QDialog>
 #include <QDir>
 #include <QEvent>
 #include <QFile>
@@ -24,8 +25,11 @@
 #include <QLineEdit>
 #include <QList>
 #include <QListWidget>
+#include <QListWidgetItem>
 #include <QMainWindow>
 #include <QMessageBox>
+#include <QPainter>
+#include <QPixmap>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSettings>
@@ -35,14 +39,16 @@
 #include <QStandardPaths>
 #include <QString>
 #include <QStringList>
-#include <QStyle>
 #include <QTimer>
 #include <QUrl>
 #include <QWidget>
 #include <Qt>
+#include <optional>
+#include <utility>
 
 #include "app/break-windows.h"
 #include "app/pref-controller.h"
+#include "app/program-picker-dialog.h"
 #include "app/sound-player.h"
 #include "app/text-window.h"
 #include "app/widgets/language-select.h"
@@ -52,8 +58,30 @@
 #include "core/flags.h"
 #include "core/preferences.h"
 #include "lib/auto-start.h"
+#include "lib/program-monitor.h"
 #include "lib/screen-monitor.h"
 #include "ui_pref-window.h"
+
+#ifndef LINUX_DIST_FLATPAK
+namespace {
+
+QIcon makeProgramDotIcon(std::optional<QColor> color, qreal dpr) {
+  const qreal scale = qMax(1.0, dpr);
+  QPixmap pixmap(qRound(10 * scale), qRound(10 * scale));
+  pixmap.setDevicePixelRatio(scale);
+  pixmap.fill(Qt::transparent);
+  if (color.has_value()) {
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(*color);
+    painter.drawEllipse(1, 1, 8, 8);
+  }
+  return QIcon(pixmap);
+}
+
+}  // namespace
+#endif
 
 PreferenceWindow::PreferenceWindow(SanePreferences* preferences, QWidget* parent)
     : QMainWindow(parent), ui(new Ui::PrefWindow), preferences(preferences) {
@@ -88,6 +116,8 @@ PreferenceWindow::PreferenceWindow(SanePreferences* preferences, QWidget* parent
 PreferenceWindow::~PreferenceWindow() {
   stopBreakWindowPreview();
   if (openingTextWindow) openingTextWindow->close();
+  // Destroy controllers before child widgets tear down and emit signals.
+  delete controllers;
   delete ui;
 }
 
@@ -356,12 +386,82 @@ void PreferenceWindow::setupPauseTab() {
                    new PrefController<QCheckBox, bool>(ui->pauseOnBatteryCheck,
                                                        preferences->pauseOnBattery));
 #ifdef LINUX_DIST_FLATPAK
-  ui->programList->setHidden(true);
-  ui->programListLabel->setHidden(true);
+  ui->programPauseSection->setHidden(true);
 #else
-  controllers->add(PrefGroup::Pause,
-                   new PrefController<QPlainTextEdit, QStringList>(
-                       ui->programList, preferences->programsToMonitor));
+  runningDotIcon = makeProgramDotIcon(QColor(0x22, 0xc5, 0x5e), devicePixelRatioF());
+  emptyDotIcon = makeProgramDotIcon(std::nullopt, devicePixelRatioF());
+  auto* programListController = controllers->add(
+      PrefGroup::Pause, new PrefController<QListWidget, QStringList>(
+                            ui->programList, preferences->programsToMonitor));
+  auto hasProgramPattern = [this](const QString& pattern) {
+    for (int i = 0; i < ui->programList->count(); ++i) {
+      if (QString::compare(ui->programList->item(i)->text(), pattern,
+                           Qt::CaseInsensitive) == 0) {
+        return true;
+      }
+    }
+    return false;
+  };
+  auto addProgramItem = [this, hasProgramPattern](const QString& rawPattern) {
+    const QString trimmed = rawPattern.trimmed();
+    if (trimmed.isEmpty() || hasProgramPattern(trimmed)) return false;
+    ui->programList->addItem(trimmed);
+    return true;
+  };
+  auto syncProgramButtons = [this]() {
+    ui->addProgramButton->setEnabled(
+        !ui->programPatternInput->text().trimmed().isEmpty());
+    ui->removeProgramButton->setEnabled(!ui->programList->selectedItems().isEmpty());
+  };
+  auto addFromInput = [this, addProgramItem, syncProgramButtons]() {
+    const QString raw = ui->programPatternInput->text();
+    if (raw.trimmed().isEmpty()) return;
+    const bool added = addProgramItem(raw);
+    ui->programPatternInput->clear();
+    if (added) refreshProgramMatches();
+    syncProgramButtons();
+  };
+  connect(ui->programPatternInput, &QLineEdit::textChanged, this, syncProgramButtons);
+  connect(ui->programPatternInput, &QLineEdit::returnPressed, this, addFromInput);
+  connect(ui->addProgramButton, &QPushButton::clicked, this, addFromInput);
+  connect(ui->programList, &QListWidget::itemSelectionChanged, this,
+          syncProgramButtons);
+  connect(ui->pickRunningProgramButton, &QPushButton::clicked, this,
+          [this, addProgramItem, syncProgramButtons]() {
+            QStringList existing;
+            existing.reserve(ui->programList->count());
+            for (int i = 0; i < ui->programList->count(); ++i) {
+              existing.append(ui->programList->item(i)->text());
+            }
+            ProgramPickerDialog dialog(existing, this, runningProcessesProvider);
+            if (dialog.exec() == QDialog::Accepted) {
+              cachedRunningProcesses = dialog.fetchedProcesses();
+              hasCachedRunningProcesses = true;
+              for (const QString& pattern : dialog.selectedPatterns()) {
+                addProgramItem(pattern);
+              }
+              updateAllProgramItemMatches();
+              syncProgramButtons();
+            }
+          });
+  connect(ui->removeProgramButton, &QPushButton::clicked, this,
+          [this, syncProgramButtons]() {
+            qDeleteAll(ui->programList->selectedItems());
+            syncProgramButtons();
+          });
+  connect(programListController, &PrefControllerBase::explicitSync, this,
+          [this, syncProgramButtons]() {
+            if (hasCachedRunningProcesses) {
+              for (int i = 0; i < ui->programList->count(); ++i) {
+                QListWidgetItem* item = ui->programList->item(i);
+                if (!item->data(Qt::UserRole).isValid()) {
+                  updateProgramItemMatch(item);
+                }
+              }
+            }
+            syncProgramButtons();
+          });
+  syncProgramButtons();
 #endif
 
   auto pauseOnUnknownMonitorController = controllers->add(
@@ -610,9 +710,14 @@ void PreferenceWindow::closeEvent(QCloseEvent* event) {
   QMainWindow::closeEvent(event);
 }
 
-void PreferenceWindow::showEvent(QShowEvent*) {
+void PreferenceWindow::showEvent(QShowEvent* event) {
+  hasCachedRunningProcesses = false;
   controllers->load();
   forceThemeUpdate();
+  if (ui->stackedWidget->currentIndex() == static_cast<int>(PrefGroup::Pause)) {
+    refreshProgramMatches();
+  }
+  QMainWindow::showEvent(event);
 }
 
 void PreferenceWindow::changeEvent(QEvent* event) {
@@ -632,6 +737,9 @@ void PreferenceWindow::setTab(int tabNum, int totalTabCount) {
   ui->controlBar->setHidden(tabNum == totalTabCount - 1);
   ui->stackedWidget->setFixedHeight(
       ui->stackedWidget->currentWidget()->sizeHint().height());
+  if (tabNum == static_cast<int>(PrefGroup::Pause)) {
+    refreshProgramMatches();
+  }
 }
 
 bool PreferenceWindow::confirmLeave() {
@@ -775,4 +883,65 @@ void PreferenceWindow::forceThemeUpdate() {
     button->style()->polish(button);
     button->update();
   }
+}
+
+void PreferenceWindow::refreshProgramMatches() {
+#ifdef LINUX_DIST_FLATPAK
+  return;
+#else
+  cachedRunningProcesses =
+      runningProcessesProvider ? runningProcessesProvider() : QList<RunningProcess>{};
+  hasCachedRunningProcesses = true;
+  updateAllProgramItemMatches();
+#endif
+}
+
+void PreferenceWindow::updateAllProgramItemMatches() {
+#ifdef LINUX_DIST_FLATPAK
+  return;
+#else
+  for (int i = 0; i < ui->programList->count(); ++i) {
+    updateProgramItemMatch(ui->programList->item(i));
+  }
+#endif
+}
+
+void PreferenceWindow::updateProgramItemMatch(QListWidgetItem* item) {
+#ifdef LINUX_DIST_FLATPAK
+  Q_UNUSED(item);
+#else
+  if (!item) return;
+
+  const QStringList matches =
+      RunningProgramsMonitor::matchingPrograms(item->text(), cachedRunningProcesses);
+  item->setData(Qt::UserRole, matches.size());
+  if (matches.isEmpty()) {
+    item->setIcon(emptyDotIcon);
+    item->setToolTip(tr("Not currently running"));
+  } else {
+    constexpr int kMaxTooltipLines = 5;
+    QStringList shown = matches.mid(0, kMaxTooltipLines);
+    if (matches.size() > kMaxTooltipLines) {
+      shown.append(tr("… and %n more", "", matches.size() - kMaxTooltipLines));
+    }
+    item->setIcon(runningDotIcon);
+    item->setToolTip(tr("Running:\n%1").arg(shown.join('\n')));
+  }
+#endif
+}
+
+void PreferenceWindow::setRunningProcessesProvider(
+    std::function<QList<RunningProcess>()> provider) {
+#ifdef LINUX_DIST_FLATPAK
+  Q_UNUSED(provider);
+#else
+  runningProcessesProvider = provider ? std::move(provider)
+                                      : std::function<QList<RunningProcess>()>(
+                                            RunningProgramsMonitor::runningProcesses);
+  hasCachedRunningProcesses = false;
+  if (isVisible() &&
+      ui->stackedWidget->currentIndex() == static_cast<int>(PrefGroup::Pause)) {
+    refreshProgramMatches();
+  }
+#endif
 }

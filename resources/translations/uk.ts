@@ -586,14 +586,14 @@
         <translation>Про</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1967"/>
-        <location filename="../../src/app/pref-window.ui" line="2005"/>
+        <location filename="../../src/app/pref-window.ui" line="2059"/>
+        <location filename="../../src/app/pref-window.ui" line="2097"/>
         <source>Bell before breaks</source>
         <translation>Дзвінок перед перервою</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1922"/>
-        <location filename="../../src/app/pref-window.ui" line="2047"/>
+        <location filename="../../src/app/pref-window.ui" line="2014"/>
+        <location filename="../../src/app/pref-window.ui" line="2139"/>
         <source>Bell after breaks</source>
         <translation>Дзвінок після перерви</translation>
     </message>
@@ -778,32 +778,57 @@ All color are in &lt;code&gt;#AARRGGBB&lt;/code&gt; format.</source>
         <translation>&lt;h3&gt;Умови припинення&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1840"/>
+        <location filename="../../src/app/pref-window.ui" line="1725"/>
+        <source>&lt;h3&gt;Pause on Running Programs&lt;/h3&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1732"/>
+        <source>Pause breaks while any matching program is running. Enter a program name (e.g. obs, Zoom.app) or a path. Use * as a wildcard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1744"/>
+        <source>Add program or pattern (e.g. obs, obs*.exe)…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1751"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1781"/>
+        <source>Pick Running…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.ui" line="1932"/>
         <source>Long pause threshold</source>
         <translation>Поріг для довгого припинення</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1894"/>
+        <location filename="../../src/app/pref-window.ui" line="1986"/>
         <source>Short pause threshold</source>
         <translation>Поріг для короткого припинення</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2059"/>
+        <location filename="../../src/app/pref-window.ui" line="2151"/>
         <source>&lt;strong&gt;Tip&lt;/strong&gt;: Use &lt;i&gt;Browse&lt;/i&gt; to select a custom sound file. A copy of the file will be saved so it can always be played.</source>
         <translation>&lt;strong&gt;Порада&lt;/strong&gt;: Використовуйте &lt;i&gt;Огляд&lt;/i&gt;, щоб вибрати власний звуковий файл. Копія файлу буде збережена, щоб його завжди можна було відтворити.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2146"/>
+        <location filename="../../src/app/pref-window.ui" line="2238"/>
         <source>Command or script executed on break and pause events (break-customize, break-start, break-prompt, break-fullscreen, break-end, pause-start, pause-end).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2149"/>
+        <location filename="../../src/app/pref-window.ui" line="2241"/>
         <source>Lifecycle hook script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2188"/>
+        <location filename="../../src/app/pref-window.ui" line="2280"/>
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
@@ -814,17 +839,17 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
 заблоковано у будь-якому разі.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2193"/>
+        <location filename="../../src/app/pref-window.ui" line="2285"/>
         <source>Automatic screen lock after break start</source>
         <translation>Автоматично блокувати екран після початку перерви</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2104"/>
+        <location filename="../../src/app/pref-window.ui" line="2196"/>
         <source>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Help translate!&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://hosted.weblate.org/engage/sane-break/&quot;&gt;Допоможіть з перекладом!&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2312"/>
+        <location filename="../../src/app/pref-window.ui" line="2404"/>
         <source>&lt;div&gt;
 &lt;span style=&quot;font-size: 26px; font-weight: bold&quot;&gt;Sane Break&lt;/span&gt;
 v%1
@@ -859,16 +884,16 @@ v%1
         <translation type="vanished">&lt;h3&gt;Вигляд запрошення&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1919"/>
-        <location filename="../../src/app/pref-window.ui" line="1964"/>
+        <location filename="../../src/app/pref-window.ui" line="2011"/>
+        <location filename="../../src/app/pref-window.ui" line="2056"/>
         <source>Try restart Sane Break if no sound</source>
         <translation>Якщо немає звуку, спробуйте перезапустити Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1936"/>
-        <location filename="../../src/app/pref-window.ui" line="1950"/>
-        <location filename="../../src/app/pref-window.ui" line="2012"/>
-        <location filename="../../src/app/pref-window.ui" line="2026"/>
+        <location filename="../../src/app/pref-window.ui" line="2028"/>
+        <location filename="../../src/app/pref-window.ui" line="2042"/>
+        <location filename="../../src/app/pref-window.ui" line="2104"/>
+        <location filename="../../src/app/pref-window.ui" line="2118"/>
         <source>Play</source>
         <translation>Відтворити</translation>
     </message>
@@ -886,7 +911,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="275"/>
         <location filename="../../src/app/pref-window.ui" line="531"/>
-        <location filename="../../src/app/pref-window.ui" line="1910"/>
+        <location filename="../../src/app/pref-window.ui" line="2002"/>
         <source>&lt;h3&gt;Small Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Короткі перерви&lt;/h3&gt;</translation>
     </message>
@@ -896,8 +921,8 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="591"/>
         <location filename="../../src/app/pref-window.ui" line="692"/>
         <location filename="../../src/app/pref-window.ui" line="1672"/>
-        <location filename="../../src/app/pref-window.ui" line="1824"/>
-        <location filename="../../src/app/pref-window.ui" line="1878"/>
+        <location filename="../../src/app/pref-window.ui" line="1916"/>
+        <location filename="../../src/app/pref-window.ui" line="1970"/>
         <source> min</source>
         <translation> хв</translation>
     </message>
@@ -922,7 +947,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="391"/>
         <location filename="../../src/app/pref-window.ui" line="647"/>
-        <location filename="../../src/app/pref-window.ui" line="1983"/>
+        <location filename="../../src/app/pref-window.ui" line="2075"/>
         <source>&lt;h3&gt;Big Breaks&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Довгі перерви&lt;/h3&gt;</translation>
     </message>
@@ -1073,14 +1098,14 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1434"/>
         <location filename="../../src/app/pref-window.ui" line="1517"/>
-        <location filename="../../src/app/pref-window.ui" line="2158"/>
+        <location filename="../../src/app/pref-window.ui" line="2250"/>
         <source>None</source>
         <translation>Немає</translation>
     </message>
     <message>
         <location filename="../../src/app/pref-window.ui" line="1448"/>
         <location filename="../../src/app/pref-window.ui" line="1531"/>
-        <location filename="../../src/app/pref-window.ui" line="2172"/>
+        <location filename="../../src/app/pref-window.ui" line="2264"/>
         <source>Clear</source>
         <translation>Очистити</translation>
     </message>
@@ -1115,37 +1140,36 @@ v%1
         <translation>Призупиняти під час живлення від акумулятора</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1707"/>
         <source>Pause breaks when any of the following program is running:</source>
-        <translation>Призупинити перерви, якщо працює будь-яка з таких програм:</translation>
+        <translation type="vanished">Призупинити перерви, якщо працює будь-яка з таких програм:</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1714"/>
         <source>(Write one program name per line)</source>
-        <translation>(Одна програма на рядок)</translation>
+        <translation type="vanished">(Одна програма на рядок)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1721"/>
+        <location filename="../../src/app/pref-window.ui" line="1813"/>
         <source>&lt;h3&gt;External Monitors&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Зовнішні монітори&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1728"/>
+        <location filename="../../src/app/pref-window.ui" line="1820"/>
         <source>Pause when unknown monitor is connected</source>
         <translation>Призупиняти при підключенні невідомого монітора</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1750"/>
+        <location filename="../../src/app/pref-window.ui" line="1842"/>
         <source>Mark currently connected monitors as known</source>
         <translation>Позначити з&apos;єднані монітори як відомі</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1770"/>
+        <location filename="../../src/app/pref-window.ui" line="1801"/>
+        <location filename="../../src/app/pref-window.ui" line="1862"/>
         <source>Remove selected</source>
         <translation>Видалити вибране</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="1779"/>
+        <location filename="../../src/app/pref-window.ui" line="1871"/>
         <source>&lt;h3&gt;Reset Break Schedule After Pause&lt;/h3&gt;
 &lt;p&gt;Sane Break will adjust the break schedule after pausing:&lt;/p&gt;
 &lt;ul&gt;
@@ -1162,71 +1186,71 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1441"/>
         <location filename="../../src/app/pref-window.ui" line="1524"/>
-        <location filename="../../src/app/pref-window.ui" line="1943"/>
-        <location filename="../../src/app/pref-window.ui" line="1957"/>
-        <location filename="../../src/app/pref-window.ui" line="2019"/>
-        <location filename="../../src/app/pref-window.ui" line="2033"/>
-        <location filename="../../src/app/pref-window.ui" line="2165"/>
+        <location filename="../../src/app/pref-window.ui" line="2035"/>
+        <location filename="../../src/app/pref-window.ui" line="2049"/>
+        <location filename="../../src/app/pref-window.ui" line="2111"/>
+        <location filename="../../src/app/pref-window.ui" line="2125"/>
+        <location filename="../../src/app/pref-window.ui" line="2257"/>
         <source>Browse</source>
         <translation>Огляд</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2097"/>
+        <location filename="../../src/app/pref-window.ui" line="2189"/>
         <source>Configuration file</source>
         <translation>Файл параметрів</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2127"/>
+        <location filename="../../src/app/pref-window.ui" line="2219"/>
         <source>Database file</source>
         <translation>Файл бази даних</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2208"/>
+        <location filename="../../src/app/pref-window.ui" line="2300"/>
         <source>Launch Sane Break at start up</source>
         <translation>Запускати Sane Break на початку сеансу</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2421"/>
+        <location filename="../../src/app/pref-window.ui" line="2513"/>
         <source>Website &amp;&amp; User Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2453"/>
+        <location filename="../../src/app/pref-window.ui" line="2545"/>
         <source>Get the Source Code</source>
         <translation>Отримати джерельний код</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2485"/>
+        <location filename="../../src/app/pref-window.ui" line="2577"/>
         <source>Help Us Translate!</source>
         <translation>Допоможіть нам з перекладом!</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2576"/>
+        <location filename="../../src/app/pref-window.ui" line="2668"/>
         <source>Revert to Last Saved</source>
         <translation>Повернути збережені</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2075"/>
+        <location filename="../../src/app/pref-window.ui" line="2167"/>
         <source>Language</source>
         <translation>Мова</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2114"/>
+        <location filename="../../src/app/pref-window.ui" line="2206"/>
         <source>Change of language will take effect after app restart.</source>
         <translation>Зміна мови набере чинності після перезапускання застосунку.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2519"/>
+        <location filename="../../src/app/pref-window.ui" line="2611"/>
         <source>Third-party Libraries Licenses</source>
         <translation>Ліцензії для бібліотек від третіх сторін</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2583"/>
+        <location filename="../../src/app/pref-window.ui" line="2675"/>
         <source>Defaults</source>
         <translation>Типові значення</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.ui" line="2606"/>
+        <location filename="../../src/app/pref-window.ui" line="2698"/>
         <source>Save</source>
         <translation>Зберегти</translation>
     </message>
@@ -1234,9 +1258,9 @@ v%1
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="471"/>
-        <location filename="../../src/app/pref-window.cpp" line="472"/>
-        <location filename="../../src/app/pref-window.cpp" line="473"/>
+        <location filename="../../src/app/pref-window.cpp" line="571"/>
+        <location filename="../../src/app/pref-window.cpp" line="572"/>
+        <location filename="../../src/app/pref-window.cpp" line="573"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n хв</numerusform>
@@ -1245,8 +1269,8 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="113"/>
-        <location filename="../../src/app/pref-window.cpp" line="131"/>
+        <location filename="../../src/app/pref-window.cpp" line="143"/>
+        <location filename="../../src/app/pref-window.cpp" line="161"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>Що%n хв</numerusform>
@@ -1255,7 +1279,7 @@ v%1
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="470"/>
+        <location filename="../../src/app/pref-window.cpp" line="570"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n сек</numerusform>
@@ -1264,77 +1288,97 @@ v%1
         </translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="469"/>
+        <location filename="../../src/app/pref-window.cpp" line="569"/>
         <source>Disabled</source>
         <translation>Вимкнено</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="243"/>
+        <location filename="../../src/app/pref-window.cpp" line="273"/>
         <source>Color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="245"/>
+        <location filename="../../src/app/pref-window.cpp" line="275"/>
         <source>Monochrome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="247"/>
+        <location filename="../../src/app/pref-window.cpp" line="277"/>
         <source>Monochrome (Light)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="248"/>
+        <location filename="../../src/app/pref-window.cpp" line="278"/>
         <source>Monochrome (Dark)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="479"/>
+        <location filename="../../src/app/pref-window.cpp" line="579"/>
         <source>Start next break after middle clicking on tray icon</source>
         <translation>Розпочати наступну перерву після натискання середньої кнопки миші на іконці в системній панелі</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="484"/>
+        <location filename="../../src/app/pref-window.cpp" line="584"/>
         <source>Start next break after double clicking on tray icon</source>
         <translation>Розпочати наступну перерву після подвійного натискання на іконці в системній панелі</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="644"/>
+        <location filename="../../src/app/pref-window.cpp" line="752"/>
         <source>Save</source>
         <translation>Зберегти</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="645"/>
+        <location filename="../../src/app/pref-window.cpp" line="753"/>
         <source>Discard</source>
         <translation>Скинути</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="646"/>
+        <location filename="../../src/app/pref-window.cpp" line="754"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="684"/>
+        <location filename="../../src/app/pref-window.cpp" line="792"/>
         <source>Failed to save a copy of the selected file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="692"/>
+        <location filename="../../src/app/pref-window.cpp" line="800"/>
         <source>Select Sound File</source>
         <translation>Вибрати звуковий файл</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="693"/>
+        <location filename="../../src/app/pref-window.cpp" line="801"/>
         <source>Sound Files (*.mp3 *.wav *.ogg *.flac *.m4a)</source>
         <translation>Звукові файли (*.mp3 *.wav *.ogg *.flac *.m4a)</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="714"/>
+        <location filename="../../src/app/pref-window.cpp" line="822"/>
         <source>Select Hook Script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="683"/>
+        <location filename="../../src/app/pref-window.cpp" line="920"/>
+        <source>Not currently running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <source>… and %n more</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="928"/>
+        <source>Running:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/pref-window.cpp" line="791"/>
         <source>Error</source>
         <translation>Помилка</translation>
     </message>
@@ -1343,12 +1387,12 @@ v%1
         <translation type="vanished">Не вдалося зберегти копію вибраного звукового файлу.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="703"/>
+        <location filename="../../src/app/pref-window.cpp" line="811"/>
         <source>Select Background Image</source>
         <translation>Вибрати зображення для тла</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="704"/>
+        <location filename="../../src/app/pref-window.cpp" line="812"/>
         <source>Image Files (*.png *.jpg *.jpeg *.bmp *.webp)</source>
         <translation>Файли зображень (*.png *.jpg *.jpeg *.bmp *.webp)</translation>
     </message>
@@ -1357,19 +1401,51 @@ v%1
         <translation type="vanished">Не вдалося зберегти копію вибраного файлу зображення.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="449"/>
+        <location filename="../../src/app/pref-window.cpp" line="549"/>
         <source>Setting autostart failed</source>
         <translation>Налаштування автозапуску зазнало невдачі</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="641"/>
+        <location filename="../../src/app/pref-window.cpp" line="749"/>
         <source>The preferences have been modified.</source>
         <translation>Параметри було змінено.</translation>
     </message>
     <message>
-        <location filename="../../src/app/pref-window.cpp" line="642"/>
+        <location filename="../../src/app/pref-window.cpp" line="750"/>
         <source>Do you want to save your changes?</source>
         <translation>Бажаєте зберегти зміни?</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramPickerDialog</name>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="59"/>
+        <source>Pick Running Programs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="67"/>
+        <source>Search running programs…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="79"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/app/program-picker-dialog.cpp" line="128"/>
+        <source>%1 (already added)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/app/program-picker-dialog.cpp" line="138"/>
+        <source>… and %n more</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>

@@ -4,9 +4,9 @@
 <context>
     <name>PreferenceWindow</name>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="471"/>
-        <location filename="../../src/app/pref-window.cpp" line="472"/>
-        <location filename="../../src/app/pref-window.cpp" line="473"/>
+        <location filename="../../src/app/pref-window.cpp" line="571"/>
+        <location filename="../../src/app/pref-window.cpp" line="572"/>
+        <location filename="../../src/app/pref-window.cpp" line="573"/>
         <source>%n min</source>
         <translation>
             <numerusform>%n min</numerusform>
@@ -14,8 +14,8 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="113"/>
-        <location filename="../../src/app/pref-window.cpp" line="131"/>
+        <location filename="../../src/app/pref-window.cpp" line="143"/>
+        <location filename="../../src/app/pref-window.cpp" line="161"/>
         <source>Every %n min</source>
         <translation>
             <numerusform>Every %n min</numerusform>
@@ -23,11 +23,30 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/app/pref-window.cpp" line="470"/>
+        <location filename="../../src/app/pref-window.cpp" line="570"/>
         <source>%n sec</source>
         <translation>
             <numerusform>%n sec</numerusform>
             <numerusform>%n sec</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../src/app/pref-window.cpp" line="925"/>
+        <source>… and %n more</source>
+        <translation type="unfinished">
+            <numerusform>… and %n more</numerusform>
+            <numerusform>… and %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ProgramPickerDialog</name>
+    <message numerus="yes">
+        <location filename="../../src/app/program-picker-dialog.cpp" line="138"/>
+        <source>… and %n more</source>
+        <translation type="unfinished">
+            <numerusform>… and %n more</numerusform>
+            <numerusform>… and %n more</numerusform>
         </translation>
     </message>
 </context>

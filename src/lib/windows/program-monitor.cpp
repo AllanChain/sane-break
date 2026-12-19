@@ -9,8 +9,9 @@
 #include <tlhelp32.h>
 // clang-format on
 
+#include <QFileInfo>
+#include <QList>
 #include <QString>
-#include <QStringList>
 #include <memory>
 
 // Minimal NT types needed for ProcessCommandLineInformation.
@@ -35,11 +36,10 @@ extern "C" NTSTATUS NTAPI NtQueryInformationProcess(
 static constexpr PROCESSINFOCLASS kProcessCommandLineInformation = 60;
 
 static QString getProcessCommandLine(HANDLE hProcess) {
-  // First call to determine required buffer size
+  // First call to determine required buffer size.
   ULONG returnLength = 0;
   NTSTATUS status = NtQueryInformationProcess(hProcess, kProcessCommandLineInformation,
                                               nullptr, 0, &returnLength);
-
   // STATUS_INFO_LENGTH_MISMATCH (0xC0000004) means the function told
   // us the required size — that's expected on the first call.
   if (returnLength == 0) return {};
@@ -65,49 +65,45 @@ static QString getProcessExePath(HANDLE hProcess) {
   return {};
 }
 
-const QStringList RunningProgramsMonitor::runningPrograms() {
-  QStringList programs;
-
+QList<RunningProcess> RunningProgramsMonitor::runningProcesses() {
+  QList<RunningProcess> results;
   HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-  if (hSnapshot == INVALID_HANDLE_VALUE) return programs;
+  if (hSnapshot == INVALID_HANDLE_VALUE) return results;
 
+  const DWORD selfPid = GetCurrentProcessId();
   PROCESSENTRY32W pe;
   pe.dwSize = sizeof(pe);
 
   if (Process32FirstW(hSnapshot, &pe)) {
     do {
-      // Skip the System Idle Process (PID 0)
-      if (pe.th32ProcessID == 0) continue;
+      // Skip the System Idle Process (PID 0) and our own process.
+      if (pe.th32ProcessID == 0 || pe.th32ProcessID == selfPid) continue;
 
+      const QString exeName = QString::fromWCharArray(pe.szExeFile);
       QString commandLine;
 
       HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ,
                                     FALSE, pe.th32ProcessID);
-
       if (hProcess) {
-        // Best: full command line via NtQueryInformationProcess (Win 8.1+)
+        // Best: full command line via NtQueryInformationProcess (Win 8.1+).
         commandLine = getProcessCommandLine(hProcess);
-
-        // Fallback: full executable path
+        // Fallback: full executable path.
         if (commandLine.isEmpty()) {
           commandLine = getProcessExePath(hProcess);
         }
-
         CloseHandle(hProcess);
       }
 
-      // Last resort: short process name from the snapshot
-      if (commandLine.isEmpty()) {
-        commandLine = QString::fromWCharArray(pe.szExeFile);
-      }
+      // Last resort: short process name from the snapshot.
+      if (commandLine.isEmpty()) commandLine = exeName;
+      if (commandLine.isEmpty()) continue;
 
-      if (!commandLine.isEmpty()) {
-        programs.append(commandLine);
-      }
-
+      const QString name =
+          !exeName.isEmpty() ? exeName : QFileInfo(commandLine).fileName();
+      results.append({name, commandLine});
     } while (Process32NextW(hSnapshot, &pe));
   }
 
   CloseHandle(hSnapshot);
-  return programs;
+  return results;
 }
