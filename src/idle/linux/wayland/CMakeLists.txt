@@ -3,8 +3,13 @@ find_package(Wayland COMPONENTS Client)
 if(Qt6WaylandClient_FOUND AND WAYLAND_FOUND)
   qt_add_plugin(sane-idle-wayland CLASS_NAME IdleTimeWayland)
   target_sources(sane-idle-wayland PRIVATE wayland-idle.cpp wayland-idle.h)
+  set(_wayland_code_arg "")
+  if(Qt6_VERSION VERSION_GREATER_EQUAL "6.8")
+    set(_wayland_code_arg PRIVATE_CODE)
+  endif()
   qt6_generate_wayland_protocol_client_sources(
-    sane-idle-wayland FILES "${CMAKE_CURRENT_SOURCE_DIR}/ext-idle-notify-v1.xml"
+    sane-idle-wayland ${_wayland_code_arg} FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/ext-idle-notify-v1.xml"
   )
   target_link_libraries(
     sane-idle-wayland PRIVATE Qt6::Gui Wayland::Client sane-core-idle
