@@ -32,10 +32,12 @@ class ColorEdit : public QLineEdit {
   }
 
  protected:
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
   void changeEvent(QEvent* event) override {
     QLineEdit::changeEvent(event);
     if (event->type() == QEvent::DevicePixelRatioChange) updateIcon();
   }
+#endif
 
   void showEvent(QShowEvent* event) override {
     QLineEdit::showEvent(event);
