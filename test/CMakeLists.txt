@@ -44,11 +44,25 @@ add_executable(
 )
 target_link_libraries(test-screenshot PRIVATE Qt::Test sane-gui)
 
+find_program(FAKETIME_EXECUTABLE faketime)
+if(FAKETIME_EXECUTABLE)
+  set(SCREENSHOT_FAKETIME_ENV "FAKETIME_DONT_FAKE_MONOTONIC=1")
+  set(SCREENSHOT_FAKETIME_CMD ${FAKETIME_EXECUTABLE} -f "2026-11-28 14:00:00")
+else()
+  message(STATUS "faketime not found; screenshot target will use the system clock "
+                 "(install libfaketime and reconfigure to freeze date/time)"
+  )
+  set(SCREENSHOT_FAKETIME_ENV)
+  set(SCREENSHOT_FAKETIME_CMD)
+endif()
+
 add_custom_target(
   screenshot
   COMMAND
     ${CMAKE_COMMAND} -E env "QT_QPA_PLATFORM=offscreen:size=1920x1080"
-    "QT_SCALE_FACTOR=2" "SCREENSHOT_DIR=${CMAKE_SOURCE_DIR}/screenshots"
-    $<TARGET_FILE:test-screenshot>
+    "QT_SCALE_FACTOR=2" "LC_ALL=C.UTF-8" "TZ=UTC"
+    "XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/screenshot-data"
+    "SCREENSHOT_DIR=${CMAKE_SOURCE_DIR}/screenshots" ${SCREENSHOT_FAKETIME_ENV}
+    ${SCREENSHOT_FAKETIME_CMD} $<TARGET_FILE:test-screenshot>
   DEPENDS test-screenshot
 )

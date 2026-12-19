@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
+#include <QSignalBlocker>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QStackedWidget>
@@ -34,10 +35,15 @@
 #include "app/pref-window.h"
 #include "app/stats-window.h"
 #include "app/welcome.h"
+#include "app/widgets/toggle-switch.h"
 #include "core/break-windows.h"
 #include "core/db.h"
 #include "core/flags.h"
 #include "core/preferences.h"
+
+#ifdef Q_OS_LINUX
+#include "lib/linux/system-check.h"
+#endif
 
 static SanePreferences* tempPreferences() {
   QTemporaryFile tempFile;
@@ -62,6 +68,13 @@ static void saveScreenshot(QWidget* widget, const QString& name) {
   qDebug() << "Saved:" << path << pixmap.size();
 }
 
+static void showWithoutChildFocus(QWidget* window) {
+  window->setFocusPolicy(Qt::StrongFocus);
+  window->setFocus();
+  window->show();
+  QApplication::processEvents();
+}
+
 class TestScreenshot : public QObject {
   Q_OBJECT
  private:
@@ -71,6 +84,10 @@ class TestScreenshot : public QObject {
 
  private slots:
   void initTestCase() {
+    QApplication::setCursorFlashTime(0);
+#ifdef Q_OS_LINUX
+    LinuxSystemSupport::trayIcon = true;
+#endif
     QFontDatabase::addApplicationFont(":/fonts/bootstrap-icons.ttf");
     prefs = tempPreferences();
     sqlDb = QSqlDatabase::addDatabase("QSQLITE", "screenshot-db");
@@ -137,6 +154,29 @@ class TestScreenshot : public QObject {
     button->click();
     QApplication::processEvents();
 
+    if (screenshotName == "pref-general") {
+      auto* configFile = window.findChild<QLineEdit*>("configFile");
+      QVERIFY(configFile);
+      configFile->setText("~/.config/SaneBreak/SaneBreak.ini");
+      configFile->setCursorPosition(0);
+
+      auto* dbFile = window.findChild<QLineEdit*>("dbFile");
+      QVERIFY(dbFile);
+      dbFile->setText("~/.local/share/SaneBreak/sane-break.db");
+      dbFile->setCursorPosition(0);
+
+      auto* autoStart = window.findChild<ToggleSwitch*>("autoStart");
+      QVERIFY(autoStart);
+      {
+        // Block signals so resetting the toggle neither deletes the host's
+        // autostart desktop entry nor marks the preference form dirty.
+        QSignalBlocker blocker(autoStart);
+        autoStart->setChecked(false);
+        autoStart->snapToState();
+      }
+      QApplication::processEvents();
+    }
+
     // Resize to target width first so height-for-width wrapped labels and
     // ToggleSwitches settle before measuring content height.
     window.resize(760, 800);
@@ -172,10 +212,8 @@ class TestScreenshot : public QObject {
     window->setAttribute(Qt::WA_DeleteOnClose, false);
     if (auto* reasonEdit = window->findChild<QLineEdit*>("reasonEdit")) {
       reasonEdit->setText("Weekly team sync");
-      reasonEdit->clearFocus();
     }
-    window->show();
-    QApplication::processEvents();
+    showWithoutChildFocus(window);
     saveScreenshot(window, "meeting-window");
     delete window;
   }
@@ -184,8 +222,7 @@ class TestScreenshot : public QObject {
     auto* window = new PostponeWindow(prefs);
     window->setAttribute(Qt::WA_DeleteOnClose, false);
     window->setMinutes(5);
-    window->show();
-    QApplication::processEvents();
+    showWithoutChildFocus(window);
     saveScreenshot(window, "postpone-window");
     delete window;
   }
@@ -195,10 +232,8 @@ class TestScreenshot : public QObject {
     window->setAttribute(Qt::WA_DeleteOnClose, false);
     if (auto* reasonEdit = window->findChild<QLineEdit*>("reasonEdit")) {
       reasonEdit->setText("Writing documentation");
-      reasonEdit->clearFocus();
     }
-    window->show();
-    QApplication::processEvents();
+    showWithoutChildFocus(window);
     saveScreenshot(window, "focus-window");
     delete window;
   }
