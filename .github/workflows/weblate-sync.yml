@@ -1,0 +1,56 @@
+name: Sync Weblate metadata
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'resources/translations/zh_CN.ts'
+      - 'src/app/pref-window.ui'
+      - 'screenshots/*.png'
+      - 'scripts/weblate_sync.py'
+      - '.github/workflows/weblate-sync.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview changes without modifying Weblate
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weblate-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WEBLATE_API_KEY: ${{ secrets.WEBLATE_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10
+
+      - name: Pull latest repository into Weblate
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -X POST \
+            -H "Authorization: Token ${WEBLATE_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d '{"operation": "pull"}' \
+            https://hosted.weblate.org/api/components/sane-break/sane-break/repository/
+
+      - name: Sync Weblate priorities, flags, labels, and screenshots
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            uv run scripts/weblate_sync.py --dry-run
+          else
+            uv run scripts/weblate_sync.py
+          fi
