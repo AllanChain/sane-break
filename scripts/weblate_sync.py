@@ -4,6 +4,7 @@
 
 # /// script
 # dependencies = [
+#   "pillow",
 #   "requests",
 # ]
 # ///
@@ -15,11 +16,13 @@ import re
 import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 from xml.parsers import expat
 
 import requests
+from PIL import Image
 
 WEBLATE_DEFAULT_PRIORITY = 100
 MANUAL_PRIORITY_THRESHOLD = 500
@@ -29,6 +32,7 @@ PROJECT_SLUG = "sane-break"
 COMPONENT_SLUG = "sane-break"
 SOURCE_LANGUAGE = "en"
 REQUEST_TIMEOUT = 30
+MAX_SCREENSHOT_DIMENSION = 2000
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PREF_UI_PATH = REPO_ROOT / "src" / "app" / "pref-window.ui"
 
@@ -411,11 +415,35 @@ def compute_screenshot_units(
     return desired
 
 
+def check_response(response: requests.Response) -> None:
+    if not response.ok and response.text:
+        print(
+            f"Weblate API error ({response.status_code}) for {response.url}: "
+            f"{response.text}",
+            file=sys.stderr,
+        )
+    response.raise_for_status()
+
+
+def prepare_screenshot_bytes(
+    local_bytes: bytes, max_dim: int = MAX_SCREENSHOT_DIMENSION
+) -> bytes:
+    with Image.open(BytesIO(local_bytes)) as img:
+        if img.width <= max_dim and img.height <= max_dim:
+            return local_bytes
+        scale = max_dim / max(img.width, img.height)
+        new_size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
+        resized = img.resize(new_size, Image.Resampling.LANCZOS)
+        buf = BytesIO()
+        resized.save(buf, format="PNG")
+        return buf.getvalue()
+
+
 def iter_paginated(session: requests.Session, url: str) -> Iterator[dict[str, Any]]:
     next_url: str | None = url
     while next_url:
         response = session.get(next_url, timeout=REQUEST_TIMEOUT)
-        response.raise_for_status()
+        check_response(response)
         data = response.json()
         yield from data["results"]
         next_url = data.get("next")
@@ -447,7 +475,7 @@ def sync_project_labels(session: requests.Session, *, dry_run: bool) -> dict[str
             json={"name": name, "color": color, "description": description},
             timeout=REQUEST_TIMEOUT,
         )
-        response.raise_for_status()
+        check_response(response)
         created = response.json()
         label_ids[created["name"]] = int(created["id"])
         print(f"created label {created['name']} (id={created['id']}, color={color})")
@@ -534,7 +562,7 @@ def sync_units(
             response = session.patch(
                 unit["source_unit"], json=payload, timeout=REQUEST_TIMEOUT
             )
-            response.raise_for_status()
+            check_response(response)
 
     action = "would update" if dry_run else "updated"
     print(f"checked {checked} units, {action} {updated}")
@@ -574,6 +602,8 @@ def sync_screenshots(
     for spec in SCREENSHOTS:
         local_path = REPO_ROOT / spec.repo_path
         local_bytes = local_path.read_bytes()
+        upload_bytes = prepare_screenshot_bytes(local_bytes)
+        scale_note = " (scaled to <=2000px)" if upload_bytes is not local_bytes else ""
         existing_shot = by_repo_path.get(spec.repo_path) or by_unlinked_name.get(
             spec.name
         )
@@ -583,8 +613,8 @@ def sync_screenshots(
             created += 1
             if dry_run:
                 print(
-                    f"[dry-run] create screenshot {spec.name!r} ({spec.repo_path}) "
-                    f"and link {len(desired_ids)} units"
+                    f"[dry-run] create screenshot {spec.name!r} ({spec.repo_path})"
+                    f"{scale_note} and link {len(desired_ids)} units"
                 )
                 links_added += len(desired_ids)
                 continue
@@ -598,10 +628,10 @@ def sync_screenshots(
                     "name": spec.name,
                     "repository_filename": spec.repo_path,
                 },
-                files={"image": (local_path.name, local_bytes, "image/png")},
+                files={"image": (local_path.name, upload_bytes, "image/png")},
                 timeout=REQUEST_TIMEOUT,
             )
-            response.raise_for_status()
+            check_response(response)
             created_data = response.json()
             # Weblate's ScreenshotCreateSerializer omits "id", returning "url".
             screenshot_id = (
@@ -611,7 +641,7 @@ def sync_screenshots(
             )
             print(
                 f"created screenshot {spec.name!r} "
-                f"(id={screenshot_id}, {spec.repo_path})"
+                f"(id={screenshot_id}, {spec.repo_path}){scale_note}"
             )
             current_ids: set[int] = set()
         else:
@@ -630,27 +660,27 @@ def sync_screenshots(
                         json={"repository_filename": spec.repo_path},
                         timeout=REQUEST_TIMEOUT,
                     )
-                    response.raise_for_status()
+                    check_response(response)
 
             remote_response = session.get(
                 existing_shot["file_url"], timeout=REQUEST_TIMEOUT
             )
-            remote_response.raise_for_status()
-            local_digest = hashlib.sha256(local_bytes).hexdigest()
+            check_response(remote_response)
+            upload_digest = hashlib.sha256(upload_bytes).hexdigest()
             remote_digest = hashlib.sha256(remote_response.content).hexdigest()
-            if local_digest != remote_digest:
+            if upload_digest != remote_digest:
                 uploaded_files += 1
                 print(
                     f"{prefix}upload image for screenshot "
-                    f"{spec.name!r} ({spec.repo_path})"
+                    f"{spec.name!r} ({spec.repo_path}){scale_note}"
                 )
                 if not dry_run:
                     upload_response = session.put(
                         f"{screenshot_url}file/",
-                        files={"image": (local_path.name, local_bytes, "image/png")},
+                        files={"image": (local_path.name, upload_bytes, "image/png")},
                         timeout=REQUEST_TIMEOUT,
                     )
-                    upload_response.raise_for_status()
+                    check_response(upload_response)
 
             current_ids = {
                 parse_id_from_url(unit_url)
@@ -680,7 +710,7 @@ def sync_screenshots(
                     json={"unit_id": uid},
                     timeout=REQUEST_TIMEOUT,
                 )
-                response.raise_for_status()
+                check_response(response)
 
         for uid in to_remove:
             links_removed += 1
@@ -695,7 +725,7 @@ def sync_screenshots(
                     f"{screenshot_units_url}{uid}/",
                     timeout=REQUEST_TIMEOUT,
                 )
-                response.raise_for_status()
+                check_response(response)
 
     verb = "would " if dry_run else ""
     print(
