@@ -24,8 +24,8 @@
     </message>
     <message>
         <location filename="../../src/lib/linux/auto-start.cpp" line="111"/>
-        <source>The request to autostart was cancelled</source>
-        <extracomment>Error message when requesting autostart in Flatpak got cancelled by user</extracomment>
+        <source>The request to autostart was canceled</source>
+        <extracomment>Error message when requesting autostart in Flatpak was canceled by user</extracomment>
         <translation>自动启动请求被拒绝</translation>
     </message>
     <message>
@@ -300,7 +300,7 @@
     </message>
     <message>
         <location filename="../../src/app/focus-window.ui" line="27"/>
-        <source>Briefly describe what are you working on:</source>
+        <source>Briefly describe what you are working on:</source>
         <translation>简要说明正在进行的工作：</translation>
     </message>
     <message>
@@ -316,6 +316,7 @@
     <message>
         <location filename="../../src/app/focus-window.ui" line="75"/>
         <source> min</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 分钟</translation>
     </message>
     <message>
@@ -326,11 +327,13 @@
     <message>
         <location filename="../../src/app/focus-window.ui" line="155"/>
         <source>A &lt;b&gt;%1&lt;/b&gt; seconds small break every &lt;b&gt;%2&lt;/b&gt; minutes</source>
+        <extracomment>%1: small break duration in seconds; %2: work interval in minutes</extracomment>
         <translation>每 &lt;b&gt;%2&lt;/b&gt; 分钟一次 &lt;b&gt;%1&lt;/b&gt; 秒的小休息</translation>
     </message>
     <message>
         <location filename="../../src/app/focus-window.ui" line="172"/>
         <source>1 in every &lt;b&gt;%2&lt;/b&gt; breaks is a &lt;b&gt;%1&lt;/b&gt; seconds big break</source>
+        <extracomment>%1: big break duration in seconds; %2: number of breaks per big break (note %2 comes before %1)</extracomment>
         <translation>每 &lt;b&gt;%2&lt;/b&gt; 次休息是一次 &lt;b&gt;%1&lt;/b&gt; 秒的大休息</translation>
     </message>
     <message>
@@ -545,6 +548,7 @@
     <message>
         <location filename="../../src/app/postpone-window.ui" line="129"/>
         <source> min</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 分钟</translation>
     </message>
     <message>
@@ -588,7 +592,7 @@
     <message>
         <location filename="../../src/app/pref-window.ui" line="1590"/>
         <source>Time in seconds before forcing break after work reminder appears.</source>
-        <extracomment>Tooltip for &quot;Flash break prompt for&quot; config</extracomment>
+        <extracomment>Tooltip for &quot;Show break prompt for&quot; config</extracomment>
         <translation>休息提醒弹出后允许继续工作的时长（秒），超时则强制休息。</translation>
     </message>
     <message>
@@ -705,6 +709,7 @@
     <message>
         <location filename="../../src/app/pref-window.ui" line="1833"/>
         <source> times</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 次</translation>
     </message>
     <message>
@@ -787,7 +792,7 @@
         <source>Let&apos;s say you&apos;ve configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</source>
-        <extracomment>Tooltip for &quot;Auto screen lock&quot; config</extracomment>
+        <extracomment>Tooltip for &quot;Automatic screen lock after break start&quot; config</extracomment>
         <translation>假设设置为 2 分钟，则如果休息持续时间短于 2 分钟，只要休息
 结束后用户没有活动，屏幕会在休息提示开始后的 2 分钟自动锁
 定。如果休息持续超过 2 分钟，则屏幕必然会自动锁定。</translation>
@@ -894,6 +899,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="3550"/>
         <location filename="../../src/app/pref-window.ui" line="3595"/>
         <source> min</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 分钟</translation>
     </message>
     <message>
@@ -904,6 +910,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="1628"/>
         <location filename="../../src/app/pref-window.ui" line="1734"/>
         <source> sec</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 秒钟</translation>
     </message>
     <message>
@@ -942,6 +949,7 @@ v%1
         <location filename="../../src/app/pref-window.ui" line="565"/>
         <location filename="../../src/app/pref-window.ui" line="944"/>
         <source> breaks</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 次休息</translation>
     </message>
     <message>
@@ -974,7 +982,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1386"/>
         <source>Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</source>
-        <extracomment>Tooltip for &quot;Show heads-up before break&quot; config</extracomment>
+        <extracomment>Tooltip for &quot;Show heads-up banner before break&quot; config</extracomment>
         <translation>在休息开始前这么多秒显示一个小通知。点击可提前开始休息。设为 0 以禁用。</translation>
     </message>
     <message>
@@ -1119,6 +1127,7 @@ v%1
     <message>
         <location filename="../../src/app/pref-window.ui" line="1288"/>
         <source> chars</source>
+        <extracomment>Spinbox suffix (keep leading space)</extracomment>
         <translation> 字符</translation>
     </message>
     <message>
@@ -1637,7 +1646,7 @@ v%1
     </message>
     <message>
         <location filename="../../src/app/app.cpp" line="228"/>
-        <source>Are you sure to quit Sane Break?</source>
+        <source>Are you sure you want to quit Sane Break?</source>
         <translation>确定退出 Sane Break？</translation>
     </message>
     <message>
@@ -1684,36 +1693,43 @@ v%1
     <message>
         <location filename="../../src/app/stats-window.ui" line="32"/>
         <source>%1 breaks (%2 completed)</source>
+        <extracomment>%1: total breaks; %2: completed breaks</extracomment>
         <translation>休息 %1 次（完成 %2 次）</translation>
     </message>
     <message>
         <location filename="../../src/app/stats-window.ui" line="39"/>
         <source>Break time: %1 · Avg flash: %2</source>
+        <extracomment>%1: total break duration (e.g. &quot;15m&quot;); %2: average flash duration before break starts (e.g. &quot;8s&quot;)</extracomment>
         <translation>休息时间：%1 · 平均闪烁：%2</translation>
     </message>
     <message>
         <location filename="../../src/app/stats-window.ui" line="46"/>
         <source>%1 postponed · %2 force break exits</source>
+        <extracomment>%1: number of times breaks were postponed; %2: number of times force break was exited early</extracomment>
         <translation>%1 次推迟 · %2 次退出强制休息</translation>
     </message>
     <message>
         <location filename="../../src/app/stats-window.ui" line="53"/>
         <source>%1 tracked · %2 paused</source>
+        <extracomment>%1: tracked active duration (e.g. &quot;5h 20m&quot;); %2: paused duration (e.g. &quot;45m&quot;)</extracomment>
         <translation>记录时长 %1 · 暂停时长 %2</translation>
     </message>
     <message>
-        <location filename="../../src/app/stats-window.cpp" line="32"/>
+        <location filename="../../src/app/stats-window.cpp" line="34"/>
         <source>%1h %2m</source>
+        <extracomment>Compact duration format with hours and minutes, e.g. &quot;2h 15m&quot;</extracomment>
         <translation>%1 小时 %2 分钟</translation>
     </message>
     <message>
-        <location filename="../../src/app/stats-window.cpp" line="33"/>
+        <location filename="../../src/app/stats-window.cpp" line="37"/>
         <source>%1m</source>
+        <extracomment>Compact duration format in minutes, e.g. &quot;15m&quot;</extracomment>
         <translation>%1 分钟</translation>
     </message>
     <message>
-        <location filename="../../src/app/stats-window.cpp" line="138"/>
+        <location filename="../../src/app/stats-window.cpp" line="142"/>
         <source>%1s</source>
+        <extracomment>Compact duration format in seconds, e.g. &quot;8s&quot;</extracomment>
         <translation>%1 秒钟</translation>
     </message>
 </context>
@@ -1755,19 +1771,19 @@ v%1
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="212"/>
-        <location filename="../../src/app/tray.cpp" line="241"/>
+        <location filename="../../src/app/tray.cpp" line="215"/>
+        <location filename="../../src/app/tray.cpp" line="245"/>
         <source>big break</source>
         <translation>大休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="213"/>
-        <location filename="../../src/app/tray.cpp" line="241"/>
+        <location filename="../../src/app/tray.cpp" line="216"/>
+        <location filename="../../src/app/tray.cpp" line="245"/>
         <source>small break</source>
         <translation>小休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="222"/>
+        <location filename="../../src/app/tray.cpp" line="225"/>
         <source>Exit meeting (%1)</source>
         <translation>退出会议（%1）</translation>
     </message>
@@ -1836,42 +1852,44 @@ v%1
         <translation>%1 后大休息</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="210"/>
+        <location filename="../../src/app/tray.cpp" line="213"/>
         <source>focus: %1 %2 (%3/%4)</source>
+        <extracomment>Tray title in focus mode. %1: break type (&quot;big break&quot;/&quot;small break&quot;, or empty if big breaks are disabled); %2: countdown to next break; %3: completed focus cycles; %4: total focus cycles</extracomment>
         <translation>专注：%1 %2 (%3/%4)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="223"/>
+        <location filename="../../src/app/tray.cpp" line="227"/>
         <source>Meeting mode — until %1 (%2 left)</source>
+        <extracomment>Tray title in meeting mode. %1: scheduled end time; %2: remaining time</extracomment>
         <translation>会议模式持续到 %1 (剩余 %2)</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="227"/>
+        <location filename="../../src/app/tray.cpp" line="231"/>
         <source>Paused on screen lock</source>
         <translation>因屏幕锁定而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="229"/>
+        <location filename="../../src/app/tray.cpp" line="233"/>
         <source>Paused on battery</source>
         <translation>因电池供电而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="231"/>
+        <location filename="../../src/app/tray.cpp" line="235"/>
         <source>Paused on app running</source>
         <translation>因特定应用运行而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="233"/>
+        <location filename="../../src/app/tray.cpp" line="237"/>
         <source>Paused on idle</source>
         <translation>因用户空闲而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="235"/>
+        <location filename="../../src/app/tray.cpp" line="239"/>
         <source>Paused on unknown monitor</source>
         <translation>因未知显示器而暂停</translation>
     </message>
     <message>
-        <location filename="../../src/app/tray.cpp" line="237"/>
+        <location filename="../../src/app/tray.cpp" line="241"/>
         <source>Paused by external control</source>
         <translation>被外部控制暂停</translation>
     </message>

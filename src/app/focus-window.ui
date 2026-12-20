@@ -24,7 +24,7 @@
    <item>
     <widget class="QLabel" name="label_1">
      <property name="text">
-      <string>Briefly describe what are you working on:</string>
+      <string>Briefly describe what you are working on:</string>
      </property>
     </widget>
    </item>
@@ -72,7 +72,7 @@
      <item>
       <widget class="QSpinBox" name="spinBox">
        <property name="suffix">
-        <string> min</string>
+        <string extracomment="Spinbox suffix (keep leading space)"> min</string>
        </property>
       </widget>
      </item>
@@ -152,7 +152,7 @@
        <item>
         <widget class="DynamicLabel" name="smallScheduleLabel">
          <property name="text">
-          <string>A &lt;b&gt;%1&lt;/b&gt; seconds small break every &lt;b&gt;%2&lt;/b&gt; minutes</string>
+          <string extracomment="%1: small break duration in seconds; %2: work interval in minutes">A &lt;b&gt;%1&lt;/b&gt; seconds small break every &lt;b&gt;%2&lt;/b&gt; minutes</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>
@@ -169,7 +169,7 @@
        <item>
         <widget class="DynamicLabel" name="bigScheduleLabel">
          <property name="text">
-          <string>1 in every &lt;b&gt;%2&lt;/b&gt; breaks is a &lt;b&gt;%1&lt;/b&gt; seconds big break</string>
+          <string extracomment="%1: big break duration in seconds; %2: number of breaks per big break (note %2 comes before %1)">1 in every &lt;b&gt;%2&lt;/b&gt; breaks is a &lt;b&gt;%1&lt;/b&gt; seconds big break</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>

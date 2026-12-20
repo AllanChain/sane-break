@@ -396,7 +396,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>5</number>
@@ -456,7 +456,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> sec</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                         </property>
                         <property name="minimum">
                          <number>5</number>
@@ -562,7 +562,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> breaks</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> breaks</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -622,7 +622,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -775,7 +775,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>5</number>
@@ -835,7 +835,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> sec</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                         </property>
                         <property name="minimum">
                          <number>5</number>
@@ -941,7 +941,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> breaks</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> breaks</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -1001,7 +1001,7 @@
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -1285,7 +1285,7 @@
                          <string>Optional</string>
                         </property>
                         <property name="suffix">
-                         <string> chars</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> chars</string>
                         </property>
                         <property name="minimum">
                          <number>0</number>
@@ -1383,7 +1383,7 @@
                         <item>
                          <widget class="QLabel" name="headsUpLabel">
                           <property name="toolTip">
-                           <string extracomment="Tooltip for &quot;Show heads-up before break&quot; config">Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</string>
+                           <string extracomment="Tooltip for &quot;Show heads-up banner before break&quot; config">Show a small notification this many seconds before the break starts. Click it to start the break early. Set to 0 to disable.</string>
                           </property>
                           <property name="text">
                            <string>Show heads-up banner before break</string>
@@ -1420,7 +1420,7 @@
                          <string>Disabled</string>
                         </property>
                         <property name="suffix">
-                         <string> sec</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                         </property>
                         <property name="minimum">
                          <number>0</number>
@@ -1487,7 +1487,7 @@
                          <string>Disabled</string>
                         </property>
                         <property name="suffix">
-                         <string> sec</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                         </property>
                         <property name="minimum">
                          <number>0</number>
@@ -1587,7 +1587,7 @@
                            </size>
                           </property>
                           <property name="toolTip">
-                           <string extracomment="Tooltip for &quot;Flash break prompt for&quot; config">Time in seconds before forcing break after work reminder appears.</string>
+                           <string extracomment="Tooltip for &quot;Show break prompt for&quot; config">Time in seconds before forcing break after work reminder appears.</string>
                           </property>
                           <property name="text">
                            <string>Show break prompt for</string>
@@ -1625,7 +1625,7 @@
                            </size>
                           </property>
                           <property name="suffix">
-                           <string> sec</string>
+                           <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                           </property>
                           <property name="minimum">
                            <number>10</number>
@@ -1731,7 +1731,7 @@
                            </size>
                           </property>
                           <property name="suffix">
-                           <string> sec</string>
+                           <string extracomment="Spinbox suffix (keep leading space)"> sec</string>
                           </property>
                           <property name="minimum">
                            <number>5</number>
@@ -1830,7 +1830,7 @@
                          <string>Disabled</string>
                         </property>
                         <property name="suffix">
-                         <string> times</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> times</string>
                         </property>
                        </widget>
                       </item>
@@ -1970,7 +1970,7 @@
                         <item>
                          <widget class="QLabel" name="autoScreenLockLabel">
                           <property name="toolTip">
-                           <string extracomment="Tooltip for &quot;Auto screen lock&quot; config">Let's say you've configured it to 2 minutes. If the break is shorter than 2 minutes, the
+                           <string extracomment="Tooltip for &quot;Automatic screen lock after break start&quot; config">Let's say you've configured it to 2 minutes. If the break is shorter than 2 minutes, the
 screen will lock 2 minutes after the break starts, provided there is no activity after the
 break. If the break is longer than 2 minutes, the screen will be locked regardless.</string>
                           </property>
@@ -3079,7 +3079,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -3547,7 +3547,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>1</number>
@@ -3592,7 +3592,7 @@ break. If the break is longer than 2 minutes, the screen will be locked regardle
                          </size>
                         </property>
                         <property name="suffix">
-                         <string> min</string>
+                         <string extracomment="Spinbox suffix (keep leading space)"> min</string>
                         </property>
                         <property name="minimum">
                          <number>2</number>

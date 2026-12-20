@@ -5,9 +5,12 @@
 #include <QApplication>
 #include <QDate>
 #include <QDateTime>
+#include <QDialog>
 #include <QDir>
 #include <QFontDatabase>
 #include <QLineEdit>
+#include <QList>
+#include <QListWidget>
 #include <QObject>
 #include <QPixmap>
 #include <QPushButton>
@@ -30,9 +33,11 @@
 #include "app/break-windows.h"
 #include "app/focus-window.h"
 #include "app/heads-up-window.h"
+#include "app/meeting-prompt.h"
 #include "app/meeting-window.h"
 #include "app/postpone-window.h"
 #include "app/pref-window.h"
+#include "app/program-picker-dialog.h"
 #include "app/stats-window.h"
 #include "app/welcome.h"
 #include "app/widgets/toggle-switch.h"
@@ -258,6 +263,47 @@ class TestScreenshot : public QObject {
     QApplication::processEvents();
     saveScreenshot(window, "stats-window");
     delete window;
+  }
+
+  void meetingPrompt() {
+    MeetingPrompt prompt(nullptr, prefs);
+    prompt.showEndPrompt();
+    prompt.setTime(15);
+    QApplication::processEvents();
+
+    QDialog* dialog = nullptr;
+    for (QWidget* widget : QApplication::topLevelWidgets()) {
+      auto* candidate = qobject_cast<QDialog*>(widget);
+      if (candidate && candidate->objectName() == "MeetingPrompt") {
+        dialog = candidate;
+        break;
+      }
+    }
+    QVERIFY(dialog != nullptr);
+    showWithoutChildFocus(dialog);
+    saveScreenshot(dialog, "meeting-prompt");
+    prompt.closeEndPrompt();
+  }
+
+  void programPickerDialog() {
+    const QList<RunningProcess> sampleProcesses = {
+        {"code", "/usr/bin/code"},  {"firefox", "/usr/lib/firefox/firefox"},
+        {"obs", "/usr/bin/obs"},    {"vlc", "/usr/bin/vlc"},
+        {"zoom", "/opt/zoom/zoom"},
+    };
+    ProgramPickerDialog dialog({"obs"}, nullptr,
+                               [&sampleProcesses]() { return sampleProcesses; });
+    auto* processList = dialog.findChild<QListWidget*>("processList");
+    QVERIFY(processList != nullptr);
+    for (int i = 0; i < processList->count(); ++i) {
+      QListWidgetItem* item = processList->item(i);
+      if (item->text() == "zoom") {
+        item->setSelected(true);
+        break;
+      }
+    }
+    showWithoutChildFocus(&dialog);
+    saveScreenshot(&dialog, "program-picker");
   }
 
  private:

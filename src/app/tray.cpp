@@ -207,6 +207,9 @@ void StatusTrayWindow::update(TrayData data) {
 
   if (data.isFocusMode && !data.isInMeeting) {
     int cyclesDone = data.focusTotalCycles - data.focusCyclesRemaining;
+    //: Tray title in focus mode. %1: break type ("big break"/"small break", or empty
+    //: if big breaks are disabled); %2: countdown to next break; %3: completed focus
+    //: cycles; %4: total focus cycles
     setTitle(tr("focus: %1 %2 (%3/%4)")
                  .arg(data.bigBreakEnabled ? data.smallBreaksBeforeBigBreak == 0
                                                  ? tr("big break")
@@ -220,6 +223,7 @@ void StatusTrayWindow::update(TrayData data) {
     QString endTimeStr = QLocale().toString(meetingEndTime, QLocale::ShortFormat);
 
     endMeetingAction->setText(tr("Exit meeting (%1)").arg(endTimeStr));
+    //: Tray title in meeting mode. %1: scheduled end time; %2: remaining time
     setTitle(tr("Meeting mode — until %1 (%2 left)")
                  .arg(endTimeStr, formatTime(data.meetingSecondsRemaining)));
   } else if (data.pauseReasons) {

@@ -29,28 +29,28 @@
       <item>
        <widget class="DynamicLabel" name="dayBreaksLabel">
         <property name="text">
-         <string>%1 breaks (%2 completed)</string>
+         <string extracomment="%1: total breaks; %2: completed breaks">%1 breaks (%2 completed)</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="DynamicLabel" name="dayTimeLabel">
         <property name="text">
-         <string>Break time: %1 · Avg flash: %2</string>
+         <string extracomment="%1: total break duration (e.g. &quot;15m&quot;); %2: average flash duration before break starts (e.g. &quot;8s&quot;)">Break time: %1 · Avg flash: %2</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="DynamicLabel" name="dayPostponeLabel">
         <property name="text">
-         <string>%1 postponed · %2 force break exits</string>
+         <string extracomment="%1: number of times breaks were postponed; %2: number of times force break was exited early">%1 postponed · %2 force break exits</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="DynamicLabel" name="dayUsageLabel">
         <property name="text">
-         <string>%1 tracked · %2 paused</string>
+         <string extracomment="%1: tracked active duration (e.g. &quot;5h 20m&quot;); %2: paused duration (e.g. &quot;45m&quot;)">%1 tracked · %2 paused</string>
         </property>
        </widget>
       </item>

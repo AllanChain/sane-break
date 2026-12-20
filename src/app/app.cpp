@@ -225,7 +225,7 @@ void SaneBreakApp::openMeetingWindow(std::optional<int> presetMinutes) {
 
 void SaneBreakApp::confirmQuit() {
   QMessageBox msgBox;
-  msgBox.setText(tr("Are you sure to quit Sane Break?"));
+  msgBox.setText(tr("Are you sure you want to quit Sane Break?"));
   msgBox.setInformativeText(tr("You can postpone the breaks instead."));
   msgBox.setIcon(QMessageBox::Icon::Question);
   msgBox.addButton(QMessageBox::Cancel)->setText(tr("Cancel"));

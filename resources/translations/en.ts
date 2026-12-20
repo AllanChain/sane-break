@@ -42,7 +42,7 @@
     <message numerus="yes">
         <location filename="../../src/app/pref-window.cpp" line="1109"/>
         <source>… and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>… and %n more</numerusform>
             <numerusform>… and %n more</numerusform>
         </translation>
@@ -53,7 +53,7 @@
     <message numerus="yes">
         <location filename="../../src/app/program-picker-dialog.cpp" line="138"/>
         <source>… and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>… and %n more</numerusform>
             <numerusform>… and %n more</numerusform>
         </translation>
@@ -73,7 +73,7 @@
     <message numerus="yes">
         <location filename="../../src/app/tray.cpp" line="98"/>
         <source>%n more hours</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n more hour</numerusform>
             <numerusform>%n more hours</numerusform>
         </translation>
@@ -84,7 +84,7 @@
         <location filename="../../src/app/tray.cpp" line="157"/>
         <location filename="../../src/app/tray.cpp" line="176"/>
         <source>%n min</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n min</numerusform>
             <numerusform>%n min</numerusform>
         </translation>
@@ -92,7 +92,7 @@
     <message numerus="yes">
         <location filename="../../src/app/tray.cpp" line="158"/>
         <source>%n hours</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n hour</numerusform>
             <numerusform>%n hours</numerusform>
         </translation>

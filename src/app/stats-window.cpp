@@ -29,7 +29,11 @@
 static QString formatDuration(int totalSeconds) {
   int hours = totalSeconds / 3600;
   int minutes = (totalSeconds % 3600) / 60;
-  if (hours > 0) return StatsWindow::tr("%1h %2m").arg(hours).arg(minutes);
+  if (hours > 0) {
+    //: Compact duration format with hours and minutes, e.g. "2h 15m"
+    return StatsWindow::tr("%1h %2m").arg(hours).arg(minutes);
+  }
+  //: Compact duration format in minutes, e.g. "15m"
   return StatsWindow::tr("%1m").arg(minutes);
 }
 
@@ -134,8 +138,9 @@ void StatsWindow::updateDayDetail(QDate date) {
   DailyBreakStats stats = m_breakStatsMap.value(date);
   int totalBreaks = stats.smallBreaks + stats.bigBreaks;
   ui->dayBreaksLabel->setArgs({totalBreaks, stats.completedBreaks});
-  ui->dayTimeLabel->setArgs(
-      {formatDuration(stats.totalBreakSeconds), tr("%1s").arg(stats.avgFlashSeconds)});
+  //: Compact duration format in seconds, e.g. "8s"
+  QString avgFlash = tr("%1s").arg(stats.avgFlashSeconds);
+  ui->dayTimeLabel->setArgs({formatDuration(stats.totalBreakSeconds), avgFlash});
   ui->dayPostponeLabel->setArgs({stats.postponeCount, stats.forceBreakExits});
 
   DailyUsageStats usage = m_usageStatsMap.value(date);

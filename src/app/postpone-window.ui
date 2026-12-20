@@ -126,7 +126,7 @@
      <item>
       <widget class="QSpinBox" name="postponeMinutes">
        <property name="suffix">
-        <string> min</string>
+        <string extracomment="Spinbox suffix (keep leading space)"> min</string>
        </property>
       </widget>
      </item>
