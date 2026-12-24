@@ -4,9 +4,10 @@ Sane Break runs on Windows, macOS, and Linux.
 
 ## Windows
 
-Sane Break is available on the [Microsoft Store](https://apps.microsoft.com/detail/9n1c3x5dwhxx?referrer=appbadge&mode=direct) and as a standalone archive on the [GitHub releases page](https://github.com/AllanChain/sane-break/releases).
+Sane Break is available on the [Microsoft Store](https://apps.microsoft.com/detail/9n1c3x5dwhxx?referrer=appbadge&mode=direct) and as standalone packages on the [GitHub releases page](https://github.com/AllanChain/sane-break/releases) for Windows 10 and newer (x86_64 and ARM64):
 
-For the standalone archive, download `sane-break-windows.zip`, extract it, and run `sane-break.exe` from any folder. Windows 10 (x86_64) and newer are supported.
+- **Installer:** Download `sane-break-windows-installer.exe` (x86_64) or `sane-break-windows-arm-installer.exe` (ARM64) and run it.
+- **Portable archive:** Download `sane-break-windows.zip` (x86_64) or `sane-break-windows-arm.zip` (ARM64), extract it, and run `sane-break.exe` from any folder.
 
 To run Sane Break in portable mode, create an empty `SaneBreak.ini` file in the same directory as `sane-break.exe`. Sane Break stores its configuration in that file instead of `%APPDATA%`.
 
@@ -58,12 +59,12 @@ sudo dnf install sane-break
 
 Download the `.deb` package from the [GitHub releases page](https://github.com/AllanChain/sane-break/releases).
 
-- **Debian Trixie (and newer) or KDE Neon** use the Debian Trixie build, which includes Wayland layer-shell support.
-- **Ubuntu 24.10 (and newer)** uses the Ubuntu Oracular build.
+- **Debian Trixie (and newer) or KDE Neon:** download `sane-break-trixie.deb`, which includes Wayland layer-shell support.
+- **Debian Bookworm:** download `sane-break-bookworm.deb`.
 
 ### AppImage
 
-An AppImage binary (`sane-break.AppImage`) is available on the [GitHub releases page](https://github.com/AllanChain/sane-break/releases). The AppImage bundles its own libraries and may not inherit system widget themes.
+An AppImage binary (`sane-break-x86_64.AppImage`) is available on the [GitHub releases page](https://github.com/AllanChain/sane-break/releases). The AppImage bundles its own libraries and may not inherit system widget themes.
 
 ### GNOME Wayland Setup
 
