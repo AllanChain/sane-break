@@ -92,7 +92,9 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
   set(SANE_BREAK_ICON_LEGACY ${CMAKE_SOURCE_DIR}/packaging/macos/icon.icns)
   set(SANE_BREAK_ICON_TAHOE ${CMAKE_SOURCE_DIR}/packaging/macos/Assets.car)
-  target_sources(sane-break-app PRIVATE ${SANE_BREAK_ICON} ${SANE_BREAK_ICON_TAHOE})
+  target_sources(
+    sane-break-app PRIVATE ${SANE_BREAK_ICON_LEGACY} ${SANE_BREAK_ICON_TAHOE}
+  )
   set_source_files_properties(
     ${SANE_BREAK_ICON_LEGACY} ${SANE_BREAK_ICON_TAHOE}
     PROPERTIES MACOSX_PACKAGE_LOCATION "Resources"
