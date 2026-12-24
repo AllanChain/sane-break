@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2025 Sane Break developers
+// Copyright (C) 2024-2026 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "language-select.h"
@@ -17,50 +17,53 @@
 #include <QTranslator>
 #include <QWidget>
 #include <QtContainerFwd>
+#include <memory>
+#include <utility>
 
 #include "config.h"
 
 QList<QTranslator*> LanguageSelect::currentTranslators = {};
 
 void LanguageSelect::setLanguage(QString language) {
-  QTranslator* translator = new QTranslator();
-  if ((language == "" && !translator->load(QLocale::system(), "", "", ":/i18n")) ||
-      !translator->load(language, ":/i18n")) {
+  auto translator = std::make_unique<QTranslator>();
+  const bool loaded = language.isEmpty()
+                          ? translator->load(QLocale::system(), "", "", ":/i18n")
+                          : translator->load(language, ":/i18n");
+  if (!loaded) {
     if (language == "en") return;
     // Fall back to English
     return setLanguage("en");
   }
-  if (!currentTranslators.isEmpty()) {
-    const QList<QTranslator*> translatorsToRemove = currentTranslators;
-    for (QTranslator* translatorToRemove : translatorsToRemove) {
-      qApp->removeTranslator(translatorToRemove);
-    }
-    currentTranslators.empty();
+  const QString loadedLanguage = translator->language();
+  for (QTranslator* translatorToRemove : std::as_const(currentTranslators)) {
+    qApp->removeTranslator(translatorToRemove);
+    delete translatorToRemove;
   }
-  qApp->installTranslator(translator);
-  currentTranslators.append(translator);
+  currentTranslators.clear();
+  qApp->installTranslator(translator.get());
+  currentTranslators.append(translator.release());
 
-  QLocale::setDefault(QLocale(language));
+  QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale(language));
 
-  QTranslator* qtBaseTranslater = new QTranslator();
+  const QLocale qtBaseLocale =
+      language.isEmpty()
+          ? (loadedLanguage.isEmpty() ? QLocale::system() : QLocale(loadedLanguage))
+          : QLocale(language);
+  auto qtBaseTranslator = std::make_unique<QTranslator>();
 #ifdef BUNDLE_QT_TRANSLATIONS
-  if ((language == "" &&
-       !qtBaseTranslater->load(QLocale::system(), "", "", ":/i18n-qtbase")) ||
-      !qtBaseTranslater->load(language, ":/i18n-qtbase")) {
-    qDebug() << "Failed to set Qt base translator" << language;
-    return;
-  }
+  const bool qtBaseLoaded =
+      qtBaseTranslator->load(qtBaseLocale, "", "", ":/i18n-qtbase");
 #else
   QString translatorPath = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
-  if ((language == "" &&
-       !qtBaseTranslater->load(QLocale::system(), "qtbase", "_", translatorPath)) ||
-      !qtBaseTranslater->load("qtbase_" + language, translatorPath)) {
-    qDebug() << "Failed to set Qt base translator" << language;
+  const bool qtBaseLoaded =
+      qtBaseTranslator->load(qtBaseLocale, "qtbase", "_", translatorPath);
+#endif
+  if (!qtBaseLoaded) {
+    qDebug() << "Failed to set Qt base translator" << qtBaseLocale.name();
     return;
   }
-#endif
-  qApp->installTranslator(qtBaseTranslater);
-  currentTranslators.append(qtBaseTranslater);
+  qApp->installTranslator(qtBaseTranslator.get());
+  currentTranslators.append(qtBaseTranslator.release());
 }
 
 LanguageSelect::LanguageSelect(QWidget* parent) : QComboBox(parent) {
