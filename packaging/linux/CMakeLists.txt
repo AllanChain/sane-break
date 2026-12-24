@@ -41,7 +41,7 @@ install(DIRECTORY gnome/sane-break@allanchain.github.io
 )
 
 option(SANE_BUILD_DEB "Build Debian package" OFF)
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND SANE_MAKE_DEB)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND SANE_BUILD_DEB)
   message(STATUS "Making .deb packages")
   set(CPACK_GENERATOR "DEB")
   set(CPACK_DEBIAN_PACKAGE_NAME "sane-break")
