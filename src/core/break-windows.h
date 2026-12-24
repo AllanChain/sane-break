@@ -21,7 +21,7 @@ struct BreakWindowTheme {
   QString backgroundImage;
 };
 struct BreakWindowShow {
-  bool prograssBar;
+  bool progressBar;
   bool countdown;
   bool clock;
   bool endTime;

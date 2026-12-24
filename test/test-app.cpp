@@ -2154,7 +2154,7 @@ class TestApp : public QObject {
     QCOMPARE(data.theme.messageColor, QColor::fromString("#ff00ff00"));
     QCOMPARE(data.theme.countDownColor, QColor::fromString("#ff0000ff"));
     QCOMPARE(data.theme.backgroundImage, validImgPath);
-    QCOMPARE(data.show.prograssBar, false);
+    QCOMPARE(data.show.progressBar, false);
     QCOMPARE(data.show.countdown, false);
     QCOMPARE(data.show.clock, true);
     QCOMPARE(data.show.endTime, true);
@@ -2172,7 +2172,7 @@ class TestApp : public QObject {
     QCOMPARE(data.message.fullScreen, QString("Custom full screen"));
     QCOMPARE(data.theme.background, QColor::fromString("#80112233"));
     QCOMPARE(data.theme.backgroundImage, validImgPath);
-    QCOMPARE(data.show.prograssBar, false);
+    QCOMPARE(data.show.progressBar, false);
     QCOMPARE(data.show.clock, true);
 
     // Directory path (exists, but not a file) is ignored

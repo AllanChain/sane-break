@@ -48,7 +48,7 @@ BreakWindowTheme breakTheme(BreakType type, SanePreferences* preferences) {
 BreakWindowShow breakShow(BreakType type, SanePreferences* preferences) {
   BreakTypeSettings settings = preferences->breakSettings(type);
   return {
-      .prograssBar = settings.showProgressBar->get(),
+      .progressBar = settings.showProgressBar->get(),
       .countdown = settings.showCountdown->get(),
       .clock = settings.showClock->get(),
       .endTime = settings.showEndTime->get(),
@@ -101,7 +101,7 @@ QJsonObject BreakWindowData::toCustomizationJson() const {
        }},
       {"show",
        QJsonObject{
-           {"progressBar", show.prograssBar},
+           {"progressBar", show.progressBar},
            {"countdown", show.countdown},
            {"clock", show.clock},
            {"endTime", show.endTime},
@@ -144,7 +144,7 @@ void BreakWindowData::applyCustomizationJson(const QJsonObject& json) {
 
   if (QJsonValue showVal = json.value("show"); showVal.isObject()) {
     QJsonObject showObj = showVal.toObject();
-    applyBoolIfValid(showObj, "progressBar", show.prograssBar);
+    applyBoolIfValid(showObj, "progressBar", show.progressBar);
     applyBoolIfValid(showObj, "countdown", show.countdown);
     applyBoolIfValid(showObj, "clock", show.clock);
     applyBoolIfValid(showObj, "endTime", show.endTime);

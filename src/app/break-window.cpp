@@ -217,7 +217,7 @@ void BreakWindow::showFullScreen(bool animate) {
   setProperty("color", m_data.theme.background);
 
   ui->breakLabel->setText(m_data.message.fullScreen);
-  ui->progressBar->setVisible(m_data.show.prograssBar);
+  ui->progressBar->setVisible(m_data.show.progressBar);
   ui->postponeLabel->setVisible(m_data.isPostponed);
   ui->countDownLabel->setVisible(m_data.show.countdown);
   ui->clock->setVisible(m_data.show.clock);
@@ -279,7 +279,7 @@ void BreakWindow::showFlashPrompt() {
   }
 
   ui->breakLabel->setText(m_data.message.prompt);
-  ui->progressBar->setVisible(m_data.show.prograssBar);
+  ui->progressBar->setVisible(m_data.show.progressBar);
   ui->postponeLabel->setVisible(false);
   ui->countDownLabel->setVisible(false);
   ui->clock->setVisible(false);

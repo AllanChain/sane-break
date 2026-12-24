@@ -77,7 +77,7 @@ if(Qt6_FOUND AND Qt6LinguistTools_FOUND)
           )
         endif()
       endforeach()
-      message(STATUS "Adding ${QT_BASE_QM_FILES}")
+      message(STATUS "Adding ${COPIED_QT_BASE_QM_FILES}")
       qt_add_resources(
         sane-break-app
         "qtbase-translations"
