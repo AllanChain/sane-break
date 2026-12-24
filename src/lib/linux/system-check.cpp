@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2025 Sane Break developers
+// Copyright (C) 2024-2026 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <qglobal.h>
@@ -49,7 +49,7 @@ const QList<QString> LinuxSystemSupport::errors() {
   QList<QString> list{};
   if (QGuiApplication::platformName() == "wayland") {
     if (!LinuxSystemSupport::idleGNOME && !LinuxSystemSupport::idleNotify)
-      list.append("Idle detection is not available");
+      list.append(QCoreApplication::tr("Idle detection is not available"));
   }
   return list;
 }
@@ -65,7 +65,7 @@ const QList<QString> LinuxSystemSupport::warnings() {
           "bugged"));
       list.append(QCoreApplication::tr(
           "You need to install the shell extension if you are using GNOME. Otherwise, "
-          "Sane break is almost unusable"));
+          "Sane Break is almost unusable"));
     }
   }
   return list;

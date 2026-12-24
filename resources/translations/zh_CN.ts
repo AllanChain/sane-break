@@ -381,13 +381,13 @@
 <context>
     <name>LanguageSelect</name>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="67"/>
-        <location filename="../../src/app/widgets/language-select.cpp" line="94"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="69"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="96"/>
         <source>Default</source>
         <translation>默认语言</translation>
     </message>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="79"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="81"/>
         <source>English</source>
         <comment>current language</comment>
         <extracomment>This is the name of the current language in the current language</extracomment>
@@ -1566,6 +1566,11 @@ v%1
 <context>
     <name>QCoreApplication</name>
     <message>
+        <location filename="../../src/lib/linux/system-check.cpp" line="52"/>
+        <source>Idle detection is not available</source>
+        <translation>无法检测空闲状态</translation>
+    </message>
+    <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="59"/>
         <source>Tray icon is not available, falling back to a normal window</source>
         <translation>托盘不可用，将使用普通窗口</translation>
@@ -1577,7 +1582,7 @@ v%1
     </message>
     <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="66"/>
-        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane break is almost unusable</source>
+        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane Break is almost unusable</source>
         <translation>如果你在使用 GNOME，那么需要安装对应的 shell 扩展，否则 Sane Break 不能正常使用</translation>
     </message>
     <message>
@@ -1897,41 +1902,41 @@ v%1
 <context>
     <name>WelcomeWindow</name>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="116"/>
+        <location filename="../../src/app/welcome.cpp" line="115"/>
         <source>Welcome to Sane Break</source>
         <translation>欢迎使用 Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="96"/>
-        <location filename="../../src/app/welcome.cpp" line="126"/>
+        <location filename="../../src/app/welcome.cpp" line="95"/>
+        <location filename="../../src/app/welcome.cpp" line="125"/>
         <source>Read More</source>
         <translation>了解更多</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="98"/>
-        <location filename="../../src/app/welcome.cpp" line="127"/>
+        <location filename="../../src/app/welcome.cpp" line="97"/>
+        <location filename="../../src/app/welcome.cpp" line="126"/>
         <source>Ignore</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="99"/>
-        <location filename="../../src/app/welcome.cpp" line="128"/>
+        <location filename="../../src/app/welcome.cpp" line="98"/>
+        <location filename="../../src/app/welcome.cpp" line="127"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="102"/>
-        <location filename="../../src/app/welcome.cpp" line="129"/>
+        <location filename="../../src/app/welcome.cpp" line="101"/>
+        <location filename="../../src/app/welcome.cpp" line="128"/>
         <source>OK</source>
         <translation>好的</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <location filename="../../src/app/welcome.cpp" line="116"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
         <translation>&lt;h3 align=center&gt;欢迎使用 Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break 是一款跨平台的休息提醒器，旨在帮助你在不影响工作流程的情况下进行有意义的休息。Sane Break 会停留在系统托盘中，提醒你按时休息。你可以随时在托盘菜单中打开“偏好设置”或退出。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="124"/>
+        <location filename="../../src/app/welcome.cpp" line="123"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>

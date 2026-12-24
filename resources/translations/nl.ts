@@ -401,13 +401,13 @@
 <context>
     <name>LanguageSelect</name>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="67"/>
-        <location filename="../../src/app/widgets/language-select.cpp" line="94"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="69"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="96"/>
         <source>Default</source>
         <translation>Standaard</translation>
     </message>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="79"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="81"/>
         <source>English</source>
         <comment>current language</comment>
         <extracomment>This is the name of the current language in the current language</extracomment>
@@ -1821,6 +1821,11 @@ v%1
 <context>
     <name>QCoreApplication</name>
     <message>
+        <location filename="../../src/lib/linux/system-check.cpp" line="52"/>
+        <source>Idle detection is not available</source>
+        <translation type="unfinished">Inactiviteitsdetectie is niet beschikbaar</translation>
+    </message>
+    <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="59"/>
         <source>Tray icon is not available, falling back to a normal window</source>
         <translation>Er is geen systeemvakpictogram beschikbaar - het normale venster wordt getoond</translation>
@@ -1836,7 +1841,7 @@ v%1
     </message>
     <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="66"/>
-        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane break is almost unusable</source>
+        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane Break is almost unusable</source>
         <translation>Installeer de uitbreiding indien u gebruikmaakt van GNOME, anders zal Sane Break niet naar behoren werken.</translation>
     </message>
     <message>
@@ -2289,7 +2294,7 @@ v%1
 <context>
     <name>WelcomeWindow</name>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="116"/>
+        <location filename="../../src/app/welcome.cpp" line="115"/>
         <source>Welcome to Sane Break</source>
         <translation>Welkom in Sane Break</translation>
     </message>
@@ -2298,36 +2303,36 @@ v%1
         <translation type="vanished">&lt;h3 align=center&gt;Welkom in Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is een platformonafhankelijk programma die u eraan herinnert pauzes te nemen, zonder u uit uw ritme te halen. Sane Break wordt geminimaliseerd opgestart en herinnert u er tijdig aan om pauzes te nemen, die u naar eigen inzicht kunt instellen. Afsluiten kan door middel van de systeemvakmenu-optie ‘Uitstellen’.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="96"/>
-        <location filename="../../src/app/welcome.cpp" line="126"/>
+        <location filename="../../src/app/welcome.cpp" line="95"/>
+        <location filename="../../src/app/welcome.cpp" line="125"/>
         <source>Read More</source>
         <translation>Meer informatie</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="98"/>
-        <location filename="../../src/app/welcome.cpp" line="127"/>
+        <location filename="../../src/app/welcome.cpp" line="97"/>
+        <location filename="../../src/app/welcome.cpp" line="126"/>
         <source>Ignore</source>
         <translation>Negeren</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="99"/>
-        <location filename="../../src/app/welcome.cpp" line="128"/>
+        <location filename="../../src/app/welcome.cpp" line="98"/>
+        <location filename="../../src/app/welcome.cpp" line="127"/>
         <source>Cancel</source>
         <translation>Annuleren</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="102"/>
-        <location filename="../../src/app/welcome.cpp" line="129"/>
+        <location filename="../../src/app/welcome.cpp" line="101"/>
+        <location filename="../../src/app/welcome.cpp" line="128"/>
         <source>OK</source>
         <translation>Oké</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <location filename="../../src/app/welcome.cpp" line="116"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3 align=center&gt;Welkom in Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is een platformonafhankelijk programma die u eraan herinnert pauzes te nemen, zonder u uit uw ritme te halen. Sane Break wordt geminimaliseerd opgestart en herinnert u er tijdig aan om pauzes te nemen, die u naar eigen inzicht kunt instellen. U kunt op elk moment de Instellingen openen of het programma afsluiten via het systeemvakmenu.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="124"/>
+        <location filename="../../src/app/welcome.cpp" line="123"/>
         <source>Language</source>
         <translation>Taal</translation>
     </message>

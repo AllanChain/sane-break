@@ -389,13 +389,13 @@
 <context>
     <name>LanguageSelect</name>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="67"/>
-        <location filename="../../src/app/widgets/language-select.cpp" line="94"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="69"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="96"/>
         <source>Default</source>
         <translation type="unfinished">По умолчанию</translation>
     </message>
     <message>
-        <location filename="../../src/app/widgets/language-select.cpp" line="79"/>
+        <location filename="../../src/app/widgets/language-select.cpp" line="81"/>
         <source>English</source>
         <comment>current language</comment>
         <extracomment>This is the name of the current language in the current language</extracomment>
@@ -1769,6 +1769,11 @@ v%1
 <context>
     <name>QCoreApplication</name>
     <message>
+        <location filename="../../src/lib/linux/system-check.cpp" line="52"/>
+        <source>Idle detection is not available</source>
+        <translation type="unfinished">Обнаружение бездействия недоступно</translation>
+    </message>
+    <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="59"/>
         <source>Tray icon is not available, falling back to a normal window</source>
         <translation type="unfinished">Иконка в трее недоступна, возвращение к обычному окну</translation>
@@ -1784,7 +1789,7 @@ v%1
     </message>
     <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="66"/>
-        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane break is almost unusable</source>
+        <source>You need to install the shell extension if you are using GNOME. Otherwise, Sane Break is almost unusable</source>
         <translation type="unfinished">Вам нужно установить расширение оболочки, если вы используете GNOME. В противном случае, Sane Break почти непригоден для использования</translation>
     </message>
     <message>
@@ -2184,7 +2189,7 @@ v%1
 <context>
     <name>WelcomeWindow</name>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="116"/>
+        <location filename="../../src/app/welcome.cpp" line="115"/>
         <source>Welcome to Sane Break</source>
         <translation type="unfinished">Добро пожаловать в Sane Break</translation>
     </message>
@@ -2193,36 +2198,36 @@ v%1
         <translation type="obsolete">&lt;h3 align=center&gt;Добро пожаловать в Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break — это кросс-платформенный напоминальщик о перерывах, созданный для того, чтобы помочь вам делать осмысленные перерывы без нарушения вашего рабочего процесса. Sane Break будет находиться в системном трее и напоминать вам о перерывах через регулярные интервалы. Чтобы выйти, выберите &quot;Отложить&quot; в меню трея.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="96"/>
-        <location filename="../../src/app/welcome.cpp" line="126"/>
+        <location filename="../../src/app/welcome.cpp" line="95"/>
+        <location filename="../../src/app/welcome.cpp" line="125"/>
         <source>Read More</source>
         <translation type="unfinished">Узнать больше</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="98"/>
-        <location filename="../../src/app/welcome.cpp" line="127"/>
+        <location filename="../../src/app/welcome.cpp" line="97"/>
+        <location filename="../../src/app/welcome.cpp" line="126"/>
         <source>Ignore</source>
         <translation type="unfinished">Игнорировать</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="99"/>
-        <location filename="../../src/app/welcome.cpp" line="128"/>
+        <location filename="../../src/app/welcome.cpp" line="98"/>
+        <location filename="../../src/app/welcome.cpp" line="127"/>
         <source>Cancel</source>
         <translation type="unfinished">Отмена</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="102"/>
-        <location filename="../../src/app/welcome.cpp" line="129"/>
+        <location filename="../../src/app/welcome.cpp" line="101"/>
+        <location filename="../../src/app/welcome.cpp" line="128"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <location filename="../../src/app/welcome.cpp" line="116"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3 align=center&gt;Добро пожаловать в Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break — это кросс-платформенный напоминальщик о перерывах, созданный для того, чтобы помочь вам делать осмысленные перерывы без нарушения вашего рабочего процесса. Sane Break будет находиться в системном трее и напоминать вам о перерывах через регулярные интервалы. Вы можете в любой момент открыть Настройки или выйти из приложения через меню трея.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="124"/>
+        <location filename="../../src/app/welcome.cpp" line="123"/>
         <source>Language</source>
         <translation type="unfinished">Язык</translation>
     </message>
