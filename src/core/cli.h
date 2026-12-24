@@ -6,6 +6,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <optional>
 
 class AbstractApp;
 
@@ -15,4 +16,5 @@ struct CliCommandResult {
 };
 
 bool shouldLaunchGuiForArguments(const QStringList& arguments);
+std::optional<CliCommandResult> tryExecuteLocalCliCommand(const QStringList& arguments);
 CliCommandResult executeCliCommand(AbstractApp* app, const QStringList& arguments);

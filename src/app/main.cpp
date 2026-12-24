@@ -20,6 +20,7 @@
 #include <QTranslator>
 #include <Qt>
 #include <memory>
+#include <optional>
 
 #include "app.h"
 #include "app/welcome.h"
@@ -48,7 +49,24 @@ bool waitForTray() {
 int runCliCommand(int argc, char* argv[], const QStringList& arguments) {
   QCoreApplication a(argc, argv);
 
-  CliCommandResult result = sendCliCommand(arguments);
+#ifdef WITH_TRANSLATIONS
+  {
+    QFile portableSettings(QCoreApplication::applicationDirPath() + "/SaneBreak.ini");
+    std::unique_ptr<QSettings> settings(
+        portableSettings.exists()
+            ? new QSettings(portableSettings.fileName(), QSettings::IniFormat)
+            : new QSettings());
+    LanguageSelect::setLanguage(settings->value("language", "").toString());
+  }
+#endif
+
+  CliCommandResult result;
+  if (std::optional<CliCommandResult> localResult =
+          tryExecuteLocalCliCommand(arguments)) {
+    result = *localResult;
+  } else {
+    result = sendCliCommand(arguments);
+  }
   QTextStream stream(result.ok ? stdout : stderr);
   stream << result.message << Qt::endl;
   return result.ok ? 0 : 1;
@@ -77,6 +95,10 @@ int main(int argc, char* argv[]) {
 
   QCommandLineParser parser;
   parser.setApplicationDescription("Sane Break");
+#ifndef SANE_BREAK_CLI_CONTROL_ENABLED
+  parser.addHelpOption();
+  parser.addVersionOption();
+#endif
   parser.process(a);
   if (!parser.positionalArguments().isEmpty()) {
     QTextStream(stderr) << QCoreApplication::tr("Unexpected GUI argument: %1")

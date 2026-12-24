@@ -411,6 +411,23 @@ CliCommandResult dispatchCliCommand(AbstractApp* app, const CliCommands& command
   return jsonErrorResult("expected-command", QStringLiteral("Expected a command."));
 }
 
+std::optional<CliCommandResult> parseCli(CLI::App& cli, CliCommands& commands,
+                                         const QStringList& arguments) {
+  configureRootCli(cli);
+  registerCliCommands(cli, commands);
+
+  std::vector<std::string> cliArguments = toCliArguments(arguments);
+  try {
+    cli.parse(cliArguments);
+  } catch (const CLI::ParseError& error) {
+    return handleCliParseError(cli, error);
+  }
+  if (cli.get_subcommands().empty()) {
+    return jsonErrorResult("expected-command", QStringLiteral("Expected a command."));
+  }
+  return std::nullopt;
+}
+
 }  // namespace
 
 bool shouldLaunchGuiForArguments(const QStringList& arguments) {
@@ -420,19 +437,18 @@ bool shouldLaunchGuiForArguments(const QStringList& arguments) {
   return firstArgument.startsWith('-') && !isGlobalCliOption(firstArgument);
 }
 
+std::optional<CliCommandResult> tryExecuteLocalCliCommand(
+    const QStringList& arguments) {
+  CLI::App cli{"Sane Break", kProgramName};
+  CliCommands commands;
+  return parseCli(cli, commands, arguments);
+}
+
 CliCommandResult executeCliCommand(AbstractApp* app, const QStringList& arguments) {
   CLI::App cli{"Sane Break", kProgramName};
-  configureRootCli(cli);
-
   CliCommands commands;
-  registerCliCommands(cli, commands);
-
-  std::vector<std::string> cliArguments = toCliArguments(arguments);
-  try {
-    cli.parse(cliArguments);
-  } catch (const CLI::ParseError& error) {
-    return handleCliParseError(cli, error);
+  if (std::optional<CliCommandResult> result = parseCli(cli, commands, arguments)) {
+    return *result;
   }
-
   return dispatchCliCommand(app, commands);
 }

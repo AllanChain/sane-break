@@ -6,9 +6,11 @@
 
 #include <QApplication>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDir>
 #include <QEvent>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QLibraryInfo>
 #include <QList>
 #include <QListIterator>
@@ -36,14 +38,16 @@ void LanguageSelect::setLanguage(QString language) {
   }
   const QString loadedLanguage = translator->language();
   for (QTranslator* translatorToRemove : std::as_const(currentTranslators)) {
-    qApp->removeTranslator(translatorToRemove);
+    QCoreApplication::removeTranslator(translatorToRemove);
     delete translatorToRemove;
   }
   currentTranslators.clear();
-  qApp->installTranslator(translator.get());
+  QCoreApplication::installTranslator(translator.get());
   currentTranslators.append(translator.release());
 
   QLocale::setDefault(language.isEmpty() ? QLocale::system() : QLocale(language));
+
+  if (!qobject_cast<QGuiApplication*>(QCoreApplication::instance())) return;
 
   const QLocale qtBaseLocale =
       language.isEmpty()
@@ -62,7 +66,7 @@ void LanguageSelect::setLanguage(QString language) {
     qDebug() << "Failed to set Qt base translator" << qtBaseLocale.name();
     return;
   }
-  qApp->installTranslator(qtBaseTranslator.get());
+  QCoreApplication::installTranslator(qtBaseTranslator.get());
   currentTranslators.append(qtBaseTranslator.release());
 }
 

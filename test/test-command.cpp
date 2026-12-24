@@ -67,9 +67,71 @@ class TestCommand : public QObject {
     QVERIFY(shouldLaunchGuiForArguments({"-platform", "wayland"}));
   }
 
-  void cli_router_sends_help_and_version_to_running_instance() {
+  void cli_router_routes_help_and_version_to_cli_path() {
     QVERIFY(!shouldLaunchGuiForArguments({"--help"}));
+    QVERIFY(!shouldLaunchGuiForArguments({"-h"}));
     QVERIFY(!shouldLaunchGuiForArguments({"--version"}));
+  }
+
+  void cli_executes_help_and_version_locally() {
+    for (const QStringList& args : {QStringList{"--help"}, QStringList{"-h"}}) {
+      std::optional<CliCommandResult> result = tryExecuteLocalCliCommand(args);
+      QVERIFY(result.has_value());
+      QVERIFY2(result->ok, qPrintable(result->message));
+      QVERIFY2(result->message.contains("break-now"), qPrintable(result->message));
+    }
+
+    {
+      std::optional<CliCommandResult> result =
+          tryExecuteLocalCliCommand({"pause", "--help"});
+      QVERIFY(result.has_value());
+      QVERIFY2(result->ok, qPrintable(result->message));
+      QVERIFY2(result->message.contains("pause"), qPrintable(result->message));
+    }
+
+    {
+      std::optional<CliCommandResult> result =
+          tryExecuteLocalCliCommand({"meeting", "start", "--help"});
+      QVERIFY(result.has_value());
+      QVERIFY2(result->ok, qPrintable(result->message));
+      QVERIFY2(result->message.contains("--for"), qPrintable(result->message));
+    }
+
+    for (const QStringList& args :
+         {QStringList{"--version"}, QStringList{"pause", "--version"}}) {
+      std::optional<CliCommandResult> result = tryExecuteLocalCliCommand(args);
+      QVERIFY(result.has_value());
+      QVERIFY2(result->ok, qPrintable(result->message));
+      QCOMPARE(result->message, QString("Sane Break test-version"));
+    }
+  }
+
+  void cli_handles_parse_errors_locally() {
+    {
+      std::optional<CliCommandResult> result = tryExecuteLocalCliCommand({});
+      QVERIFY(result.has_value());
+      QVERIFY(!result->ok);
+      QJsonObject response;
+      assertJsonObject(result->message, &response);
+      QCOMPARE(response["error"].toString(), QString("expected-command"));
+    }
+
+    for (const QStringList& args :
+         {QStringList{"unknown"}, QStringList{"meeting", "start"}}) {
+      std::optional<CliCommandResult> result = tryExecuteLocalCliCommand(args);
+      QVERIFY(result.has_value());
+      QVERIFY(!result->ok);
+      QJsonObject response;
+      assertJsonObject(result->message, &response);
+      QCOMPARE(response["error"].toString(), QString("cli-parse-error"));
+    }
+  }
+
+  void cli_defers_runtime_commands_to_running_instance() {
+    QVERIFY(!tryExecuteLocalCliCommand({"pause"}).has_value());
+    QVERIFY(!tryExecuteLocalCliCommand({"status"}).has_value());
+    QVERIFY(
+        !tryExecuteLocalCliCommand({"meeting", "start", "--for", "45m"}).has_value());
   }
 
   void cli_router_sends_commands_to_running_instance() {
