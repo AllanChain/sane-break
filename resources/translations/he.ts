@@ -2175,9 +2175,8 @@ v%1
         <translation>ברוך בואך אל Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. To quit, go to &quot;Postpone&quot; in the tray menu.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3 align=center&gt;ברוך הבא ל-Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break היא תזכורת להפסקות עבור מערכות הפעלה שונות שנועדה לעזור לך לקחת הפסקות משמעותיות מבלי להפריע לזרימת העבודה שלך. Sane Break תישאר במקלדת המערכת ותזכיר לך לקחת הפסקות במרווחים קבועים. כדי לצאת, עבור ל-&quot;דחייה&quot; בתפריט המקלדת.&lt;/p&gt;</translation>
+        <translation type="obsolete">&lt;h3 align=center&gt;ברוך הבא ל-Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break היא תזכורת להפסקות עבור מערכות הפעלה שונות שנועדה לעזור לך לקחת הפסקות משמעותיות מבלי להפריע לזרימת העבודה שלך. Sane Break תישאר במקלדת המערכת ותזכיר לך לקחת הפסקות במרווחים קבועים. כדי לצאת, עבור ל-&quot;דחייה&quot; בתפריט המקלדת.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="96"/>
@@ -2202,6 +2201,11 @@ v%1
         <location filename="../../src/app/welcome.cpp" line="129"/>
         <source>OK</source>
         <translation>אישור</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;h3 align=center&gt;ברוך הבא ל-Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break היא תזכורת להפסקות עבור מערכות הפעלה שונות שנועדה לעזור לך לקחת הפסקות משמעותיות מבלי להפריע לזרימת העבודה שלך. Sane Break תישאר במגש המערכת ותזכיר לך לקחת הפסקות במרווחים קבועים. ניתן לפתוח את ההעדפות או לצאת בכל עת מתפריט מגש המערכת.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="124"/>

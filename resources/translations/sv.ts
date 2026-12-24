@@ -2143,9 +2143,8 @@ v%1
         <translation>Välkommen till Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. To quit, go to &quot;Postpone&quot; in the tray menu.&lt;/p&gt;</source>
-        <translation>&lt;h3 align=center&gt;Välkommen till Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break är en plattformsoberoende rastpåminnelse som hjälper dig att ta meningsfulla raster utan att störa ditt arbetsflöde. Sane Break finns i systemfältet och påminner dig om att ta raster med jämna mellanrum. För att avsluta, gå till &quot;Skjut upp&quot; i fältmenyn.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;h3 align=center&gt;Välkommen till Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break är en plattformsoberoende rastpåminnelse som hjälper dig att ta meningsfulla raster utan att störa ditt arbetsflöde. Sane Break finns i systemfältet och påminner dig om att ta raster med jämna mellanrum. För att avsluta, gå till &quot;Skjut upp&quot; i fältmenyn.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="96"/>
@@ -2170,6 +2169,11 @@ v%1
         <location filename="../../src/app/welcome.cpp" line="129"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;h3 align=center&gt;Välkommen till Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break är en plattformsoberoende rastpåminnelse som hjälper dig att ta meningsfulla raster utan att störa ditt arbetsflöde. Sane Break finns i systemfältet och påminner dig om att ta raster med jämna mellanrum. Du kan när som helst öppna Inställningar eller avsluta från fältmenyn.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="124"/>

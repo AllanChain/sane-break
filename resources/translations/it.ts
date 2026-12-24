@@ -2143,9 +2143,8 @@ v%1
         <translation>Benvenuti a Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. To quit, go to &quot;Postpone&quot; in the tray menu.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3 align=center&gt;Benvenuti a Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break è un promemoria per pause multipiattaforma progettato per aiutarti a fare pause significative senza interrompere il tuo flusso di lavoro. Sane Break rimarrà nella barra delle applicazioni e ti ricorderà di fare pause a intervalli regolari. Per uscire, vai su &quot;Posponi&quot; nel menu della barra.&lt;/p&gt;</translation>
+        <translation type="obsolete">&lt;h3 align=center&gt;Benvenuti a Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break è un promemoria per pause multipiattaforma progettato per aiutarti a fare pause significative senza interrompere il tuo flusso di lavoro. Sane Break rimarrà nella barra delle applicazioni e ti ricorderà di fare pause a intervalli regolari. Per uscire, vai su &quot;Posponi&quot; nel menu della barra.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="96"/>
@@ -2170,6 +2169,11 @@ v%1
         <location filename="../../src/app/welcome.cpp" line="129"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;h3 align=center&gt;Benvenuti a Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break è un promemoria per pause multipiattaforma progettato per aiutarti a fare pause significative senza interrompere il tuo flusso di lavoro. Sane Break rimarrà nella barra delle applicazioni e ti ricorderà di fare pause a intervalli regolari. Puoi aprire le Impostazioni o uscire in qualsiasi momento dal menu della barra.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="124"/>

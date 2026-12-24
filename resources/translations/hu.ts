@@ -2014,9 +2014,8 @@ v%1
         <translation type="unfinished">Üdvözli a Sane Break</translation>
     </message>
     <message>
-        <location filename="../../src/app/welcome.cpp" line="117"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. To quit, go to &quot;Postpone&quot; in the tray menu.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3 align=center&gt;Üdvözli a Sane Break!&lt;/h3&gt;&lt;p&gt;A Sane Break egy keresztplatformos szünet-emlékeztető, amely segít értelmes szüneteket tartani anélkül, hogy megszakítaná a munkafolyamatot. A Sane Break a rendszertálcán marad, és rendszeres időközönként emlékezteti Önt a szünetekre. A kilépéshez válassza az &quot;Elhalasztás&quot; lehetőséget a tálca menüben.&lt;/p&gt;</translation>
+        <translation type="obsolete">&lt;h3 align=center&gt;Üdvözli a Sane Break!&lt;/h3&gt;&lt;p&gt;A Sane Break egy keresztplatformos szünet-emlékeztető, amely segít értelmes szüneteket tartani anélkül, hogy megszakítaná a munkafolyamatot. A Sane Break a rendszertálcán marad, és rendszeres időközönként emlékezteti Önt a szünetekre. A kilépéshez válassza az &quot;Elhalasztás&quot; lehetőséget a tálca menüben.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="96"/>
@@ -2041,6 +2040,11 @@ v%1
         <location filename="../../src/app/welcome.cpp" line="129"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/welcome.cpp" line="117"/>
+        <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;h3 align=center&gt;Üdvözli a Sane Break!&lt;/h3&gt;&lt;p&gt;A Sane Break egy keresztplatformos szünet-emlékeztető, amely segít értelmes szüneteket tartani anélkül, hogy megszakítaná a munkafolyamatot. A Sane Break a rendszertálcán marad, és rendszeres időközönként emlékezteti Önt a szünetekre. A tálca menüből bármikor megnyithatja a Beállításokat vagy kiléphet.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="124"/>

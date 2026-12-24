@@ -118,8 +118,8 @@ void WelcomeWindow::updateText() {
       "<h3 align=center>Welcome to Sane Break!</h3>"
       "<p>Sane Break is a cross-platform break reminder designed to help you take "
       "meaningful breaks without disrupting your workflow. Sane Break will stay in the "
-      "system tray and remind you to take breaks at regular intervals. To quit, go to "
-      "\"Postpone\" in the tray menu.</p>"));
+      "system tray and remind you to take breaks at regular intervals. You can open "
+      "Preferences or quit anytime from the tray menu.</p>"));
 #ifdef WITH_TRANSLATIONS
   languageLabel->setText(tr("Language"));
 #endif
