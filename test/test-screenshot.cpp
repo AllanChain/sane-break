@@ -204,6 +204,15 @@ class TestScreenshot : public QObject {
     saveScreenshot(&window, screenshotName);
   }
 
+  void preferenceWindowCompact() {
+    PreferenceWindow window(prefs);
+    window.show();
+    QApplication::processEvents();
+    window.resize(760, 542);
+    QApplication::processEvents();
+    saveScreenshot(&window, "pref-window");
+  }
+
   void welcomeWindow() {
     WelcomeWindow window(prefs);
     window.show();

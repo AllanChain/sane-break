@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright [2025] [Allan Chain] -->
+<!-- Copyright [2025-2026] [Allan Chain] -->
 <component type="desktop-application">
   <id>io.github.AllanChain.sane-break</id>
 
@@ -49,12 +49,16 @@
   <launchable type="desktop-id">io.github.AllanChain.sane-break.desktop</launchable>
   <screenshots>
     <screenshot type="default">
-      <caption>The configuration UI</caption>
-      <image>https://github.com/user-attachments/assets/cdcfbcab-80e3-48f9-874b-715b947cc1e4</image>
+      <caption>Schedule and break preferences</caption>
+      <image type="source" width="1520" height="1082">https://allanchain.github.io/sane-break/screenshots/pref-window.png</image>
     </screenshot>
     <screenshot>
-      <caption>The full screen window during phase 2</caption>
-      <image>https://github.com/user-attachments/assets/59164505-3446-4ef7-b0e0-5ffe0a607c44</image>
+      <caption>Full-screen break window with action controls</caption>
+      <image type="source" width="1600" height="1200">https://allanchain.github.io/sane-break/screenshots/break-window.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Weekly activity timeline and break statistics</caption>
+      <image type="source" width="1400" height="998">https://allanchain.github.io/sane-break/screenshots/stats-window.png</image>
     </screenshot>
   </screenshots>
 
