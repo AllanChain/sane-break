@@ -399,9 +399,9 @@ jobs:
             <details>
             <summary>Windows</summary>
 
-            x86 version of Windows 10 or newer is supported. Older versions may be supported too.
-            - **Portable version:** Download the `sane-break-windows.zip` extract it. Put the `.exe` executable anywhere you like.
-            - **Installer verions:** Download the `sane-break-windows.exe` and run it.
+            Windows 10 or newer (x86_64 and ARM64) is supported.
+            - **Portable version:** Download `sane-break-windows.zip` (x86_64) or `sane-break-windows-arm.zip` (ARM64), extract it, and put `sane-break.exe` anywhere you like.
+            - **Installer version:** Download `sane-break-windows-installer.exe` (x86_64) or `sane-break-windows-arm-installer.exe` (ARM64) and run it.
 
             </details>
 
@@ -415,5 +415,5 @@ jobs:
             gnome-extensions enable sane-break@allanchain.github.io
             ```
 
-            AppImage version is experimental. It may or may not work on your machine.
+            An AppImage (`sane-break-x86_64.AppImage`) is also available with `.zsync` update support.
             </details>
