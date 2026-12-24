@@ -41,7 +41,6 @@ WelcomeWindow::WelcomeWindow(SanePreferences* preferences, QWidget* parent)
   setContentsMargins(10, 20, 10, 10);
 
   QVBoxLayout* layout = new QVBoxLayout(this);
-  setLayout(layout);
   layout->setContentsMargins(12, 0, 12, 0);
 
   QLabel* icon = new QLabel(this);
@@ -59,13 +58,13 @@ WelcomeWindow::WelcomeWindow(SanePreferences* preferences, QWidget* parent)
   layout->addWidget(welcome);
 
 #ifdef WITH_TRANSLATIONS
-  QHBoxLayout* hlayout = new QHBoxLayout(this);
+  QHBoxLayout* hlayout = new QHBoxLayout();
   languageLabel = new QLabel(this);
   hlayout->addWidget(languageLabel);
   languageSelect = new LanguageSelect(this);
   languageSelect->setSelectedLanguage(preferences->language->get());
   hlayout->addWidget(languageSelect);
-  layout->addItem(hlayout);
+  layout->addLayout(hlayout);
   connect(languageSelect, &LanguageSelect::languageChanged, this,
           [this](QString language) {
             LanguageSelect::setLanguage(language);
