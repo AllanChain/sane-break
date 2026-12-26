@@ -290,9 +290,9 @@ int AbstractApp::computeBreakFlashFor() const {
   return flashFor;
 }
 
-BreakCompletion AbstractApp::completeBreak() {
+BreakCompletion AbstractApp::completeBreak(const BreakState& b) {
   int focusSpanId = m_data.focus().spanId();
-  BreakCompletion completion = m_data.completeBreak();
+  BreakCompletion completion = m_data.completeBreak(b.type);
   if (completion.focusCompleted) {
     db->closeSpan(focusSpanId, {{"reason", "completed"}});
   }
@@ -404,46 +404,44 @@ void AbstractApp::exitBreak(BreakState& b, const AppStateVariant* next) {
 }
 
 void AbstractApp::tickBreak(BreakState& b) {
-  std::visit(
-      Overloaded{
-          [](std::monostate) {},
-          [this, &b](BreakPromptPhase&) {
-            b.secondsToForceBreak--;
-            breakWindows->setTime(b.remainingSeconds);
-            if (b.isForceBreak()) {
-              transitionBreakPhase(b, BreakFullScreenPhase{});
-            }
-          },
-          [this, &b](BreakFullScreenPhase&) {
-            b.remainingSeconds--;
-            breakWindows->setTime(b.remainingSeconds);
-            if (!canExitOnActivity(b)) showBreakButtons(b);
-            if (b.remainingSeconds <= 0) {
-              // Record break type before completeBreak() mutates the cycle.
-              BreakType completedType = m_data.breakType();
-              breakWindows->playExitSound(completedType, preferences);
-              BreakCompletion completion = completeBreak();
-              // An active inhibitor means the user is still using the machine (e.g.
-              // watching a video); resume instead of entering post-break idle.
-              bool inhibitorCountsAsActivity =
-                  preferences->treatInhibitorAsActivity->get() &&
-                  idleTimer->isInhibited();
-              if (idleTimer->isIdle() && !inhibitorCountsAsActivity) {
-                bool keepWindowOpen =
-                    !preferences->breakSettings(completedType).autoCloseWindow->get();
-                transitionTo(PostBreakIdleState{
-                    .pending = completion,
-                    .idleSeconds = 0,
-                    .keepWindowOpen = keepWindowOpen,
-                    .pauseReasons = PauseReason::Idle,
-                });
-              } else {
-                transitionTo(NormalState{});
-              }
-            }
-          },
-      },
-      b.phase);
+  std::visit(Overloaded{
+                 [](std::monostate) {},
+                 [this, &b](BreakPromptPhase&) {
+                   b.secondsToForceBreak--;
+                   breakWindows->setTime(b.remainingSeconds);
+                   if (b.isForceBreak()) {
+                     transitionBreakPhase(b, BreakFullScreenPhase{});
+                   }
+                 },
+                 [this, &b](BreakFullScreenPhase&) {
+                   b.remainingSeconds--;
+                   breakWindows->setTime(b.remainingSeconds);
+                   if (!canExitOnActivity(b)) showBreakButtons(b);
+                   if (b.remainingSeconds <= 0) {
+                     breakWindows->playExitSound(b.type, preferences);
+                     BreakCompletion completion = completeBreak(b);
+                     // An active inhibitor means the user is still using the machine
+                     // (e.g. watching a video); resume instead of entering post-break
+                     // idle.
+                     bool inhibitorCountsAsActivity =
+                         preferences->treatInhibitorAsActivity->get() &&
+                         idleTimer->isInhibited();
+                     if (idleTimer->isIdle() && !inhibitorCountsAsActivity) {
+                       bool keepWindowOpen =
+                           !preferences->breakSettings(b.type).autoCloseWindow->get();
+                       transitionTo(PostBreakIdleState{
+                           .pending = completion,
+                           .idleSeconds = 0,
+                           .keepWindowOpen = keepWindowOpen,
+                           .pauseReasons = PauseReason::Idle,
+                       });
+                     } else {
+                       transitionTo(NormalState{});
+                     }
+                   }
+                 },
+             },
+             b.phase);
 }
 
 void AbstractApp::onBreakIdleStart(BreakState& b) {
@@ -469,7 +467,7 @@ void AbstractApp::exitForceBreak() {
   auto* b = std::get_if<BreakState>(&*m_state);
   if (!b) return;
   if (b->numberForceBreakExits >= preferences->maxForceBreakExits->get()) return;
-  b->resetTiming(m_data.breakDuration(), computeBreakFlashFor());
+  b->resetTiming(b->totalSeconds, computeBreakFlashFor());
   b->numberForceBreakExits++;
   db->logEvent("break::exit-force");
   transitionBreakPhase(*b, BreakPromptPhase{});
@@ -573,11 +571,11 @@ void AbstractApp::onPauseRequest(PauseReasons reasons) {
                    markTrayDirty();
                    syncPauseSpan(s);
                  },
-                 [this, reasons](BreakState&) {
+                 [this, reasons](BreakState& b) {
                    // Absence pauses (idle, locked screen) must not exit the break: the
                    // break tracks presence on its own.
                    if (!(reasons & ~AbsencePauseReasons)) return;
-                   completeBreak();
+                   completeBreak(b);
                    transitionTo(PausedState{.reasons = reasons});
                  },
                  [this, reasons](PostBreakIdleState& s) {

@@ -1406,6 +1406,53 @@ class TestApp : public QObject {
     // Should NOT be a big break since big breaks are disabled
     QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, -1);
   }
+  void mid_break_big_break_setting_change_uses_started_type() {
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->bigAfter->set(3);
+    deps.preferences->autoCloseWindowAfterSmallBreak->set(true);
+    deps.preferences->autoCloseWindowAfterBigBreak->set(false);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    app.bigBreakNow();
+    QCOMPARE(app.currentState(), AppState::Break);
+
+    // Change settings mid-break so currentBreakConfig()/breakType() report Small.
+    deps.preferences->bigBreakEnabled->set(false);
+
+    EXPECT_CALL(*deps.breakWindows, playExitSound(BreakType::Big, _)).Times(1);
+    EXPECT_CALL(*deps.breakWindows, destroy()).Times(0);
+
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+    QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+
+    deps.preferences->bigBreakEnabled->set(true);
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak,
+             deps.preferences->bigAfter->get() - 1);
+  }
+  void exit_force_break_preserves_started_duration() {
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->smallFor->set(20);
+    deps.preferences->bigFor->set(60);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    app.bigBreakNow();
+    app.advanceToForceBreakStart();
+
+    // Change settings mid-break so breakDuration() would return smallFor.
+    deps.preferences->bigBreakEnabled->set(false);
+    emit deps.breakWindows->exitForceBreakRequested();
+    app.advanceToForceBreakStart();
+
+    app.advance(deps.preferences->smallFor->get());
+    QCOMPARE(app.currentState(), AppState::Break);
+
+    app.advance(deps.preferences->bigFor->get() - deps.preferences->smallFor->get());
+    QCOMPARE(app.currentState(), AppState::Normal);
+  }
   // Meeting allowed during postpone, clears postpone data
   void meeting_allowed_during_postpone() {
     NiceMock<DummyApp> app(deps);
@@ -2225,7 +2272,7 @@ class TestApp : public QObject {
     QCOMPARE(impact.nextSessionShrinkSeconds, 150);
     QCOMPARE(data.breakDuration(), 20 + impact.breakExtensionSeconds);
 
-    BreakCompletion completion = data.completeBreak();
+    BreakCompletion completion = data.completeBreak(data.breakType());
     QCOMPARE(completion.nextSessionAdjustedSeconds,
              1200 - impact.nextSessionShrinkSeconds);
   }

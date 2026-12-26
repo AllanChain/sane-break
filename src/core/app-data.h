@@ -130,7 +130,7 @@ class AppData {
   BreakType breakType() const;
   int smallBreaksBeforeBigBreak() const;
   int breakDuration() const;
-  BreakCompletion completeBreak();
+  BreakCompletion completeBreak(BreakType completedBreakType);
   void resetBreakCycle();
   void makeNextBreakBig();
   void makeNextBreakLastSmallBeforeBig();

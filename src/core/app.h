@@ -172,7 +172,7 @@ class AbstractApp : public QObject {
   void onBreakIdleEnd(BreakState& b);
   bool canExitOnActivity(const BreakState& b) const;
   void showBreakButtons(const BreakState& b);
-  BreakCompletion completeBreak();
+  BreakCompletion completeBreak(const BreakState& b);
   int computeBreakFlashFor() const;
 
   void openPostBreakSpan();

@@ -202,11 +202,11 @@ int AppData::breakDuration() const {
                                      preferences->postponeExtendBreakPercent->get(), 0);
   return baseSeconds + postponeImpact.breakExtensionSeconds;
 }
-BreakCompletion AppData::completeBreak() {
+BreakCompletion AppData::completeBreak(BreakType completedBreakType) {
   BreakConfig config = currentBreakConfig();
   int cycleResetThresholdSeconds = std::max(0, config.bigFor - config.smallFor);
   BreakCompletion completion = {
-      .completedBreakType = breakType(),
+      .completedBreakType = completedBreakType,
       .wasPostponed = m_schedule.secondsPostponed() > 0,
       .cycleResetThresholdSeconds = cycleResetThresholdSeconds,
   };
