@@ -174,7 +174,6 @@ void AbstractApp::enterState(AppStateVariant& state) {
           [this](BreakState& b) { enterBreak(b); },
           [this](PostBreakIdleState& s) {
             openPostBreakSpan();
-            screenLockTimer->stop();
             if (s.keepWindowOpen) {
               breakWindows->showButtons(AbstractBreakWindows::Button::ExitForceBreak |
                                             AbstractBreakWindows::Button::LockScreen |
@@ -206,6 +205,7 @@ void AbstractApp::exitState(AppStateVariant& state, const AppStateVariant* next)
                  },
                  [this, next](BreakState& b) { exitBreak(b, next); },
                  [this](PostBreakIdleState& s) {
+                   screenLockTimer->stop();
                    closeCurrentSpan();
                    if (s.keepWindowOpen) breakWindows->destroy();
                  },
@@ -383,6 +383,9 @@ void AbstractApp::enterBreak(BreakState& b) {
 
 void AbstractApp::exitBreak(BreakState& b, const AppStateVariant* next) {
   exitBreakPhase(b);
+  if (!next || !std::holds_alternative<PostBreakIdleState>(*next)) {
+    screenLockTimer->stop();
+  }
   const bool normalExit = b.remainingSeconds <= 0;
   QMap<QString, QString> hookEnv = breakHookEnv(b.type, b.totalSeconds);
   hookEnv.insert("SANE_BREAK_COMPLETED", normalExit ? "1" : "0");
@@ -428,7 +431,6 @@ void AbstractApp::tickBreak(BreakState& b) {
                     .pauseReasons = PauseReason::Idle,
                 });
               } else {
-                screenLockTimer->stop();
                 transitionTo(NormalState{});
               }
             }

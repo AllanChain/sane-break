@@ -598,10 +598,67 @@ class TestApp : public QObject {
     deps.idleTimer->setIdle(true);
     app.advanceToBreakEnd();
     app.advance(1);
+    QVERIFY(deps.screenLockTimer->isActive());
     // But is not idle immediately after break
     deps.idleTimer->setIdle(false);
     QVERIFY(!deps.screenLockTimer->isActive());
     QVERIFY(Mock::VerifyAndClearExpectations(&app));
+  }
+  void lock_screen_timer_stays_active_in_post_break_idle() {
+    deps.preferences->autoScreenLock->set(120);
+    deps.preferences->smallFor->set(20);
+
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.advance(app.trayData.secondsToNextBreak);
+    app.advanceToForceBreakStart();
+    QVERIFY(deps.screenLockTimer->isActive());
+
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+    QVERIFY(deps.screenLockTimer->isActive());
+
+    EXPECT_CALL(app, doLockScreen()).Times(1);
+    emit deps.screenLockTimer->timeout();
+    QVERIFY(Mock::VerifyAndClearExpectations(&app));
+  }
+  void lock_screen_timer_stopped_when_break_interrupted() {
+    deps.preferences->autoScreenLock->set(20);
+
+    // Postpone
+    {
+      NiceMock<DummyApp> app(deps);
+      app.start();
+      app.breakNow();
+      app.advanceToForceBreakStart();
+      QVERIFY(deps.screenLockTimer->isActive());
+      app.postpone(60);
+      QCOMPARE(app.currentState(), AppState::Normal);
+      QVERIFY(!deps.screenLockTimer->isActive());
+    }
+    // Start meeting
+    {
+      NiceMock<DummyApp> app(deps);
+      app.start();
+      app.breakNow();
+      app.advanceToForceBreakStart();
+      QVERIFY(deps.screenLockTimer->isActive());
+      app.startMeeting(600, "standup");
+      QCOMPARE(app.currentState(), AppState::Meeting);
+      QVERIFY(!deps.screenLockTimer->isActive());
+    }
+    // External pause
+    {
+      NiceMock<DummyApp> app(deps);
+      app.start();
+      app.breakNow();
+      app.advanceToForceBreakStart();
+      QVERIFY(deps.screenLockTimer->isActive());
+      app.pauseByExternalControl();
+      QCOMPARE(app.currentState(), AppState::Paused);
+      QVERIFY(!deps.screenLockTimer->isActive());
+    }
   }
   // The break window's pause-media button is routed up to the app, mirroring the
   // lock-screen button.
