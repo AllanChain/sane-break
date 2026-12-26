@@ -236,8 +236,10 @@ void AppData::makeNextBreakLastSmallBeforeBig() {
   activeCycle().makeNextBreakLastSmallBeforeBig(currentBreakConfig());
 }
 void AppData::settlePostBreak(const BreakCompletion& pending, int idleSeconds) {
-  bool resetCycle = pending.completedBreakType == BreakType::Small &&
-                    idleSeconds > pending.cycleResetThresholdSeconds;
+  bool resetCycle = pending.focusCompleted
+                        ? idleSeconds > preferences->resetCycleAfterPause->get()
+                        : (pending.completedBreakType == BreakType::Small &&
+                           idleSeconds > pending.cycleResetThresholdSeconds);
   bool undoPostponeShrink =
       pending.wasPostponed && idleSeconds > preferences->resetCycleAfterPause->get();
   if (resetCycle) activeCycle().reset();

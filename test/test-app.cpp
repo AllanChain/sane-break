@@ -1705,6 +1705,63 @@ class TestApp : public QObject {
     // Normal schedule resumes
     QCOMPARE(app.trayData.secondsToNextBreak, deps.preferences->smallEvery->get());
   }
+  void focus_end_short_post_break_idle_preserves_normal_cycle() {
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->bigAfter->set(3);
+    deps.preferences->focusBigBreakEnabled->set(false);
+    deps.preferences->focusSmallFor->set(20);
+    deps.preferences->focusBigFor->set(20);
+    deps.preferences->resetCycleAfterPause->set(300);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    // Complete 1 normal small break so normal smallBreaksBeforeBigBreak is 1.
+    app.breakNow();
+    app.advanceToBreakEnd();
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, 1);
+
+    // Run 1 focus cycle and finish the final break while idle.
+    app.startFocus(1, "deep work");
+    app.advanceToBreakEnd();
+    app.advance(app.trayData.secondsToNextBreak);
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+    QVERIFY(!app.trayData.isFocusMode);
+
+    // Short idle (< resetCycleAfterPause) must not reset the normal cycle.
+    app.advance(10);
+    deps.idleTimer->setIdle(false);
+    QCOMPARE(app.currentState(), AppState::Normal);
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, 1);
+  }
+  void focus_end_long_post_break_idle_resets_normal_cycle() {
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->bigAfter->set(3);
+    deps.preferences->focusBigBreakEnabled->set(false);
+    deps.preferences->focusSmallFor->set(20);
+    deps.preferences->focusBigFor->set(20);
+    deps.preferences->resetCycleAfterPause->set(300);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    app.breakNow();
+    app.advanceToBreakEnd();
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, 1);
+
+    app.startFocus(1, "deep work");
+    app.advanceToBreakEnd();
+    app.advance(app.trayData.secondsToNextBreak);
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+    QVERIFY(!app.trayData.isFocusMode);
+
+    app.advance(deps.preferences->resetCycleAfterPause->get() + 1);
+    deps.idleTimer->setIdle(false);
+    QCOMPARE(app.currentState(), AppState::Normal);
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, 2);
+  }
   // EndFocus sets cycles=1, triggers break, exits focus
   void focus_mode_early_exit() {
     deps.preferences->focusSmallEvery->set(600);
