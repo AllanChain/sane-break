@@ -107,6 +107,7 @@ void BreakScheduleState::refillSecondsToNextBreak(const BreakConfig& config) {
 void BreakScheduleState::postpone(int secs) {
   m_secondsToNextBreak += secs;
   m_postponeData.plannedSecondsToPostpone = secs;
+  m_postponeData.actualSecondsToNextBreakWhenBreak = 0;
 }
 bool BreakScheduleState::isPostponing() const { return m_postponeData.isPostponing(); }
 int BreakScheduleState::secondsPostponed() const {

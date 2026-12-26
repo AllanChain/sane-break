@@ -806,6 +806,24 @@ class TestApp : public QObject {
     QVERIFY(app.trayData.isBreaking);
     QVERIFY(!app.trayData.isPostponing);
   }
+  void postpone_after_early_break_sets_postponing() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    app.postpone(100);
+    app.breakNow();
+    QVERIFY(app.trayData.isBreaking);
+    QVERIFY(!app.trayData.isPostponing);
+
+    QCOMPARE(app.postpone(100), CommandError::None);
+    QVERIFY(app.trayData.isPostponing);
+    QCOMPARE(app.postpone(100), CommandError::AlreadyPostponing);
+
+    app.advance(app.trayData.secondsToNextBreak);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.trayData.secondsToNextBreak,
+             deps.preferences->smallEvery->get() - 100);
+  }
   // During the pause, the count down should not change, and state should be reflected
   void pause_break_on_idle() {
     NiceMock<DummyApp> app(deps);
