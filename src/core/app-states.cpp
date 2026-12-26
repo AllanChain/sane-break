@@ -355,7 +355,7 @@ void AbstractApp::exitBreakPhase(BreakState& b) {
 void AbstractApp::enterBreak(BreakState& b) {
   b.type = m_data.breakType();
   openCurrentSpan("break", {{"type", b.type == BreakType::Big ? "big" : "small"}});
-  b.initTiming(m_data.breakDuration(), computeBreakFlashFor());
+  b.resetTiming(m_data.breakDuration(), computeBreakFlashFor());
   // On focus entry break, exhaust force break exits so the exit button is hidden.
   if (m_data.focus().isActive() && !m_data.focus().entryBreakDone()) {
     b.numberForceBreakExits = preferences->maxForceBreakExits->get();
@@ -459,7 +459,8 @@ void AbstractApp::exitForceBreak() {
   if (!m_state) return;
   auto* b = std::get_if<BreakState>(&*m_state);
   if (!b) return;
-  b->initTiming(m_data.breakDuration(), computeBreakFlashFor());
+  if (b->numberForceBreakExits >= preferences->maxForceBreakExits->get()) return;
+  b->resetTiming(m_data.breakDuration(), computeBreakFlashFor());
   b->numberForceBreakExits++;
   db->logEvent("break::exit-force");
   transitionBreakPhase(*b, BreakPromptPhase{});

@@ -613,6 +613,41 @@ class TestApp : public QObject {
     emit deps.breakWindows->pauseMediaRequested();
     QVERIFY(Mock::VerifyAndClearExpectations(&app));
   }
+  void max_force_break_exits_enforced() {
+    deps.preferences->maxForceBreakExits->set(2);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.breakNow();
+
+    const AbstractBreakWindows::Buttons withExit =
+        AbstractBreakWindows::Button::ExitForceBreak |
+        AbstractBreakWindows::Button::LockScreen |
+        AbstractBreakWindows::Button::PauseMedia;
+    const AbstractBreakWindows::Buttons withoutExit =
+        AbstractBreakWindows::Button::LockScreen |
+        AbstractBreakWindows::Button::PauseMedia;
+
+    for (int i = 0; i < 2; ++i) {
+      EXPECT_CALL(*deps.breakWindows, showButtons(withExit, true)).Times(1);
+      app.advanceToForceBreakStart();
+      QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+
+      EXPECT_CALL(*deps.breakWindows, showFlashPrompt()).Times(1);
+      emit deps.breakWindows->exitForceBreakRequested();
+      QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+    }
+
+    EXPECT_CALL(*deps.breakWindows, showButtons(withoutExit, true)).Times(1);
+    app.advanceToForceBreakStart();
+    QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+
+    EXPECT_CALL(*deps.breakWindows, showFlashPrompt()).Times(0);
+    emit deps.breakWindows->exitForceBreakRequested();
+    QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+    QCOMPARE(app.currentState(), AppState::Break);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::Normal);
+  }
   void postpone_time() {
     NiceMock<DummyApp> app(deps);
     app.start();

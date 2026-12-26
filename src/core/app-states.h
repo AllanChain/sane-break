@@ -41,10 +41,9 @@ struct BreakState {
   int numberForceBreakExits = 0;
   bool hasDeferredForceBreak = false;
 
-  void initTiming(int totalSecs, int flashFor) {
+  void resetTiming(int totalSecs, int flashFor) {
     remainingSeconds = totalSeconds = totalSecs;
     secondsToForceBreak = flashFor;
-    numberForceBreakExits = 0;
   }
 
   bool isForceBreak() const { return secondsToForceBreak <= 0; }
