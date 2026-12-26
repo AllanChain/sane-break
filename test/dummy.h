@@ -38,7 +38,7 @@ class DummyIdleTime : public SystemIdleTime {
   using SystemIdleTime::SystemIdleTime;
   void startWatching() override { m_isIdle = false; };
   void stopWatching() override {};
-  void setWatchAccuracy(int) override {};
+  void setWatchAccuracy(int accuracy) override { m_recordedWatchAccuracy = accuracy; };
   void setIdleDetection(int idleTime, IdleMode mode) override {
     // Keep the base members in sync so minIdleTime()/idleMode() reflect what the
     // production backends would have applied (the app reads them back, e.g. the
@@ -56,6 +56,7 @@ class DummyIdleTime : public SystemIdleTime {
   };
   IdleMode recordedMode() const { return m_recordedMode; };
   int recordedMinIdleTime() const { return m_recordedMinIdleTime; };
+  int recordedWatchAccuracy() const { return m_recordedWatchAccuracy; };
   void setEmitIdleStartOnDetection(bool enable) { m_emitIdleStartOnDetection = enable; }
   bool isInhibited() const override { return m_inhibited; }
   void setInhibited(bool inhibited) { m_inhibited = inhibited; }
@@ -71,6 +72,7 @@ class DummyIdleTime : public SystemIdleTime {
  private:
   IdleMode m_recordedMode = IdleMode::InhibitorAware;
   int m_recordedMinIdleTime = 0;
+  int m_recordedWatchAccuracy = 0;
   bool m_emitIdleStartOnDetection = false;
   bool m_inhibited = false;
 };

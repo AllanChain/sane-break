@@ -358,6 +358,51 @@ class TestApp : public QObject {
     app.advanceToBreakEnd();
     QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InhibitorAware);
   }
+  void paused_from_break_restores_normal_idle_policy() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.breakNow();
+    QCOMPARE(app.currentState(), AppState::Break);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InputOnly);
+    QCOMPARE(deps.idleTimer->recordedMinIdleTime(), 2000);
+    QCOMPARE(deps.idleTimer->recordedWatchAccuracy(), 500);
+
+    app.pauseByExternalControl();
+    QCOMPARE(app.currentState(), AppState::Paused);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InhibitorAware);
+    QCOMPARE(deps.idleTimer->recordedMinIdleTime(),
+             deps.preferences->pauseOnIdleFor->get() * 1000);
+    QCOMPARE(deps.idleTimer->recordedWatchAccuracy(), 5000);
+  }
+  void paused_from_post_break_idle_restores_normal_idle_policy() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.breakNow();
+    app.advanceToForceBreakStart();
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+
+    app.pauseByExternalControl();
+    deps.idleTimer->setIdle(false);
+    QCOMPARE(app.currentState(), AppState::Paused);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InhibitorAware);
+    QCOMPARE(deps.idleTimer->recordedMinIdleTime(),
+             deps.preferences->pauseOnIdleFor->get() * 1000);
+    QCOMPARE(deps.idleTimer->recordedWatchAccuracy(), 5000);
+  }
+  void idle_mode_live_change_in_paused_state() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+    app.pauseByExternalControl();
+    QCOMPARE(app.currentState(), AppState::Paused);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InhibitorAware);
+
+    deps.preferences->treatInhibitorAsActivity->set(false);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InputOnly);
+    deps.preferences->treatInhibitorAsActivity->set(true);
+    QCOMPARE(deps.idleTimer->recordedMode(), IdleMode::InhibitorAware);
+  }
   void long_post_break_idle_resets_cycle_data() {
     QTest::addColumn<bool>("autoCloseWindow");
     QTest::newRow("auto-close") << true;

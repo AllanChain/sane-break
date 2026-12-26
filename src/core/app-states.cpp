@@ -88,40 +88,46 @@ IdleMode AbstractApp::preferredIdleMode() const {
 }
 
 void AbstractApp::applyIdlePolicy(const AppStateVariant& state) {
-  std::visit(
-      Overloaded{
-          [this](const NormalState&) {
-            // Use low accuracy (5s) for idle detection in normal state as it can last a
-            // long time. Restore the user's preferred idle threshold and mode.
-            idleTimer->setWatchAccuracy(5000);
-            idleTimer->setIdleDetection(preferences->pauseOnIdleFor->get() * 1000,
-                                        preferredIdleMode());
-          },
-          [this](const MeetingState&) {
-            idleTimer->setWatchAccuracy(5000);
-            idleTimer->setIdleDetection(preferences->pauseOnIdleFor->get() * 1000,
-                                        preferredIdleMode());
-          },
-          [this](const BreakState&) {
-            // Use high accuracy (500ms) for responsive phase transitions. Breaks always
-            // use raw input idle (InputOnly), ignoring idle inhibitors, so a background
-            // video player does not prevent phase transitions or post-break auto-close.
-            idleTimer->setWatchAccuracy(500);
-            idleTimer->setIdleDetection(2000, IdleMode::InputOnly);
-          },
-          // Paused and PostBreakIdle inherit the preceding state's idle settings.
-          [](const PausedState&) {},
-          [](const PostBreakIdleState&) {},
-      },
-      state);
+  std::visit(Overloaded{
+                 [this](const NormalState&) {
+                   // Use low accuracy (5s) for idle detection in normal state as it can
+                   // last a long time. Restore the user's preferred idle threshold and
+                   // mode.
+                   idleTimer->setWatchAccuracy(5000);
+                   idleTimer->setIdleDetection(
+                       preferences->pauseOnIdleFor->get() * 1000, preferredIdleMode());
+                 },
+                 [this](const MeetingState&) {
+                   idleTimer->setWatchAccuracy(5000);
+                   idleTimer->setIdleDetection(
+                       preferences->pauseOnIdleFor->get() * 1000, preferredIdleMode());
+                 },
+                 [this](const BreakState&) {
+                   // Use high accuracy (500ms) for responsive phase transitions. Breaks
+                   // always use raw input idle (InputOnly), ignoring idle inhibitors,
+                   // so a background video player does not prevent phase transitions or
+                   // post-break auto-close.
+                   idleTimer->setWatchAccuracy(500);
+                   idleTimer->setIdleDetection(2000, IdleMode::InputOnly);
+                 },
+                 [this](const PausedState&) {
+                   idleTimer->setWatchAccuracy(5000);
+                   idleTimer->setIdleDetection(
+                       preferences->pauseOnIdleFor->get() * 1000, preferredIdleMode());
+                 },
+                 // PostBreakIdle inherits the preceding break state's idle settings.
+                 [](const PostBreakIdleState&) {},
+             },
+             state);
 }
 
 void AbstractApp::onInhibitorPreferenceChanged() {
   if (!m_state) return;
   // Only states that follow the preference re-apply it; Break pins InputOnly, and
-  // Paused/PostBreakIdle inherit the preceding settings.
+  // PostBreakIdle inherits the preceding settings.
   if (std::holds_alternative<NormalState>(*m_state) ||
-      std::holds_alternative<MeetingState>(*m_state)) {
+      std::holds_alternative<MeetingState>(*m_state) ||
+      std::holds_alternative<PausedState>(*m_state)) {
     idleTimer->setIdleDetection(idleTimer->minIdleTime(), preferredIdleMode());
   }
 }
@@ -170,6 +176,7 @@ void AbstractApp::enterState(AppStateVariant& state) {
             doRunHook("pause-start",
                       {{"SANE_BREAK_PAUSE_REASONS",
                         pauseReasonIds(s.currentSpanReasons).join(",")}});
+            applyIdlePolicy(s);
           },
           [this](BreakState& b) { enterBreak(b); },
           [this](PostBreakIdleState& s) {
