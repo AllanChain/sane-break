@@ -2107,6 +2107,49 @@ class TestApp : public QObject {
     QCOMPARE(app.currentState(), AppState::Normal);
     QVERIFY(!app.trayData.pauseReasons);
   }
+  void enable_break_from_post_break_idle() {
+    deps.preferences->bigBreakEnabled->set(true);
+    deps.preferences->bigAfter->set(3);
+    deps.preferences->smallFor->set(20);
+    deps.preferences->bigFor->set(60);
+    deps.preferences->autoCloseWindowAfterSmallBreak->set(false);
+    deps.preferences->autoScreenLock->set(120);
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    // Advance one completed small break so cycle progress is non-zero.
+    app.breakNow();
+    app.advanceToBreakEnd();
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak, 1);
+
+    // Complete a second small break while idle to enter PostBreakIdle with window
+    // kept open and screenLockTimer armed.
+    app.breakNow();
+    app.advanceToForceBreakStart();
+    QVERIFY(deps.screenLockTimer->isActive());
+    deps.idleTimer->setIdle(true);
+    app.advanceToBreakEnd();
+    QCOMPARE(app.currentState(), AppState::PostBreakIdle);
+    QVERIFY(deps.screenLockTimer->isActive());
+
+    // Add another pause reason and stay idle past bigFor - smallFor (40s).
+    app.pauseByExternalControl();
+    QCOMPARE(app.trayData.pauseReasons,
+             PauseReasons(PauseReason::Idle | PauseReason::ExternalControl));
+    app.advance(deps.preferences->bigFor->get() - deps.preferences->smallFor->get() +
+                1);
+
+    EXPECT_CALL(*deps.breakWindows, destroy()).Times(1);
+    app.enableBreak();
+    QVERIFY(Mock::VerifyAndClearExpectations(deps.breakWindows));
+
+    QCOMPARE(app.currentState(), AppState::Normal);
+    QVERIFY(!app.trayData.pauseReasons);
+    QVERIFY(!deps.screenLockTimer->isActive());
+    // settlePostBreak() reset the break cycle.
+    QCOMPARE(app.trayData.smallBreaksBeforeBigBreak,
+             deps.preferences->bigAfter->get() - 1);
+  }
   void postpone_rules_match_core_calculations() {
     deps.preferences->smallEvery->set(1200);
     deps.preferences->smallFor->set(20);

@@ -686,9 +686,17 @@ void AbstractApp::deferForceBreak() {
 }
 
 void AbstractApp::enableBreak() {
-  if (!m_state || !std::holds_alternative<PausedState>(*m_state)) return;
-  TrayUpdateScope scope(this);
-  transitionTo(NormalState{});
+  if (!m_state) return;
+  if (std::holds_alternative<PausedState>(*m_state)) {
+    TrayUpdateScope scope(this);
+    transitionTo(NormalState{});
+  } else if (auto* s = std::get_if<PostBreakIdleState>(&*m_state)) {
+    TrayUpdateScope scope(this);
+    BreakCompletion pending = s->pending;
+    int idleSeconds = s->idleSeconds;
+    m_data.settlePostBreak(pending, idleSeconds);
+    transitionTo(NormalState{});
+  }
 }
 
 void AbstractApp::pauseByExternalControl() {
