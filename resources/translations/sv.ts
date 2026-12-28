@@ -1739,7 +1739,7 @@ v%1
     <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="52"/>
         <source>Idle detection is not available</source>
-        <translation type="unfinished">Inaktivitetsdetektering är inte tillgänglig</translation>
+        <translation>Detektering av inaktivitet är inte tillgänglig</translation>
     </message>
     <message>
         <location filename="../../src/lib/linux/system-check.cpp" line="59"/>
@@ -2178,7 +2178,7 @@ v%1
     <message>
         <location filename="../../src/app/welcome.cpp" line="116"/>
         <source>&lt;h3 align=center&gt;Welcome to Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break is a cross-platform break reminder designed to help you take meaningful breaks without disrupting your workflow. Sane Break will stay in the system tray and remind you to take breaks at regular intervals. You can open Preferences or quit anytime from the tray menu.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;h3 align=center&gt;Välkommen till Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break är en plattformsoberoende rastpåminnelse som hjälper dig att ta meningsfulla raster utan att störa ditt arbetsflöde. Sane Break finns i systemfältet och påminner dig om att ta raster med jämna mellanrum. Du kan när som helst öppna Inställningar eller avsluta från fältmenyn.&lt;/p&gt;</translation>
+        <translation>&lt;h3 align=center&gt;Välkommen till Sane Break!&lt;/h3&gt;&lt;p&gt;Sane Break är en plattformsoberoende rastpåminnelse utformad för att hjälpa dig att ta meningsfulla pauser utan att störa ditt arbetsflöde. Sane Break kommer att finnas kvar i systemfältet och påminna dig om att ta pauser med jämna mellanrum. Du kan när som helst öppna Inställningar eller avsluta via menyradsikonen.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../src/app/welcome.cpp" line="123"/>
