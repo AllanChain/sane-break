@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "break-window.h"
@@ -80,7 +80,7 @@ BreakWindow::BreakWindow(BreakWindowData data, QWidget* parent)
   mainWidget->resize(0, 0);
   mainWidget->setStyleSheet(
       QString("BreakWindow QLabel { color: %1; }"
-              "BreakWindow #countdownLabel { color: %2; }"
+              "BreakWindow #countDownLabel { color: %2; }"
               "BreakWindow #breakEndTimeLabel { color: %2; }"
               "BreakWindow QProgressBar::chunk { background: %2; }")
           .arg(data.theme.messageColor.name(QColor::HexArgb),
