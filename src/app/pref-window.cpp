@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "pref-window.h"
@@ -734,16 +734,20 @@ void PreferenceWindow::closeEvent(QCloseEvent* event) {
 }
 
 void PreferenceWindow::showEvent(QShowEvent* event) {
-  hasCachedRunningProcesses = false;
-  controllers->load();
-  for (auto* toggle : findChildren<ToggleSwitch*>()) {
-    toggle->snapToState();
+  // Only reload preferences on programmatic show(); spontaneous show events
+  // come from minimize/restore or desktop switches and must keep unsaved edits.
+  if (!event->spontaneous()) {
+    hasCachedRunningProcesses = false;
+    controllers->load();
+    for (auto* toggle : findChildren<ToggleSwitch*>()) {
+      toggle->snapToState();
+    }
+    if (ui->stackedWidget->currentIndex() == static_cast<int>(PrefGroup::Pause)) {
+      refreshProgramMatches();
+    }
   }
   applyThemeStyles();
   forceThemeUpdate();
-  if (ui->stackedWidget->currentIndex() == static_cast<int>(PrefGroup::Pause)) {
-    refreshProgramMatches();
-  }
   QMainWindow::showEvent(event);
 }
 
