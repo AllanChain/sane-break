@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2025-2026 Sane Break developers
+// Copyright (C) 2025-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "core/db.h"
@@ -339,10 +339,11 @@ QList<DailyUsageStats> BreakDatabase::queryDailyUsageStats(QDate from, QDate to)
     FROM spans
     WHERE type IN ('normal', 'meeting', 'paused')
       AND (ended_at IS NOT NULL OR id = (SELECT MAX(id) FROM spans WHERE ended_at IS NULL))
-      AND date(started_at, 'localtime') BETWEEN ? AND ?
+      AND date(started_at, 'localtime') <= ?
+      AND date(COALESCE(ended_at, CURRENT_TIMESTAMP), 'localtime') >= ?
   )");
-  query.addBindValue(from.toString(Qt::ISODate));
   query.addBindValue(to.toString(Qt::ISODate));
+  query.addBindValue(from.toString(Qt::ISODate));
   if (!query.exec()) return results;
 
   QMap<QDate, int> trackedByDay, pausedByDay, daysWithUsage;
@@ -419,10 +420,11 @@ QList<DayTimelineData> BreakDatabase::queryDailyTimelines(QDate from, QDate to) 
     FROM spans
     WHERE type IN ('normal', 'meeting', 'break', 'paused', 'away', 'focus')
       AND (ended_at IS NOT NULL OR id = (SELECT MAX(id) FROM spans WHERE ended_at IS NULL))
-      AND date(started_at, 'localtime') BETWEEN ? AND ?
+      AND date(started_at, 'localtime') <= ?
+      AND date(COALESCE(ended_at, CURRENT_TIMESTAMP), 'localtime') >= ?
   )");
-  query.addBindValue(from.toString(Qt::ISODate));
   query.addBindValue(to.toString(Qt::ISODate));
+  query.addBindValue(from.toString(Qt::ISODate));
 
   if (query.exec()) {
     while (query.next()) {

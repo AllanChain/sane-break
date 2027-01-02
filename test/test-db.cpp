@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2026 Sane Break developers
+// Copyright (C) 2026-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QDate>
@@ -295,6 +295,31 @@ class TestDb : public QObject {
     auto stats = db->queryDailyBreakStats(localDate, localDate);
     QCOMPARE(stats.size(), 1);
     QCOMPARE(stats[0].smallBreaks, 1);
+  }
+
+  void cross_midnight_span_visible_on_second_day() {
+    QDate day1(2024, 6, 15);
+    QDate day2 = day1.addDays(1);
+    QDate day3 = day2.addDays(1);
+    QDateTime localStart(day1, QTime(23, 0, 0), QTimeZone::LocalTime);
+    QDateTime localEnd(day2, QTime(1, 0, 0), QTimeZone::LocalTime);
+    insertSpan(sqlDb, "normal", localStart.toUTC().toString("yyyy-MM-dd hh:mm:ss"),
+               localEnd.toUTC().toString("yyyy-MM-dd hh:mm:ss"));
+
+    auto usageDay2 = db->queryDailyUsageStats(day2, day2);
+    QCOMPARE(usageDay2.size(), 1);
+    QCOMPARE(usageDay2[0].date, day2);
+    QCOMPARE(usageDay2[0].trackedSeconds, 3600);
+
+    auto timelinesDay2 = db->queryDailyTimelines(day2, day2);
+    QCOMPARE(timelinesDay2.size(), 1);
+    QCOMPARE(timelinesDay2[0].date, day2);
+    QCOMPARE(timelinesDay2[0].spans.size(), 1);
+    QCOMPARE(timelinesDay2[0].spans[0].start, QDateTime(day2, QTime(0, 0, 0)));
+    QCOMPARE(timelinesDay2[0].spans[0].end, QDateTime(day2, QTime(1, 0, 0)));
+
+    QVERIFY(db->queryDailyUsageStats(day3, day3).isEmpty());
+    QVERIFY(db->queryDailyTimelines(day3, day3).isEmpty());
   }
 };
 
