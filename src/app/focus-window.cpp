@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/focus-window.h"
@@ -10,6 +10,7 @@
 #include <QSpinBox>
 #include <QWidget>
 #include <Qt>
+#include <algorithm>
 
 #include "core/preferences.h"
 #include "ui_focus-window.h"
@@ -39,7 +40,9 @@ FocusWindow::FocusWindow(SanePreferences* preferences, QWidget* parent)
   connect(ui->reasonEdit, &QLineEdit::textChanged, this, &FocusWindow::onInputUpdate);
   connect(this, &QDialog::accepted, this, [this]() {
     int focusSmallEvery = this->preferences->focusSmallEvery->get();
-    int totalCycles = ui->spinBox->value() * 60 / focusSmallEvery;
+    int totalCycles = focusSmallEvery > 0
+                          ? std::max(1, ui->spinBox->value() * 60 / focusSmallEvery)
+                          : 1;
     emit focusRequested(totalCycles, ui->reasonEdit->text().trimmed());
   });
   onInputUpdate();
@@ -47,8 +50,9 @@ FocusWindow::FocusWindow(SanePreferences* preferences, QWidget* parent)
 
 void FocusWindow::updateTextFromPreferences() {
   int focusSmallEvery = preferences->focusSmallEvery->get();
-  int stepMinutes = focusSmallEvery / 60;
+  int stepMinutes = std::max(1, focusSmallEvery / 60);
   ui->spinBox->setMinimum(stepMinutes);
+  ui->spinBox->setMaximum(std::max(24 * 60, stepMinutes * 12));
   ui->spinBox->setSingleStep(stepMinutes);
   ui->spinBox->setValue(stepMinutes * 2);
 
