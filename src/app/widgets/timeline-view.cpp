@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2026 Sane Break developers
+// Copyright (C) 2026-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "widgets/timeline-view.h"
@@ -297,6 +297,7 @@ void TimelineGraphicsView::populate(const QList<DayTimelineData>& timelines,
   m_zoomFactor = 1.0;
   m_lastHoveredDate = QDate();
 
+  QGraphicsScene* oldScene = scene();
   auto* sc = new QGraphicsScene(this);
 
   qreal yPos = 0;
@@ -335,6 +336,7 @@ void TimelineGraphicsView::populate(const QList<DayTimelineData>& timelines,
 
   sc->setSceneRect(0, 0, kSceneBaseWidth, yPos);
   setScene(sc);
+  delete oldScene;
   updateSceneBackground();
 
   m_contentHeight = static_cast<int>(yPos);
@@ -433,12 +435,6 @@ bool TimelineGraphicsView::viewportEvent(QEvent* event) {
   if (event->type() == QEvent::ToolTip) {
     auto* helpEvent = static_cast<QHelpEvent*>(event);
     QPointF scenePos = mapToScene(helpEvent->pos());
-
-    // Check if in label area (viewport coords)
-    if (helpEvent->pos().x() < kLabelWidth) {
-      QToolTip::hideText();
-      return true;
-    }
 
     // Find which row item we're hovering
     for (const auto& [label, date, item] : m_rows) {
