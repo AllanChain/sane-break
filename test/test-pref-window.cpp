@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2026 Sane Break developers
+// Copyright (C) 2026-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QAbstractAnimation>
@@ -449,6 +449,36 @@ class TestPrefWindow : public QObject {
     }
     QCOMPARE(runCustomizeHookScript(slowScript, "break-customize", inputJson, {}, 50),
              QJsonObject());
+
+    // Unquoted paths containing spaces work for both async and customize hooks.
+    QDir().mkpath(tempDir.filePath("dir with spaces"));
+    QString spacedScriptPath = tempDir.filePath("dir with spaces/my hook.sh");
+    QString spacedOutPath = tempDir.filePath("spaced-out.txt");
+    {
+      QFile f(spacedScriptPath);
+      QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+      f.write("#!/bin/sh\n");
+      f.write(
+          "if [ \"$SANE_BREAK_EVENT\" = \"break-customize\" ]; then\n"
+          "  printf '{\"message\":{\"fullScreen\":\"spaced-ok\"}}'\n"
+          "else\n"
+          "  printf '%s' \"$SANE_BREAK_EVENT\" > \"$SANE_TEST_OUT\"\n"
+          "fi\n");
+      f.close();
+      QVERIFY(QFile::setPermissions(spacedScriptPath, QFileDevice::ReadOwner |
+                                                          QFileDevice::WriteOwner |
+                                                          QFileDevice::ExeOwner));
+    }
+    runHookScript(spacedScriptPath, "break-start", {{"SANE_TEST_OUT", spacedOutPath}});
+    QTRY_VERIFY_WITH_TIMEOUT(QFileInfo(spacedOutPath).size() > 0, 2000);
+    QFile spacedOutFile(spacedOutPath);
+    QVERIFY(spacedOutFile.open(QIODevice::ReadOnly));
+    QCOMPARE(QString::fromUtf8(spacedOutFile.readAll()), QString("break-start"));
+
+    QJsonObject spacedResult =
+        runCustomizeHookScript(spacedScriptPath, "break-customize", inputJson);
+    QCOMPARE(spacedResult["message"].toObject()["fullScreen"].toString(),
+             QString("spaced-ok"));
 #endif
   }
 

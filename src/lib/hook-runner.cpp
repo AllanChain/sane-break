@@ -1,11 +1,12 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "hook-runner.h"
 
 #include <QByteArray>
 #include <QDebug>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
@@ -28,7 +29,14 @@ bool configureHookProcess(QProcess* process, const QString& command,
   QString trimmed = command.trimmed();
   if (trimmed.isEmpty()) return false;
 
-  QStringList parts = QProcess::splitCommand(trimmed);
+  QStringList parts;
+  // Treat a direct existing file path as the executable so unquoted paths
+  // containing spaces (such as those chosen via Browse) are not split.
+  if (QFileInfo(trimmed).isFile()) {
+    parts = {trimmed};
+  } else {
+    parts = QProcess::splitCommand(trimmed);
+  }
   if (parts.isEmpty()) return false;
 
   *programOut = parts.takeFirst();
