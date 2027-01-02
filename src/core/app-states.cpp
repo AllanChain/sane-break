@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "core/app-states.h"
@@ -294,7 +294,7 @@ BreakCompletion AbstractApp::completeBreak(const BreakState& b) {
   int focusSpanId = m_data.focus().spanId();
   BreakCompletion completion = m_data.completeBreak(b.type);
   if (completion.focusCompleted) {
-    db->closeSpan(focusSpanId, {{"reason", "completed"}});
+    db->closeSpan(focusSpanId, {{"endReason", "completed"}});
   }
   markTrayDirty();
   return completion;
@@ -744,7 +744,7 @@ CommandError AbstractApp::startMeeting(int seconds, const QString& reason) {
   TrayUpdateScope scope(this);
   m_data.schedule().resetPostpone();
   if (m_data.focus().isActive()) {
-    db->closeSpan(m_data.focus().spanId(), {{"reason", "meeting"}});
+    db->closeSpan(m_data.focus().spanId(), {{"endReason", "meeting"}});
     m_data.focus().end();
   }
   transitionTo(MeetingState{

@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <gmock/gmock.h>
@@ -2530,6 +2530,40 @@ class TestApp : public QObject {
     QCOMPARE(capturedWindowData.theme.background, QColor::fromString("#ff123456"));
     QCOMPARE(capturedWindowData.show.clock, true);
     QCOMPARE(capturedWindowData.show.buttons, false);
+  }
+
+  void focus_close_preserves_user_reason() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    // Completing focus preserves $.reason and stores $.endReason = "completed".
+    app.startFocus(1, "deep work");
+    app.advanceToBreakEnd();  // entry break
+    app.advance(app.trayData.secondsToNextBreak);
+    app.advanceToBreakEnd();  // final cycle break completes focus
+
+    QSqlQuery q;
+    QVERIFY(
+        q.exec("SELECT json_extract(data, '$.reason'), "
+               "json_extract(data, '$.endReason') FROM spans WHERE type = 'focus' "
+               "ORDER BY id DESC LIMIT 1"));
+    QVERIFY(q.next());
+    QCOMPARE(q.value(0).toString(), QString("deep work"));
+    QCOMPARE(q.value(1).toString(), QString("completed"));
+
+    // Starting a meeting during focus preserves $.reason and sets $.endReason =
+    // "meeting".
+    app.startFocus(2, "writing spec");
+    app.advanceToBreakEnd();
+    app.startMeeting(600, "standup");
+
+    QVERIFY(
+        q.exec("SELECT json_extract(data, '$.reason'), "
+               "json_extract(data, '$.endReason') FROM spans WHERE type = 'focus' "
+               "ORDER BY id DESC LIMIT 1"));
+    QVERIFY(q.next());
+    QCOMPARE(q.value(0).toString(), QString("writing spec"));
+    QCOMPARE(q.value(1).toString(), QString("meeting"));
   }
 };
 
