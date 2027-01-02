@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QApplication>
@@ -116,12 +116,16 @@ int main(int argc, char* argv[]) {
 #endif
 
   // Use lock file to avoid starting multiple instances of app
-  const QString lockFilePath =
-      QDir(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation))
+  const QString runtimePath =
+      QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+  // QStandardPaths::RuntimeLocation is not guaranteed to exist yet (e.g.
+  // on a fresh macOS install before AppDataLocation is created).
+  if (!runtimePath.isEmpty()) QDir().mkpath(runtimePath);
+  const QString lockFilePath = QDir(runtimePath)
 #ifndef NDEBUG
-          .filePath("sane-break-debug.lock");
+                                   .filePath("sane-break-debug.lock");
 #else
-          .filePath("sane-break.lock");
+                                   .filePath("sane-break.lock");
 #endif
   QLockFile lock(lockFilePath);
   lock.setStaleLockTime(0);

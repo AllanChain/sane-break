@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "core/command-ipc.h"
@@ -8,6 +8,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFileInfo>
 #include <QIODeviceBase>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -320,11 +321,17 @@ bool CliCommandServer::start(QString* errorMessage) {
   connect(m_server, &QLocalServer::newConnection, this,
           &CliCommandServer::handleNewConnection);
 
-  if (m_server->listen(externalCommandServerName())) return true;
+  const QString serverName = externalCommandServerName();
+#ifndef Q_OS_WINDOWS
+  const QString runtimeDir = QFileInfo(serverName).absolutePath();
+  // RuntimeLocation is not guaranteed to exist yet (e.g. fresh macOS install).
+  if (!runtimeDir.isEmpty()) QDir().mkpath(runtimeDir);
+#endif
+
+  if (m_server->listen(serverName)) return true;
 
   if (m_server->serverError() == QAbstractSocket::AddressInUseError &&
-      QLocalServer::removeServer(externalCommandServerName()) &&
-      m_server->listen(externalCommandServerName())) {
+      QLocalServer::removeServer(serverName) && m_server->listen(serverName)) {
     return true;
   }
 
