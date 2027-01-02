@@ -23,6 +23,7 @@
 #include <QSequentialAnimationGroup>
 #include <QSize>
 #include <QString>
+#include <QStyle>
 #include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -44,6 +45,17 @@
 
 const int BreakWindow::SMALL_WINDOW_WIDTH = 400;
 const int BreakWindow::SMALL_WINDOW_HEIGHT = 120;
+
+namespace {
+// Qt does not automatically re-evaluate dynamic-property stylesheet rules
+// (like #BreakReminder[isFullScreen="true"]) on setProperty() alone.
+// Repolishing ensures fullscreen sizing applies even when flashSpeed == 0,
+// where setColor() early-returns without calling setStyleSheet().
+void repolish(QWidget* widget) {
+  widget->style()->unpolish(widget);
+  widget->style()->polish(widget);
+}
+}  // namespace
 
 BreakWindow::BreakWindow(BreakWindowData data, QWidget* parent)
     : QMainWindow(parent), m_data(data) {
@@ -208,6 +220,9 @@ void BreakWindow::showButtons(AbstractBreakWindows::Buttons buttons, bool show) 
 
 void BreakWindow::showFullScreen(bool animate) {
   mainWidget->setProperty("isFullScreen", true);
+  repolish(mainWidget);
+  repolish(ui->breakLabel);
+  repolish(ui->progressBar);
   if (m_supportTransparentInput) {
     // setWindowFlag will reparent the window and do a lot of unnecessary works
     // Instead, we just change the flags of QWindow
@@ -261,6 +276,9 @@ void BreakWindow::showFullScreen(bool animate) {
 
 void BreakWindow::showFlashPrompt() {
   mainWidget->setProperty("isFullScreen", false);
+  repolish(mainWidget);
+  repolish(ui->breakLabel);
+  repolish(ui->progressBar);
   if (m_supportTransparentInput) {
     windowHandle()->setFlag(Qt::WindowTransparentForInput, true);
   }
