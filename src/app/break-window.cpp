@@ -122,6 +122,21 @@ BreakWindow::BreakWindow(BreakWindowData data, QWidget* parent)
   ui->postponeLabel->setVisible(false);
 
   m_progressAnim = new QPropertyAnimation(ui->progressBar, "value", this);
+  m_resizeAnim =
+      new QPropertyAnimation(m_waylandWorkaround ? mainWidget : this, "geometry", this);
+#ifdef Q_OS_WINDOWS
+  // A topmost, non-activating window is not treated as a fullscreen window by
+  // the shell: once it covers the screen the taskbar re-raises itself above it,
+  // which undoes a single raise. Re-assert the z-order a few times while the
+  // taskbar settles, then leave it alone.
+  connect(m_resizeAnim, &QPropertyAnimation::finished, this, [this] {
+    if (!mainWidget->property("isFullScreen").toBool()) return;
+    for (int delay : {0, 100, 200, 350, 600, 1000, 1500})
+      QTimer::singleShot(delay, this, [this] {
+        if (mainWidget->property("isFullScreen").toBool()) raise();
+      });
+  });
+#endif
   m_totalSeconds = data.totalSeconds;
 
   int baseDuration = data.flashAnimationDuration;
@@ -244,33 +259,23 @@ void BreakWindow::showFullScreen(bool animate) {
   ui->breakEndTimeLabel->setVisible(m_data.show.endTime);
   ui->buttons->setVisible(m_data.show.buttons);
 
-  QPropertyAnimation* resizeAnim =
-      new QPropertyAnimation(m_waylandWorkaround ? mainWidget : this, "geometry");
-  resizeAnim->setStartValue(m_waylandWorkaround ? mainWidget->geometry() : geometry());
+  m_resizeAnim->stop();
+  m_resizeAnim->setStartValue(m_waylandWorkaround ? mainWidget->geometry()
+                                                  : geometry());
   // Animate to the screen this window was pinned to (see screenIdentity()) so
   // the overlay always follows the display the window was created for, even if
   // Qt migrates the window after a screen change.
-  resizeAnim->setEndValue(screenRect(m_screen));
-  resizeAnim->setDuration(animate ? 300 : 0);
-#ifdef Q_OS_WINDOWS
-  // A topmost, non-activating window is not treated as a fullscreen window by
-  // the shell: once it covers the screen the taskbar re-raises itself above it,
-  // which undoes a single raise. Re-assert the z-order a few times while the
-  // taskbar settles, then leave it alone.
-  connect(resizeAnim, &QPropertyAnimation::finished, this, [this] {
-    for (int delay : {0, 100, 200, 350, 600, 1000, 1500})
-      QTimer::singleShot(delay, this, &BreakWindow::raise);
-  });
-#endif
-  resizeAnim->start(QAbstractAnimation::DeleteWhenStopped);
+  m_resizeAnim->setEndValue(screenRect(m_screen));
+  m_resizeAnim->setDuration(animate ? 300 : 0);
+  m_resizeAnim->start();
 
-  if (m_bgImageLabel) {
+  if (m_bgImageLabel && m_bgImageAnim) {
+    m_bgImageAnim->stop();
     m_bgImageLabel->show();
-    auto* fadeIn = new QPropertyAnimation(m_bgImageOpacity, "opacity");
-    fadeIn->setStartValue(0.0);
-    fadeIn->setEndValue(1.0);
-    fadeIn->setDuration(animate ? 800 : 0);
-    fadeIn->start(QPropertyAnimation::DeleteWhenStopped);
+    m_bgImageAnim->setStartValue(m_bgImageOpacity->opacity());
+    m_bgImageAnim->setEndValue(1.0);
+    m_bgImageAnim->setDuration(animate ? 800 : 0);
+    m_bgImageAnim->start();
   }
 }
 
@@ -282,13 +287,12 @@ void BreakWindow::showFlashPrompt() {
   if (m_supportTransparentInput) {
     windowHandle()->setFlag(Qt::WindowTransparentForInput, true);
   }
-  if (m_bgImageLabel) {
-    auto* fadeOut = new QPropertyAnimation(m_bgImageOpacity, "opacity");
-    fadeOut->setStartValue(1.0);
-    fadeOut->setEndValue(0.0);
-    fadeOut->setDuration(100);
-    fadeOut->start(QPropertyAnimation::DeleteWhenStopped);
-    connect(fadeOut, &QPropertyAnimation::finished, m_bgImageLabel, &QLabel::hide);
+  if (m_bgImageLabel && m_bgImageAnim) {
+    m_bgImageAnim->stop();
+    m_bgImageAnim->setStartValue(m_bgImageOpacity->opacity());
+    m_bgImageAnim->setEndValue(0.0);
+    m_bgImageAnim->setDuration(100);
+    m_bgImageAnim->start();
   }
   if (m_bgAnim) {
     m_bgAnim->start();
@@ -304,15 +308,15 @@ void BreakWindow::showFlashPrompt() {
   ui->breakEndTimeLabel->setVisible(false);
   ui->buttons->setVisible(false);
 
-  QPropertyAnimation* resizeAnim =
-      new QPropertyAnimation(m_waylandWorkaround ? mainWidget : this, "geometry");
+  m_resizeAnim->stop();
   QRect rect = screenRect(m_screen);
   QRect targetGeometry = QRect(rect.x() + rect.width() / 2 - SMALL_WINDOW_WIDTH / 2,
                                rect.y(), SMALL_WINDOW_WIDTH, SMALL_WINDOW_HEIGHT);
-  resizeAnim->setStartValue(m_waylandWorkaround ? mainWidget->geometry() : geometry());
-  resizeAnim->setEndValue(targetGeometry);
-  resizeAnim->setDuration(100);
-  resizeAnim->start(QAbstractAnimation::DeleteWhenStopped);
+  m_resizeAnim->setStartValue(m_waylandWorkaround ? mainWidget->geometry()
+                                                  : geometry());
+  m_resizeAnim->setEndValue(targetGeometry);
+  m_resizeAnim->setDuration(100);
+  m_resizeAnim->start();
 }
 
 QRect BreakWindow::screenRect(QScreen* screen) const {
@@ -369,6 +373,15 @@ void BreakWindow::initSize(QScreen* screen) {
       m_bgImageOpacity->setOpacity(0);
       m_bgImageLabel->setGraphicsEffect(m_bgImageOpacity);
       m_bgImageLabel->hide();
+
+      m_bgImageAnim = new QPropertyAnimation(m_bgImageOpacity, "opacity", this);
+      // Shared between fade-in and fade-out; only hide after a fade-out so
+      // re-entering fullscreen can never leave the background image hidden.
+      connect(m_bgImageAnim, &QPropertyAnimation::finished, this, [this] {
+        if (!mainWidget->property("isFullScreen").toBool() && m_bgImageLabel) {
+          m_bgImageLabel->hide();
+        }
+      });
     }
   }
 }

@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -64,6 +64,8 @@ class BreakWindow : public QMainWindow {
   QColor backgroundColor;
   BreakWindowData m_data;
   QPropertyAnimation* m_progressAnim;
+  QPropertyAnimation* m_resizeAnim = nullptr;
+  QPropertyAnimation* m_bgImageAnim = nullptr;
   QAbstractAnimation* m_bgAnim = nullptr;
   QLabel* m_bgImageLabel = nullptr;
   QGraphicsOpacityEffect* m_bgImageOpacity = nullptr;
