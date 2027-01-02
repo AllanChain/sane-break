@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2024-2026 Sane Break developers
+// Copyright (C) 2024-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "system-monitor.h"
@@ -58,8 +58,11 @@ SystemMonitor::SystemMonitor(SanePreferences* preferences, QObject* parent)
   });
   connect(preferences->pauseOnUnknownMonitor, &SettingWithSignal::changed, this,
           [this]() {
-            if (!this->preferences->pauseOnUnknownMonitor->get())
+            if (!this->preferences->pauseOnUnknownMonitor->get()) {
               emit resumeRequested(PauseReason::UnknownMonitor);
+            } else if (screenMonitor->hasUnknownMonitor()) {
+              emit pauseRequested(PauseReason::UnknownMonitor);
+            }
           });
 }
 
