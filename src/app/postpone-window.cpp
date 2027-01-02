@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2026 Sane Break developers
+// Copyright (C) 2026-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/postpone-window.h"
@@ -29,7 +29,7 @@ PostponeWindow::PostponeWindow(SanePreferences* preferences, QWidget* parent)
   onMinutesUpdate(0);
   connect(ui->postponeMinutes, &QSpinBox::valueChanged, this,
           &PostponeWindow::onMinutesUpdate);
-  connect(ui->postponeButton, &QPushButton::pressed, this, [this]() {
+  connect(ui->postponeButton, &QPushButton::clicked, this, [this]() {
     emit postponeRequested(ui->postponeMinutes->value() * 60);
     accept();
   });

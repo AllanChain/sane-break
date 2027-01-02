@@ -1,5 +1,5 @@
 // Sane Break is a gentle break reminder that helps you avoid mindlessly skipping breaks
-// Copyright (C) 2026 Sane Break developers
+// Copyright (C) 2026-2027 Sane Break developers
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/meeting-window.h"
@@ -55,7 +55,7 @@ MeetingWindow::MeetingWindow(SanePreferences* preferences, QWidget* parent)
   ui->endTime->setDisplayFormat(timeLocale.timeFormat(QLocale::ShortFormat));
   connect(ui->endTime, &QTimeEdit::timeChanged, this, &MeetingWindow::onInputUpdate);
   connect(ui->reasonEdit, &QLineEdit::textChanged, this, &MeetingWindow::onInputUpdate);
-  connect(ui->confirmButton, &QPushButton::pressed, this, [this]() {
+  connect(ui->confirmButton, &QPushButton::clicked, this, [this]() {
     emit meetingRequested(ui->endTime->time(), ui->reasonEdit->text().trimmed());
     accept();
   });
