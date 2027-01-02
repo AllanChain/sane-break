@@ -6,6 +6,8 @@
 #include <qtestcase.h>
 
 #include <QDateTime>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
 #include <QObject>
 #include <QPointer>
@@ -1583,6 +1585,121 @@ class TestApp : public QObject {
     QCOMPARE(app.trayData.secondsToNextBreak, smallEvery);
     QCOMPARE(app.trayData.smallBreaksBeforeBigBreak,
              deps.preferences->bigAfter->get() - 1);
+  }
+  void sleep_end_while_paused_reopens_span_without_sleep_reason() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    emit deps.systemMonitor->pauseRequested(PauseReason::OnBattery);
+    emit deps.systemMonitor->pauseRequested(PauseReason::AppOpen);
+    emit deps.systemMonitor->sleepEnded(60);
+
+    QCOMPARE(app.trayData.pauseReasons,
+             PauseReasons(PauseReason::OnBattery | PauseReason::AppOpen));
+
+    QSqlQuery sleepQuery;
+    QVERIFY(sleepQuery.exec(
+        "SELECT started_at FROM spans WHERE type = 'sleep' ORDER BY id DESC LIMIT 1"));
+    QVERIFY(sleepQuery.next());
+    QString sleepStart = sleepQuery.value(0).toString();
+
+    QSqlQuery pausedQuery;
+    QVERIFY(pausedQuery.exec(
+        "SELECT ended_at, data FROM spans WHERE type = 'paused' ORDER BY id"));
+    QVERIFY(pausedQuery.next());
+    QCOMPARE(pausedQuery.value(0).toString(), sleepStart);
+    QJsonArray preReasons = QJsonDocument::fromJson(pausedQuery.value(1).toByteArray())
+                                .object()["reasons"]
+                                .toArray();
+    QVERIFY(preReasons.contains("on-battery"));
+    QVERIFY(preReasons.contains("app-open"));
+
+    QVERIFY(pausedQuery.next());
+    QVERIFY(pausedQuery.value(0).isNull());
+    QJsonArray postReasons = QJsonDocument::fromJson(pausedQuery.value(1).toByteArray())
+                                 .object()["reasons"]
+                                 .toArray();
+    QVERIFY(postReasons.contains("on-battery"));
+    QVERIFY(postReasons.contains("app-open"));
+    QVERIFY(!postReasons.contains("sleep"));
+    QVERIFY(!pausedQuery.next());
+
+    EXPECT_CALL(app, doRunHook(QString("pause-end"),
+                               QMap<QString, QString>{{"SANE_BREAK_PAUSE_REASONS",
+                                                       "on-battery,app-open"}}))
+        .Times(1);
+    emit deps.systemMonitor->resumeRequested(PauseReason::OnBattery);
+    emit deps.systemMonitor->resumeRequested(PauseReason::AppOpen);
+    QVERIFY(Mock::VerifyAndClearExpectations(&app));
+
+    QSqlQuery openPausedQuery;
+    QVERIFY(openPausedQuery.exec(
+        "SELECT COUNT(*) FROM spans WHERE type = 'paused' AND ended_at IS NULL"));
+    QVERIFY(openPausedQuery.next());
+    QCOMPARE(openPausedQuery.value(0).toInt(), 0);
+  }
+  void sleep_end_while_normal_avoids_paused_span_and_hooks() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    EXPECT_CALL(app, doRunHook(QString("pause-start"), _)).Times(0);
+    EXPECT_CALL(app, doRunHook(QString("pause-end"), _)).Times(0);
+    emit deps.systemMonitor->sleepEnded(60);
+    QVERIFY(Mock::VerifyAndClearExpectations(&app));
+
+    QSqlQuery pausedCount;
+    QVERIFY(pausedCount.exec("SELECT COUNT(*) FROM spans WHERE type = 'paused'"));
+    QVERIFY(pausedCount.next());
+    QCOMPARE(pausedCount.value(0).toInt(), 0);
+
+    QSqlQuery openNormalCount;
+    QVERIFY(openNormalCount.exec(
+        "SELECT COUNT(*) FROM spans WHERE type = 'normal' AND ended_at IS NULL"));
+    QVERIFY(openNormalCount.next());
+    QCOMPARE(openNormalCount.value(0).toInt(), 1);
+  }
+  void
+  sleep_end_while_break_prompt_closes_flash_at_sleep_start_and_avoids_pause_hooks() {
+    NiceMock<DummyApp> app(deps);
+    app.start();
+
+    app.breakNow();
+    EXPECT_CALL(app, doRunHook(QString("break-end"), _)).Times(1);
+    EXPECT_CALL(app, doRunHook(QString("pause-start"), _)).Times(0);
+    EXPECT_CALL(app, doRunHook(QString("pause-end"), _)).Times(0);
+    emit deps.systemMonitor->sleepEnded(3600);
+    QVERIFY(Mock::VerifyAndClearExpectations(&app));
+
+    QSqlQuery sleepQuery;
+    QVERIFY(sleepQuery.exec(
+        "SELECT started_at FROM spans WHERE type = 'sleep' ORDER BY id DESC LIMIT 1"));
+    QVERIFY(sleepQuery.next());
+    QString sleepStart = sleepQuery.value(0).toString();
+
+    QSqlQuery flashQuery;
+    QVERIFY(flashQuery.exec(
+        "SELECT ended_at FROM spans WHERE type = 'flash' ORDER BY id DESC LIMIT 1"));
+    QVERIFY(flashQuery.next());
+    QCOMPARE(flashQuery.value(0).toString(), sleepStart);
+
+    QSqlQuery breakQuery;
+    QVERIFY(
+        breakQuery.exec("SELECT ended_at, json_extract(data, '$.\"normal-exit\"') FROM "
+                        "spans WHERE type = 'break' ORDER BY id DESC LIMIT 1"));
+    QVERIFY(breakQuery.next());
+    QCOMPARE(breakQuery.value(0).toString(), sleepStart);
+    QCOMPARE(breakQuery.value(1).toInt(), 0);
+
+    QSqlQuery pausedCount;
+    QVERIFY(pausedCount.exec("SELECT COUNT(*) FROM spans WHERE type = 'paused'"));
+    QVERIFY(pausedCount.next());
+    QCOMPARE(pausedCount.value(0).toInt(), 0);
+
+    QSqlQuery openNormalCount;
+    QVERIFY(openNormalCount.exec(
+        "SELECT COUNT(*) FROM spans WHERE type = 'normal' AND ended_at IS NULL"));
+    QVERIFY(openNormalCount.next());
+    QCOMPARE(openNormalCount.value(0).toInt(), 1);
   }
   // Multiple pause reasons should work
   void more_than_one_pause_reasons() {

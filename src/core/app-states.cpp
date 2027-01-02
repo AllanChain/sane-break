@@ -239,17 +239,6 @@ void AbstractApp::syncPauseSpan(PausedState& s) {
   }
 }
 
-void AbstractApp::applySleepAsPause(int sleptSeconds) {
-  onPauseRequest(PauseReason::Sleep);
-  if (m_state) {
-    if (auto* paused = std::get_if<PausedState>(&*m_state)) {
-      paused->secondsPaused += sleptSeconds;
-      markTrayDirty();
-    }
-  }
-  onResumeRequest(PauseReason::Sleep);
-}
-
 void AbstractApp::openPostBreakSpan() {
   openCurrentSpan("away", {{"reasons", QJsonArray{pauseReasonId(PauseReason::Idle)}}});
 }
@@ -613,40 +602,72 @@ void AbstractApp::onSleepEnd(int sleptSeconds) {
   QDateTime now = QDateTime::currentDateTimeUtc();
   QDateTime sleepStart = now.addSecs(-sleptSeconds);
 
-  // Close the current state's span at sleep boundary and record a sleep span.
-  closeCurrentSpan({}, sleepStart);
-  int sleepId = db->openSpan("sleep", {}, sleepStart);
-  db->closeSpan(sleepId);
+  // Close the current state's span(s) at sleep boundary with their final metadata.
+  std::visit(Overloaded{
+                 [this, &sleepStart](PausedState& s) {
+                   closeCurrentSpan(pausedSpanData(s.currentSpanReasons), sleepStart);
+                 },
+                 [this, &sleepStart](BreakState& b) {
+                   if (auto* p = std::get_if<BreakPromptPhase>(&b.phase)) {
+                     db->closeSpan(p->spanId, {}, sleepStart);
+                     p->spanId = -1;
+                   }
+                   closeCurrentSpan({{"normal-exit", b.remainingSeconds <= 0}},
+                                    sleepStart);
+                 },
+                 [this, &sleepStart](auto&) { closeCurrentSpan({}, sleepStart); },
+             },
+             *m_state);
 
-  std::visit(
-      Overloaded{
-          [this, sleptSeconds](PostBreakIdleState& s) {
-            // Sleep contributes to post-break inactivity while staying in deferred
-            // finalization mode after wake.
-            openPostBreakSpan();
-            s.idleSeconds += sleptSeconds;
-          },
-          [this, sleptSeconds](MeetingState& s) {
-            BreakConfig config = m_data.currentBreakConfig();
-            int breakDuration = config.bigEnabled ? config.bigFor : config.smallFor;
-            int skipIfSleptFor = s.secondsRemaining + breakDuration;
-            if (sleptSeconds >= skipIfSleptFor) {
-              db->logEvent("meeting::end", {{"next-break", -1}});
-              m_data.resetBreakCycle();
-              m_data.schedule().resetSecondsToNextBreak(config);
-              transitionTo(NormalState{});
-              return;
-            }
-            // Short sleep: reopen meeting span at current time.
-            openMeetingSpan(s);
-            s.secondsRemaining = std::max(0, s.secondsRemaining - sleptSeconds);
-            markTrayDirty();
-          },
-          [this, sleptSeconds](NormalState&) { applySleepAsPause(sleptSeconds); },
-          [this, sleptSeconds](PausedState&) { applySleepAsPause(sleptSeconds); },
-          [this, sleptSeconds](BreakState&) { applySleepAsPause(sleptSeconds); },
-      },
-      *m_state);
+  int sleepId = db->openSpan("sleep", {}, sleepStart);
+  db->closeSpan(sleepId, {}, now);
+
+  std::visit(Overloaded{
+                 [this, sleptSeconds](PostBreakIdleState& s) {
+                   // Sleep contributes to post-break inactivity while staying in
+                   // deferred finalization mode after wake.
+                   openPostBreakSpan();
+                   s.idleSeconds += sleptSeconds;
+                 },
+                 [this, sleptSeconds](MeetingState& s) {
+                   BreakConfig config = m_data.currentBreakConfig();
+                   int breakDuration =
+                       config.bigEnabled ? config.bigFor : config.smallFor;
+                   int skipIfSleptFor = s.secondsRemaining + breakDuration;
+                   if (sleptSeconds >= skipIfSleptFor) {
+                     db->logEvent("meeting::end", {{"next-break", -1}});
+                     m_data.resetBreakCycle();
+                     m_data.schedule().resetSecondsToNextBreak(config);
+                     transitionTo(NormalState{});
+                     return;
+                   }
+                   // Short sleep: reopen meeting span at current time.
+                   openMeetingSpan(s);
+                   s.secondsRemaining = std::max(0, s.secondsRemaining - sleptSeconds);
+                   markTrayDirty();
+                 },
+                 [this, sleptSeconds, &now](NormalState&) {
+                   openCurrentSpan("normal", {}, now);
+                   m_data.settlePauseAfterResume(sleptSeconds);
+                   markTrayDirty();
+                   checkBreakReadiness();
+                 },
+                 [this, sleptSeconds, &now](PausedState& s) {
+                   s.secondsPaused += sleptSeconds;
+                   s.currentSpanReasons = s.reasons;
+                   s.currentSpanType = effectivePauseSpanType(s.currentSpanReasons);
+                   openCurrentSpan(s.currentSpanType,
+                                   pausedSpanData(s.currentSpanReasons), now);
+                 },
+                 [this, sleptSeconds](BreakState& b) {
+                   // Pre-sleep break/flash spans were already closed at sleepStart
+                   // above, so exitBreak() inside transitionTo() skips re-closing them.
+                   completeBreak(b);
+                   m_data.settlePauseAfterResume(sleptSeconds);
+                   transitionTo(NormalState{});
+                 },
+             },
+             *m_state);
 }
 
 // ============================================================================
